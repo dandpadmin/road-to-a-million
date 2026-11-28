@@ -269,5 +269,8 @@
 {"id":"457343554","s":1795716617,"e":1795717260,"km":8.85,"ap":7.95,"kwh":1.12,"t":7.5,"prov":"Massachusetts","town":"Rockport"},
 {"id":"457605724","s":1795795108,"e":1795796105,"km":8.87,"ap":0,"kwh":3.12,"t":10.2,"prov":"Massachusetts","town":"Gloucester"},
 {"id":"457613323","s":1795797110,"e":1795797536,"km":4.14,"ap":0,"kwh":0,"t":10.5,"prov":"Massachusetts","town":"Gloucester"},
-{"id":"457613324","s":1795797536,"e":1795797579,"km":0.03,"ap":0,"kwh":0,"t":10.5,"prov":"Massachusetts","town":"Gloucester"}
+{"id":"457613324","s":1795797536,"e":1795797579,"km":0.03,"ap":0,"kwh":0,"t":10.5,"prov":"Massachusetts","town":"Gloucester"},
+{"id":"457648668","s":1795803717,"e":1795803888,"km":1.06,"ap":0,"kwh":0.14,"t":13,"prov":"Massachusetts","town":"Gloucester"},
+{"id":"457657149","s":1795804179,"e":1795805629,"km":16.93,"ap":9.21,"kwh":1.62,"t":11.4,"prov":"Massachusetts","town":"Gloucester"},
+{"id":"457666307","s":1795806616,"e":1795807453,"km":9.38,"ap":2.54,"kwh":1,"t":12.3,"prov":"Massachusetts","town":"Rockport"}
 ]

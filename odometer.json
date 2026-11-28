@@ -1,71 +1,199 @@
 {
-  "odometer": 58514,
+  "odometer": 59111,
   "goal": 1000000,
   "day": 88,
   "province": "Massachusetts",
-  "route": "Gloucester, Massachusetts",
-  "today": 267,
+  "route": "Rockport, Massachusetts",
+  "today": 839,
   "best": 1715,
   "bestDay": 81,
-  "avgPerDay": 659,
-  "chargeSessions": 2,
-  "chargeSupercharger": 2,
+  "avgPerDay": 665,
+  "chargeSessions": 4,
+  "chargeSupercharger": 4,
   "chargeOther": 0,
-  "chargeLifetime": 366,
-  "chargeLifetimeSupercharger": 272,
+  "chargeLifetime": 368,
+  "chargeLifetimeSupercharger": 274,
   "chargeLifetimeOther": 94,
   "dayMap": {
     "key": "2026-11-27",
     "day": 87,
     "date": "Nov 27",
     "label": "Day 87 · Nov 27",
-    "km": 13,
+    "km": 40,
     "from": "Rockport, Massachusetts",
-    "to": "Gloucester, Massachusetts",
-    "corridor": "Gloucester, Massachusetts",
+    "to": "Rockport, Massachusetts",
+    "corridor": "Rockport, Massachusetts",
     "province": "Massachusetts",
     "chargeStops": 1,
     "chargeMinutes": 16,
     "note": "Town level · delayed 24h",
     "path": [
       [
-        0.7115,
+        0.6754,
+        0.1808
+      ],
+      [
+        0.4042,
+        0.3423
+      ],
+      [
+        0.3861,
+        0.4038
+      ],
+      [
+        0.4042,
+        0.5115
+      ],
+      [
+        0.3897,
+        0.5654
+      ],
+      [
+        0.3138,
+        0.95
+      ],
+      [
+        0.4114,
+        0.5962
+      ],
+      [
+        0.4512,
+        0.6038
+      ],
+      [
+        0.4873,
+        0.5654
+      ],
+      [
+        0.509,
+        0.5346
+      ],
+      [
+        0.5127,
+        0.4731
+      ],
+      [
+        0.5488,
+        0.45
+      ],
+      [
+        0.5886,
+        0.4115
+      ],
+      [
+        0.6284,
+        0.3808
+      ],
+      [
+        0.6573,
+        0.3346
+      ],
+      [
+        0.6754,
+        0.2731
+      ],
+      [
+        0.6862,
+        0.2115
+      ],
+      [
+        0.6754,
+        0.1577
+      ],
+      [
+        0.6501,
+        0.1192
+      ],
+      [
+        0.6175,
+        0.1038
+      ],
+      [
+        0.5886,
+        0.1038
+      ],
+      [
+        0.556,
         0.05
       ],
       [
-        0.3942,
-        0.239
+        0.5307,
+        0.05
       ],
       [
-        0.3731,
-        0.311
+        0.5163,
+        0.0731
       ],
       [
-        0.3942,
-        0.437
+        0.4982,
+        0.1423
       ],
       [
-        0.3773,
-        0.5
+        0.4873,
+        0.2038
       ],
       [
-        0.2885,
+        0.462,
+        0.25
+      ],
+      [
+        0.4259,
+        0.2808
+      ],
+      [
+        0.4006,
+        0.35
+      ],
+      [
+        0.3861,
+        0.4269
+      ],
+      [
+        0.4006,
+        0.4808
+      ],
+      [
+        0.3138,
         0.95
+      ],
+      [
+        0.444,
+        0.6038
+      ],
+      [
+        0.4765,
+        0.5731
+      ],
+      [
+        0.5054,
+        0.5346
+      ],
+      [
+        0.5127,
+        0.4808
+      ],
+      [
+        0.6139,
+        0.3962
+      ],
+      [
+        0.6754,
+        0.1808
       ]
     ],
     "stops": [
       {
-        "x": 0.7115,
-        "y": 0.05,
+        "x": 0.6754,
+        "y": 0.1808,
         "town": "Rockport, Massachusetts",
         "kind": "start",
         "sessions": []
       },
       {
-        "x": 0.2885,
+        "x": 0.3138,
         "y": 0.95,
         "town": "Gloucester, Massachusetts",
-        "kind": "end",
+        "kind": "charge",
         "sessions": [
           {
             "network": "Supercharger",
@@ -76,7 +204,7 @@
         ]
       }
     ],
-    "kmPerPx": 0.0134,
+    "kmPerPx": 0.0157,
     "plotted": true,
     "track": 3
   },
@@ -12401,53 +12529,181 @@
       "day": 87,
       "date": "Nov 27",
       "label": "Day 87 · Nov 27",
-      "km": 13,
+      "km": 40,
       "from": "Rockport, Massachusetts",
-      "to": "Gloucester, Massachusetts",
-      "corridor": "Gloucester, Massachusetts",
+      "to": "Rockport, Massachusetts",
+      "corridor": "Rockport, Massachusetts",
       "province": "Massachusetts",
       "chargeStops": 1,
       "chargeMinutes": 16,
       "note": "Town level · delayed 24h",
       "path": [
         [
-          0.7115,
+          0.6754,
+          0.1808
+        ],
+        [
+          0.4042,
+          0.3423
+        ],
+        [
+          0.3861,
+          0.4038
+        ],
+        [
+          0.4042,
+          0.5115
+        ],
+        [
+          0.3897,
+          0.5654
+        ],
+        [
+          0.3138,
+          0.95
+        ],
+        [
+          0.4114,
+          0.5962
+        ],
+        [
+          0.4512,
+          0.6038
+        ],
+        [
+          0.4873,
+          0.5654
+        ],
+        [
+          0.509,
+          0.5346
+        ],
+        [
+          0.5127,
+          0.4731
+        ],
+        [
+          0.5488,
+          0.45
+        ],
+        [
+          0.5886,
+          0.4115
+        ],
+        [
+          0.6284,
+          0.3808
+        ],
+        [
+          0.6573,
+          0.3346
+        ],
+        [
+          0.6754,
+          0.2731
+        ],
+        [
+          0.6862,
+          0.2115
+        ],
+        [
+          0.6754,
+          0.1577
+        ],
+        [
+          0.6501,
+          0.1192
+        ],
+        [
+          0.6175,
+          0.1038
+        ],
+        [
+          0.5886,
+          0.1038
+        ],
+        [
+          0.556,
           0.05
         ],
         [
-          0.3942,
-          0.239
+          0.5307,
+          0.05
         ],
         [
-          0.3731,
-          0.311
+          0.5163,
+          0.0731
         ],
         [
-          0.3942,
-          0.437
+          0.4982,
+          0.1423
         ],
         [
-          0.3773,
-          0.5
+          0.4873,
+          0.2038
         ],
         [
-          0.2885,
+          0.462,
+          0.25
+        ],
+        [
+          0.4259,
+          0.2808
+        ],
+        [
+          0.4006,
+          0.35
+        ],
+        [
+          0.3861,
+          0.4269
+        ],
+        [
+          0.4006,
+          0.4808
+        ],
+        [
+          0.3138,
           0.95
+        ],
+        [
+          0.444,
+          0.6038
+        ],
+        [
+          0.4765,
+          0.5731
+        ],
+        [
+          0.5054,
+          0.5346
+        ],
+        [
+          0.5127,
+          0.4808
+        ],
+        [
+          0.6139,
+          0.3962
+        ],
+        [
+          0.6754,
+          0.1808
         ]
       ],
       "stops": [
         {
-          "x": 0.7115,
-          "y": 0.05,
+          "x": 0.6754,
+          "y": 0.1808,
           "town": "Rockport, Massachusetts",
           "kind": "start",
           "sessions": []
         },
         {
-          "x": 0.2885,
+          "x": 0.3138,
           "y": 0.95,
           "town": "Gloucester, Massachusetts",
-          "kind": "end",
+          "kind": "charge",
           "sessions": [
             {
               "network": "Supercharger",
@@ -12458,13 +12714,13 @@
           ]
         }
       ],
-      "kmPerPx": 0.0134,
+      "kmPerPx": 0.0157,
       "plotted": true,
       "track": 3
     }
   ],
   "asOf": "2026-11-28",
-  "updatedAt": "2026-11-28T16:54:48.169Z",
+  "updatedAt": "2026-11-28T23:41:23.797Z",
   "embargoHours": 0,
   "locationEmbargoHours": 24,
   "liveKm": true,
@@ -20515,24 +20771,24 @@
       "nightMin": 240
     },
     "autopilot": {
-      "km": 52615,
-      "pct": 91.8
+      "km": 53185,
+      "pct": 91.9
     },
     "energy": {
-      "used": 8837,
-      "added": 9508,
-      "overhead": 7.1,
+      "used": 8933,
+      "added": 9588,
+      "overhead": 6.8,
       "whPerKm": 154,
       "kmPerKwh": 6.5,
       "packKwh": 62,
-      "rangeEst": 402
+      "rangeEst": 401
     },
     "cost": {
-      "total": 3038.45,
-      "supercharger": 3038.45,
+      "total": 3068.82,
+      "supercharger": 3068.82,
       "other": 0,
       "perKm": 0.053,
-      "sessions": 270,
+      "sessions": 272,
       "currency": "CAD"
     },
     "chargeCurve": {
@@ -20565,7 +20821,7 @@
         {
           "soc": 50,
           "kw": 102,
-          "n": 39
+          "n": 41
         },
         {
           "soc": 55,
@@ -20618,7 +20874,7 @@
           "n": 2
         }
       ],
-      "sessions": 358,
+      "sessions": 360,
       "note": "Average power per session, pooled by state of charge"
     },
     "battery": null,
@@ -20806,7 +21062,7 @@
     {
       "key": "2026-11-28",
       "label": "D 88",
-      "km": 267
+      "km": 839
     }
   ],
   "log": [
@@ -20817,8 +21073,8 @@
       "province": "—",
       "from": "—",
       "to": "—",
-      "km": "267",
-      "chargeMinutes": 33,
+      "km": "839",
+      "chargeMinutes": 74,
       "note": ""
     },
     {
@@ -20827,7 +21083,7 @@
       "date": "Nov 27",
       "province": "Massachusetts",
       "from": "Rockport, Massachusetts",
-      "to": "Gloucester, Massachusetts",
+      "to": "Rockport, Massachusetts",
       "plotted": true,
       "km": "40",
       "chargeMinutes": 16,
