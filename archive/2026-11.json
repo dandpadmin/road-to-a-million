@@ -10590,5 +10590,71 @@
     "kmPerPx": 0.0568,
     "plotted": true,
     "track": 3
+  },
+  {
+    "key": "2026-11-27",
+    "day": 87,
+    "date": "Nov 27",
+    "label": "Day 87 · Nov 27",
+    "km": 13,
+    "from": "Rockport, Massachusetts",
+    "to": "Gloucester, Massachusetts",
+    "corridor": "Gloucester, Massachusetts",
+    "province": "Massachusetts",
+    "chargeStops": 1,
+    "chargeMinutes": 16,
+    "note": "Town level · delayed 24h",
+    "path": [
+      [
+        0.7115,
+        0.05
+      ],
+      [
+        0.3942,
+        0.239
+      ],
+      [
+        0.3731,
+        0.311
+      ],
+      [
+        0.3942,
+        0.437
+      ],
+      [
+        0.3773,
+        0.5
+      ],
+      [
+        0.2885,
+        0.95
+      ]
+    ],
+    "stops": [
+      {
+        "x": 0.7115,
+        "y": 0.05,
+        "town": "Rockport, Massachusetts",
+        "kind": "start",
+        "sessions": []
+      },
+      {
+        "x": 0.2885,
+        "y": 0.95,
+        "town": "Gloucester, Massachusetts",
+        "kind": "end",
+        "sessions": [
+          {
+            "network": "Supercharger",
+            "minutes": 16,
+            "socStart": 65,
+            "socEnd": 93
+          }
+        ]
+      }
+    ],
+    "kmPerPx": 0.0134,
+    "plotted": true,
+    "track": 3
   }
 ]
