@@ -1,13 +1,13 @@
 {
-  "odometer": 59111,
+  "odometer": 59168,
   "goal": 1000000,
-  "day": 88,
+  "day": 89,
   "province": "Massachusetts",
   "route": "Rockport, Massachusetts",
-  "today": 839,
+  "today": 1000,
   "best": 1715,
   "bestDay": 81,
-  "avgPerDay": 665,
+  "avgPerDay": 667,
   "chargeSessions": 4,
   "chargeSupercharger": 4,
   "chargeOther": 0,
@@ -12720,7 +12720,7 @@
     }
   ],
   "asOf": "2026-11-28",
-  "updatedAt": "2026-11-28T23:41:23.797Z",
+  "updatedAt": "2026-11-29T07:30:02.968Z",
   "embargoHours": 0,
   "locationEmbargoHours": 24,
   "liveKm": true,
@@ -20771,13 +20771,13 @@
       "nightMin": 240
     },
     "autopilot": {
-      "km": 53185,
+      "km": 53346,
       "pct": 91.9
     },
     "energy": {
-      "used": 8933,
+      "used": 8956,
       "added": 9588,
-      "overhead": 6.8,
+      "overhead": 6.6,
       "whPerKm": 154,
       "kmPerKwh": 6.5,
       "packKwh": 62,
@@ -21062,7 +21062,7 @@
     {
       "key": "2026-11-28",
       "label": "D 88",
-      "km": 839
+      "km": 1000
     }
   ],
   "log": [
@@ -21073,7 +21073,7 @@
       "province": "—",
       "from": "—",
       "to": "—",
-      "km": "839",
+      "km": "1,000",
       "chargeMinutes": 74,
       "note": ""
     },
