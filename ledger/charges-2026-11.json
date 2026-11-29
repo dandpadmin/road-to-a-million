@@ -105,5 +105,7 @@
 {"id":"110181859","s":1795553195,"e":1795553610,"kwh":4.38,"cost":2.45,"sc":true,"soc0":91,"soc1":99,"kw":null,"prov":"Massachusetts","town":"Somerville"},
 {"id":"110241526","s":1795631518,"e":1795632086,"kwh":12.52,"cost":6.19,"sc":true,"soc0":78,"soc1":98,"kw":null,"prov":"Massachusetts","town":"Danvers"},
 {"id":"110303853","s":1795712819,"e":1795713357,"kwh":15.42,"cost":7.62,"sc":true,"soc0":63,"soc1":88,"kw":null,"prov":"Massachusetts","town":"Lynnfield"},
-{"id":"110366428","s":1795796126,"e":1795797081,"kwh":17.38,"cost":8.19,"sc":true,"soc0":65,"soc1":93,"kw":null,"prov":"Massachusetts","town":"Gloucester"}
+{"id":"110366428","s":1795796126,"e":1795797081,"kwh":17.38,"cost":8.19,"sc":true,"soc0":65,"soc1":93,"kw":null,"prov":"Massachusetts","town":"Gloucester"},
+{"id":"110431299","s":1795872897,"e":1795873316,"kwh":12.46,"cost":6.02,"sc":true,"soc0":66,"soc1":86,"kw":null,"prov":"Massachusetts","town":"Peabody"},
+{"id":"110437856","s":1795880673,"e":1795882224,"kwh":41.44,"cost":18.2,"sc":true,"soc0":24,"soc1":91,"kw":null,"prov":"Massachusetts","town":"Lee"}
 ]
