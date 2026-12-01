@@ -110,5 +110,7 @@
 {"id":"110437856","s":1795880673,"e":1795882224,"kwh":41.44,"cost":18.2,"sc":true,"soc0":24,"soc1":91,"kw":null,"prov":"Massachusetts","town":"Lee"},
 {"id":"110445053","s":1795890542,"e":1795891700,"kwh":37.64,"cost":14.31,"sc":true,"soc0":20,"soc1":81,"kw":null,"prov":"New York","town":"Verona"},
 {"id":"110453458","s":1795899198,"e":1795900519,"kwh":42.38,"cost":16.06,"sc":true,"soc0":14,"soc1":83,"kw":null,"prov":"New York","town":"Batavia"},
-{"id":"110484510","s":1795913766,"e":1795938016,"kwh":50.86,"cost":null,"sc":false,"soc0":18,"soc1":100,"kw":null,"prov":"Ontario","town":"New Hamburg"}
+{"id":"110484510","s":1795913766,"e":1795938016,"kwh":50.86,"cost":null,"sc":false,"soc0":18,"soc1":100,"kw":null,"prov":"Ontario","town":"New Hamburg"},
+{"id":"110500831","s":1795960556,"e":1795961302,"kwh":1,"cost":null,"sc":false,"soc0":98,"soc1":100,"kw":null,"prov":"Ontario","town":"New Hamburg"},
+{"id":"110516444","s":1795980664,"e":1795982430,"kwh":32.85,"cost":18.67,"sc":true,"soc0":19,"soc1":73,"kw":null,"prov":"Michigan","town":"Swartz Creek"}
 ]
