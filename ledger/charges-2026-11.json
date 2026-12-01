@@ -112,5 +112,8 @@
 {"id":"110453458","s":1795899198,"e":1795900519,"kwh":42.38,"cost":16.06,"sc":true,"soc0":14,"soc1":83,"kw":null,"prov":"New York","town":"Batavia"},
 {"id":"110484510","s":1795913766,"e":1795938016,"kwh":50.86,"cost":null,"sc":false,"soc0":18,"soc1":100,"kw":null,"prov":"Ontario","town":"New Hamburg"},
 {"id":"110500831","s":1795960556,"e":1795961302,"kwh":1,"cost":null,"sc":false,"soc0":98,"soc1":100,"kw":null,"prov":"Ontario","town":"New Hamburg"},
-{"id":"110516444","s":1795980664,"e":1795982430,"kwh":32.85,"cost":18.67,"sc":true,"soc0":19,"soc1":73,"kw":null,"prov":"Michigan","town":"Swartz Creek"}
+{"id":"110516444","s":1795980664,"e":1795982430,"kwh":32.85,"cost":18.67,"sc":true,"soc0":19,"soc1":73,"kw":null,"prov":"Michigan","town":"Swartz Creek"},
+{"id":"110545349","s":1795990737,"e":1796018171,"kwh":54.92,"cost":null,"sc":false,"soc0":11,"soc1":100,"kw":null,"prov":"Michigan","town":"Newaygo"},
+{"id":"110563339","s":1796042859,"e":1796043723,"kwh":1.03,"cost":null,"sc":false,"soc0":98,"soc1":100,"kw":null,"prov":"Michigan","town":"Newaygo"},
+{"id":"110572613","s":1796056834,"e":1796057819,"kwh":13.81,"cost":7.25,"sc":true,"soc0":78,"soc1":100,"kw":null,"prov":"Michigan","town":"Big Rapids"}
 ]
