@@ -1,0 +1,87 @@
+[
+  {
+    "key": "2026-12-01",
+    "day": 91,
+    "date": "Dec 1",
+    "label": "Day 91 · Dec 1",
+    "km": 12,
+    "from": "Newaygo, Michigan",
+    "to": "Newaygo, Michigan",
+    "corridor": "Newaygo, Michigan",
+    "province": "Michigan",
+    "chargeStops": 1,
+    "chargeMinutes": 23,
+    "note": "Town level · delayed 24h",
+    "path": [
+      [
+        0.6357,
+        0.05
+      ],
+      [
+        0.7819,
+        0.284
+      ],
+      [
+        0.7694,
+        0.329
+      ],
+      [
+        0.7109,
+        0.374
+      ],
+      [
+        0.5689,
+        0.446
+      ],
+      [
+        0.4937,
+        0.491
+      ],
+      [
+        0.4269,
+        0.464
+      ],
+      [
+        0.3643,
+        0.473
+      ],
+      [
+        0.2181,
+        0.95
+      ]
+    ],
+    "stops": [
+      {
+        "x": 0.6357,
+        "y": 0.05,
+        "town": "Newaygo, Michigan",
+        "kind": "start",
+        "sessions": [
+          {
+            "network": "AC / destination",
+            "minutes": 23,
+            "socStart": 72,
+            "socEnd": 76
+          }
+        ]
+      },
+      {
+        "x": 0.2181,
+        "y": 0.95,
+        "town": "Grand Rapids, Michigan",
+        "kind": "charge",
+        "sessions": [
+          {
+            "network": "Supercharger",
+            "minutes": 17,
+            "socStart": 48,
+            "socEnd": 93
+          }
+        ]
+      }
+    ],
+    "kmPerPx": 0.0134,
+    "plotted": true,
+    "track": 3
+  }
+]
