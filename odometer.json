@@ -1,172 +1,199 @@
 {
-  "odometer": 60422,
+  "odometer": 60820,
   "goal": 1000000,
-  "day": 92,
-  "province": "Michigan",
-  "route": "Newaygo, Michigan",
-  "today": 546,
+  "day": 93,
+  "province": "Ontario",
+  "route": "Niagara Falls, Ontario",
+  "today": 37,
   "best": 1715,
   "bestDay": 81,
-  "avgPerDay": 658,
-  "chargeSessions": 6,
-  "chargeSupercharger": 2,
-  "chargeOther": 4,
-  "chargeLifetime": 381,
-  "chargeLifetimeSupercharger": 278,
-  "chargeLifetimeOther": 103,
+  "avgPerDay": 646,
+  "chargeSessions": 1,
+  "chargeSupercharger": 1,
+  "chargeOther": 0,
+  "chargeLifetime": 384,
+  "chargeLifetimeSupercharger": 280,
+  "chargeLifetimeOther": 104,
   "dayMap": {
-    "key": "2026-12-01",
-    "day": 91,
-    "date": "Dec 1",
-    "label": "Day 91 · Dec 1",
-    "km": 12,
-    "from": "Newaygo, Michigan",
-    "to": "Newaygo, Michigan",
-    "corridor": "Newaygo, Michigan",
-    "province": "Michigan",
-    "chargeStops": 1,
-    "chargeMinutes": 23,
+    "key": "2026-12-02",
+    "day": 92,
+    "date": "Dec 2",
+    "label": "Day 92 · Dec 2",
+    "km": 157,
+    "from": "New Hamburg, Ontario",
+    "to": "Niagara Falls, Ontario",
+    "corridor": "Niagara Falls, Ontario",
+    "province": "Ontario",
+    "chargeStops": 2,
+    "chargeMinutes": 32,
     "note": "Town level · delayed 24h",
     "path": [
       [
-        0.6357,
-        0.05
+        0.05,
+        0.35
       ],
       [
-        0.7819,
-        0.284
+        0.0598,
+        0.3664
       ],
       [
-        0.7694,
-        0.329
+        0.113,
+        0.341
       ],
       [
-        0.7109,
-        0.374
+        0.1414,
+        0.3374
       ],
       [
-        0.5689,
-        0.446
+        0.1684,
+        0.318
       ],
       [
-        0.4937,
-        0.491
+        0.1844,
+        0.312
       ],
       [
-        0.4269,
-        0.464
+        0.1873,
+        0.3071
       ],
       [
-        0.3643,
-        0.473
+        0.2337,
+        0.3458
       ],
       [
-        0.2181,
-        0.95
+        0.2429,
+        0.3349
+      ],
+      [
+        0.2742,
+        0.3319
+      ],
+      [
+        0.3102,
+        0.3065
+      ],
+      [
+        0.3476,
+        0.2908
+      ],
+      [
+        0.3664,
+        0.2902
+      ],
+      [
+        0.3743,
+        0.2872
+      ],
+      [
+        0.5,
+        0.471
+      ],
+      [
+        0.5357,
+        0.4299
+      ],
+      [
+        0.5399,
+        0.4317
+      ],
+      [
+        0.5425,
+        0.4395
+      ],
+      [
+        0.552,
+        0.4528
+      ],
+      [
+        0.5638,
+        0.497
+      ],
+      [
+        0.5773,
+        0.5314
+      ],
+      [
+        0.5824,
+        0.5369
+      ],
+      [
+        0.7118,
+        0.604
+      ],
+      [
+        0.7914,
+        0.6082
+      ],
+      [
+        0.8038,
+        0.6161
+      ],
+      [
+        0.8308,
+        0.6161
+      ],
+      [
+        0.8488,
+        0.6197
+      ],
+      [
+        0.8547,
+        0.6173
+      ],
+      [
+        0.898,
+        0.6318
+      ],
+      [
+        0.9255,
+        0.656
+      ],
+      [
+        0.95,
+        0.7128
       ]
     ],
     "stops": [
       {
-        "x": 0.6357,
-        "y": 0.05,
-        "town": "Newaygo, Michigan",
+        "x": 0.05,
+        "y": 0.35,
+        "town": "New Hamburg, Ontario",
         "kind": "start",
         "sessions": [
           {
             "network": "AC / destination",
-            "minutes": 23,
-            "socStart": 72,
-            "socEnd": 76
+            "minutes": 12,
+            "socStart": 98,
+            "socEnd": 100
           }
         ]
       },
       {
-        "x": 0.2181,
-        "y": 0.95,
-        "town": "Grand Rapids, Michigan",
-        "kind": "charge",
+        "x": 0.95,
+        "y": 0.7128,
+        "town": "Niagara Falls, Ontario",
+        "kind": "end",
         "sessions": [
           {
             "network": "Supercharger",
-            "minutes": 17,
-            "socStart": 48,
-            "socEnd": 93
+            "minutes": 20,
+            "socStart": 62,
+            "socEnd": 100
+          },
+          {
+            "network": "AC / destination",
+            "minutes": 19,
+            "socStart": 98,
+            "socEnd": 100
           }
         ]
       }
     ],
-    "kmPerPx": 0.0134,
+    "kmPerPx": 0.1995,
     "plotted": true,
     "track": 3
   },
   "dayMaps": [
-    {
-      "key": "2026-11-02",
-      "day": 62,
-      "date": "Nov 2",
-      "label": "Day 62 · Nov 2",
-      "km": 29,
-      "from": "Las Vegas, Nevada",
-      "to": "Las Vegas, Nevada",
-      "corridor": "Las Vegas, Nevada",
-      "province": "Nevada",
-      "chargeStops": 1,
-      "chargeMinutes": 20,
-      "note": "Town level · delayed 24h",
-      "path": [
-        [
-          0.7672,
-          0.05
-        ],
-        [
-          0.2328,
-          0.167
-        ],
-        [
-          0.2374,
-          0.149
-        ],
-        [
-          0.2328,
-          0.149
-        ],
-        [
-          0.3025,
-          0.95
-        ],
-        [
-          0.3025,
-          0.05
-        ],
-        [
-          0.7672,
-          0.05
-        ],
-        [
-          0.3025,
-          0.05
-        ]
-      ],
-      "stops": [
-        {
-          "x": 0.7672,
-          "y": 0.05,
-          "town": "Las Vegas, Nevada",
-          "kind": "start",
-          "sessions": [
-            {
-              "network": "Supercharger",
-              "minutes": 20,
-              "socStart": 47,
-              "socEnd": 90
-            }
-          ]
-        }
-      ],
-      "kmPerPx": 0.0134,
-      "plotted": true,
-      "track": 3
-    },
     {
       "key": "2026-11-03",
       "day": 63,
@@ -11525,56 +11552,288 @@
       "day": 91,
       "date": "Dec 1",
       "label": "Day 91 · Dec 1",
-      "km": 12,
+      "km": 546,
       "from": "Newaygo, Michigan",
-      "to": "Newaygo, Michigan",
-      "corridor": "Newaygo, Michigan",
-      "province": "Michigan",
-      "chargeStops": 1,
-      "chargeMinutes": 23,
+      "to": "New Hamburg, Ontario",
+      "corridor": "New Hamburg, Ontario",
+      "province": "Ontario",
+      "chargeStops": 6,
+      "chargeMinutes": 398,
       "note": "Town level · delayed 24h",
       "path": [
         [
-          0.6357,
-          0.05
+          0.0614,
+          0.3738
         ],
         [
-          0.7819,
-          0.284
+          0.0642,
+          0.3796
         ],
         [
-          0.7694,
-          0.329
+          0.0556,
+          0.3827
         ],
         [
-          0.7109,
-          0.374
+          0.0526,
+          0.3927
         ],
         [
-          0.5689,
-          0.446
+          0.0507,
+          0.4551
         ],
         [
-          0.4937,
-          0.491
+          0.0562,
+          0.4581
         ],
         [
-          0.4269,
-          0.464
+          0.0664,
+          0.4702
         ],
         [
-          0.3643,
-          0.473
+          0.0656,
+          0.4843
         ],
         [
-          0.2181,
-          0.95
+          0.0715,
+          0.5075
+        ],
+        [
+          0.0721,
+          0.5362
+        ],
+        [
+          0.0804,
+          0.5357
+        ],
+        [
+          0.0862,
+          0.5391
+        ],
+        [
+          0.087,
+          0.5519
+        ],
+        [
+          0.0929,
+          0.5604
+        ],
+        [
+          0.0965,
+          0.5813
+        ],
+        [
+          0.1024,
+          0.5817
+        ],
+        [
+          0.1098,
+          0.5868
+        ],
+        [
+          0.1141,
+          0.5813
+        ],
+        [
+          0.1105,
+          0.5883
+        ],
+        [
+          0.1016,
+          0.5819
+        ],
+        [
+          0.1055,
+          0.5894
+        ],
+        [
+          0.1119,
+          0.59
+        ],
+        [
+          0.113,
+          0.5924
+        ],
+        [
+          0.128,
+          0.5923
+        ],
+        [
+          0.1295,
+          0.5894
+        ],
+        [
+          0.1981,
+          0.5898
+        ],
+        [
+          0.2015,
+          0.5943
+        ],
+        [
+          0.2147,
+          0.5968
+        ],
+        [
+          0.224,
+          0.6102
+        ],
+        [
+          0.2512,
+          0.6234
+        ],
+        [
+          0.2681,
+          0.613
+        ],
+        [
+          0.2769,
+          0.6126
+        ],
+        [
+          0.28,
+          0.6173
+        ],
+        [
+          0.2885,
+          0.6189
+        ],
+        [
+          0.2985,
+          0.6262
+        ],
+        [
+          0.3347,
+          0.6026
+        ],
+        [
+          0.3516,
+          0.5843
+        ],
+        [
+          0.3707,
+          0.5698
+        ],
+        [
+          0.3763,
+          0.5583
+        ],
+        [
+          0.4053,
+          0.557
+        ],
+        [
+          0.4253,
+          0.5398
+        ],
+        [
+          0.4381,
+          0.5364
+        ],
+        [
+          0.4573,
+          0.5391
+        ],
+        [
+          0.4832,
+          0.5317
+        ],
+        [
+          0.4956,
+          0.5387
+        ],
+        [
+          0.5158,
+          0.5404
+        ],
+        [
+          0.5219,
+          0.5451
+        ],
+        [
+          0.5365,
+          0.5436
+        ],
+        [
+          0.5893,
+          0.5624
+        ],
+        [
+          0.6127,
+          0.554
+        ],
+        [
+          0.6183,
+          0.5481
+        ],
+        [
+          0.6353,
+          0.5538
+        ],
+        [
+          0.6421,
+          0.5436
+        ],
+        [
+          0.65,
+          0.5479
+        ],
+        [
+          0.6571,
+          0.5487
+        ],
+        [
+          0.6707,
+          0.5457
+        ],
+        [
+          0.7251,
+          0.547
+        ],
+        [
+          0.73,
+          0.5436
+        ],
+        [
+          0.8054,
+          0.5423
+        ],
+        [
+          0.818,
+          0.5247
+        ],
+        [
+          0.8532,
+          0.5058
+        ],
+        [
+          0.8602,
+          0.4892
+        ],
+        [
+          0.8872,
+          0.4715
+        ],
+        [
+          0.885,
+          0.4617
+        ],
+        [
+          0.9438,
+          0.4223
+        ],
+        [
+          0.9436,
+          0.4047
+        ],
+        [
+          0.95,
+          0.3927
         ]
       ],
       "stops": [
         {
-          "x": 0.6357,
-          "y": 0.05,
+          "x": 0.0614,
+          "y": 0.3738,
           "town": "Newaygo, Michigan",
           "kind": "start",
           "sessions": [
@@ -11587,8 +11846,34 @@
           ]
         },
         {
-          "x": 0.2181,
-          "y": 0.95,
+          "x": 0.95,
+          "y": 0.3927,
+          "town": "New Hamburg, Ontario",
+          "kind": "end",
+          "sessions": [
+            {
+              "network": "AC / destination",
+              "minutes": 57,
+              "socStart": 34,
+              "socEnd": 45
+            },
+            {
+              "network": "AC / destination",
+              "minutes": 1,
+              "socStart": 45,
+              "socEnd": 45
+            },
+            {
+              "network": "AC / destination",
+              "minutes": 279,
+              "socStart": 44,
+              "socEnd": 100
+            }
+          ]
+        },
+        {
+          "x": 0.0965,
+          "y": 0.5813,
           "town": "Grand Rapids, Michigan",
           "kind": "charge",
           "sessions": [
@@ -11599,15 +11884,208 @@
               "socEnd": 93
             }
           ]
+        },
+        {
+          "x": 0.6421,
+          "y": 0.5436,
+          "town": "Port Huron, Michigan",
+          "kind": "charge",
+          "sessions": [
+            {
+              "network": "Supercharger",
+              "minutes": 21,
+              "socStart": 6,
+              "socEnd": 75
+            }
+          ]
         }
       ],
-      "kmPerPx": 0.0134,
+      "kmPerPx": 0.6395,
+      "plotted": true,
+      "track": 3
+    },
+    {
+      "key": "2026-12-02",
+      "day": 92,
+      "date": "Dec 2",
+      "label": "Day 92 · Dec 2",
+      "km": 157,
+      "from": "New Hamburg, Ontario",
+      "to": "Niagara Falls, Ontario",
+      "corridor": "Niagara Falls, Ontario",
+      "province": "Ontario",
+      "chargeStops": 2,
+      "chargeMinutes": 32,
+      "note": "Town level · delayed 24h",
+      "path": [
+        [
+          0.05,
+          0.35
+        ],
+        [
+          0.0598,
+          0.3664
+        ],
+        [
+          0.113,
+          0.341
+        ],
+        [
+          0.1414,
+          0.3374
+        ],
+        [
+          0.1684,
+          0.318
+        ],
+        [
+          0.1844,
+          0.312
+        ],
+        [
+          0.1873,
+          0.3071
+        ],
+        [
+          0.2337,
+          0.3458
+        ],
+        [
+          0.2429,
+          0.3349
+        ],
+        [
+          0.2742,
+          0.3319
+        ],
+        [
+          0.3102,
+          0.3065
+        ],
+        [
+          0.3476,
+          0.2908
+        ],
+        [
+          0.3664,
+          0.2902
+        ],
+        [
+          0.3743,
+          0.2872
+        ],
+        [
+          0.5,
+          0.471
+        ],
+        [
+          0.5357,
+          0.4299
+        ],
+        [
+          0.5399,
+          0.4317
+        ],
+        [
+          0.5425,
+          0.4395
+        ],
+        [
+          0.552,
+          0.4528
+        ],
+        [
+          0.5638,
+          0.497
+        ],
+        [
+          0.5773,
+          0.5314
+        ],
+        [
+          0.5824,
+          0.5369
+        ],
+        [
+          0.7118,
+          0.604
+        ],
+        [
+          0.7914,
+          0.6082
+        ],
+        [
+          0.8038,
+          0.6161
+        ],
+        [
+          0.8308,
+          0.6161
+        ],
+        [
+          0.8488,
+          0.6197
+        ],
+        [
+          0.8547,
+          0.6173
+        ],
+        [
+          0.898,
+          0.6318
+        ],
+        [
+          0.9255,
+          0.656
+        ],
+        [
+          0.95,
+          0.7128
+        ]
+      ],
+      "stops": [
+        {
+          "x": 0.05,
+          "y": 0.35,
+          "town": "New Hamburg, Ontario",
+          "kind": "start",
+          "sessions": [
+            {
+              "network": "AC / destination",
+              "minutes": 12,
+              "socStart": 98,
+              "socEnd": 100
+            }
+          ]
+        },
+        {
+          "x": 0.95,
+          "y": 0.7128,
+          "town": "Niagara Falls, Ontario",
+          "kind": "end",
+          "sessions": [
+            {
+              "network": "Supercharger",
+              "minutes": 20,
+              "socStart": 62,
+              "socEnd": 100
+            },
+            {
+              "network": "AC / destination",
+              "minutes": 19,
+              "socStart": 98,
+              "socEnd": 100
+            }
+          ]
+        }
+      ],
+      "kmPerPx": 0.1995,
       "plotted": true,
       "track": 3
     }
   ],
-  "asOf": "2026-12-01",
-  "updatedAt": "2026-12-02T16:07:41.112Z",
+  "asOf": "2026-12-03",
+  "updatedAt": "2026-12-03T18:10:58.698Z",
   "embargoHours": 0,
   "locationEmbargoHours": 24,
   "liveKm": true,
@@ -15623,6 +16101,56 @@
           "town": "Newaygo",
           "day": 90,
           "date": "Nov 30"
+        },
+        {
+          "t": 2.4,
+          "wh": 198,
+          "km": 71,
+          "prov": "Michigan",
+          "ctry": "US",
+          "town": "Grand Rapids",
+          "day": 91,
+          "date": "Dec 1"
+        },
+        {
+          "t": 5.3,
+          "wh": 173,
+          "km": 42,
+          "prov": "Michigan",
+          "ctry": "US",
+          "town": "Saranac",
+          "day": 91,
+          "date": "Dec 1"
+        },
+        {
+          "t": 5.2,
+          "wh": 173,
+          "km": 243,
+          "prov": "Michigan",
+          "ctry": "US",
+          "town": "Port Huron",
+          "day": 91,
+          "date": "Dec 1"
+        },
+        {
+          "t": 4.2,
+          "wh": 146,
+          "km": 163,
+          "prov": "Ontario",
+          "ctry": "CA",
+          "town": "New Hamburg",
+          "day": 91,
+          "date": "Dec 1"
+        },
+        {
+          "t": 7.8,
+          "wh": 143,
+          "km": 157,
+          "prov": "Ontario",
+          "ctry": "CA",
+          "town": "Niagara Falls",
+          "day": 92,
+          "date": "Dec 2"
         }
       ],
       "median": 152,
@@ -15688,18 +16216,18 @@
         },
         {
           "t": 3,
-          "wh": 185,
-          "n": 9
+          "wh": 187,
+          "n": 10
         },
         {
           "t": 5,
-          "wh": 210,
-          "n": 4
+          "wh": 176,
+          "n": 7
         },
         {
           "t": 7,
           "wh": 162,
-          "n": 29
+          "n": 30
         },
         {
           "t": 9,
@@ -18794,9 +19322,42 @@
               "town": "Big Rapids",
               "day": 90,
               "date": "Nov 30"
+            },
+            {
+              "min": 17,
+              "kwh": 27.8,
+              "soc0": 48,
+              "soc1": 93,
+              "prov": "Michigan",
+              "ctry": "US",
+              "town": "Grand Rapids",
+              "day": 91,
+              "date": "Dec 1"
+            },
+            {
+              "min": 21,
+              "kwh": 42.4,
+              "soc0": 6,
+              "soc1": 75,
+              "prov": "Michigan",
+              "ctry": "US",
+              "town": "Port Huron",
+              "day": 91,
+              "date": "Dec 1"
+            },
+            {
+              "min": 20,
+              "kwh": 23.3,
+              "soc0": 62,
+              "soc1": 100,
+              "prov": "Ontario",
+              "ctry": "CA",
+              "town": "Niagara Falls",
+              "day": 92,
+              "date": "Dec 2"
             }
           ],
-          "n": 275,
+          "n": 278,
           "median": 17,
           "mean": 17,
           "shortest": {
@@ -19595,21 +20156,54 @@
               "town": "Newaygo",
               "day": 91,
               "date": "Dec 1"
+            },
+            {
+              "min": 57,
+              "kwh": 7,
+              "soc0": 34,
+              "soc1": 45,
+              "prov": "Ontario",
+              "ctry": "CA",
+              "town": "New Hamburg",
+              "day": 91,
+              "date": "Dec 1"
+            },
+            {
+              "min": 1,
+              "kwh": 0.1,
+              "soc0": 45,
+              "soc1": 45,
+              "prov": "Ontario",
+              "ctry": "CA",
+              "town": "New Hamburg",
+              "day": 91,
+              "date": "Dec 1"
+            },
+            {
+              "min": 12,
+              "kwh": 1,
+              "soc0": 98,
+              "soc1": 100,
+              "prov": "Ontario",
+              "ctry": "CA",
+              "town": "New Hamburg",
+              "day": 92,
+              "date": "Dec 2"
             }
           ],
-          "n": 70,
-          "median": 34,
-          "mean": 51,
+          "n": 73,
+          "median": 33,
+          "mean": 50,
           "shortest": {
-            "min": 5,
-            "kwh": 0.4,
-            "soc0": 98,
-            "soc1": 99,
-            "prov": "Quebec",
+            "min": 1,
+            "kwh": 0.1,
+            "soc0": 45,
+            "soc1": 45,
+            "prov": "Ontario",
             "ctry": "CA",
-            "town": "Québec",
-            "day": 34,
-            "date": "Oct 5"
+            "town": "New Hamburg",
+            "day": 91,
+            "date": "Dec 1"
           },
           "longest": {
             "min": 236,
@@ -19868,21 +20462,32 @@
               "town": "Newaygo",
               "day": 89,
               "date": "Nov 29"
+            },
+            {
+              "min": 279,
+              "kwh": 34.6,
+              "soc0": 44,
+              "soc1": 100,
+              "prov": "Ontario",
+              "ctry": "CA",
+              "town": "New Hamburg",
+              "day": 91,
+              "date": "Dec 1"
             }
           ],
-          "n": 22,
-          "median": 499,
-          "mean": 615,
+          "n": 23,
+          "median": 496,
+          "mean": 600,
           "shortest": {
-            "min": 295,
-            "kwh": 35.5,
-            "soc0": 14,
-            "soc1": 70,
-            "prov": "Yukon",
+            "min": 279,
+            "kwh": 34.6,
+            "soc0": 44,
+            "soc1": 100,
+            "prov": "Ontario",
             "ctry": "CA",
-            "town": "Marsh Lake",
-            "day": 6,
-            "date": "Sep 7"
+            "town": "New Hamburg",
+            "day": 91,
+            "date": "Dec 1"
           },
           "longest": {
             "min": 1151,
@@ -19900,24 +20505,24 @@
       "nightMin": 240
     },
     "autopilot": {
-      "km": 54332,
+      "km": 54554,
       "pct": 91.7
     },
     "energy": {
-      "used": 9154,
-      "added": 9858,
-      "overhead": 7.1,
-      "whPerKm": 155,
+      "used": 9187,
+      "added": 9897,
+      "overhead": 7.2,
+      "whPerKm": 154,
       "kmPerKwh": 6.5,
       "packKwh": 62,
       "rangeEst": 401
     },
     "cost": {
-      "total": 3131.97,
-      "supercharger": 3131.97,
+      "total": 3143.17,
+      "supercharger": 3143.17,
       "other": 0,
       "perKm": 0.053,
-      "sessions": 276,
+      "sessions": 278,
       "currency": "CAD"
     },
     "chargeCurve": {
@@ -19979,8 +20584,8 @@
         },
         {
           "soc": 80,
-          "kw": 37,
-          "n": 13
+          "kw": 39,
+          "n": 14
         },
         {
           "soc": 85,
@@ -19989,8 +20594,8 @@
         },
         {
           "soc": 90,
-          "kw": 34,
-          "n": 4
+          "kw": 41,
+          "n": 5
         },
         {
           "soc": 95,
@@ -20000,10 +20605,10 @@
         {
           "soc": 100,
           "kw": 4,
-          "n": 5
+          "n": 6
         }
       ],
-      "sessions": 373,
+      "sessions": 376,
       "note": "Average power per session, pooled by state of charge"
     },
     "battery": null,
@@ -20043,16 +20648,6 @@
     ]
   },
   "days": [
-    {
-      "key": "2026-11-02",
-      "label": "D 62",
-      "km": 29
-    },
-    {
-      "key": "2026-11-03",
-      "label": "D 63",
-      "km": 53
-    },
     {
       "key": "2026-11-04",
       "label": "D 64",
@@ -20192,16 +20787,49 @@
       "key": "2026-12-01",
       "label": "D 91",
       "km": 546
+    },
+    {
+      "key": "2026-12-02",
+      "label": "D 92",
+      "km": 192
+    },
+    {
+      "key": "2026-12-03",
+      "label": "D 93",
+      "km": 37
     }
   ],
   "log": [
     {
+      "key": "2026-12-03",
+      "day": "Day 93",
+      "date": "Dec 3",
+      "province": "—",
+      "from": "—",
+      "to": "—",
+      "km": "37",
+      "chargeMinutes": 13,
+      "note": ""
+    },
+    {
+      "key": "2026-12-02",
+      "day": "Day 92",
+      "date": "Dec 2",
+      "province": "Ontario",
+      "from": "New Hamburg, Ontario",
+      "to": "Niagara Falls, Ontario",
+      "plotted": true,
+      "km": "192",
+      "chargeMinutes": 51,
+      "note": ""
+    },
+    {
       "key": "2026-12-01",
       "day": "Day 91",
       "date": "Dec 1",
-      "province": "Michigan",
+      "province": "Ontario",
       "from": "Newaygo, Michigan",
-      "to": "Newaygo, Michigan",
+      "to": "New Hamburg, Ontario",
       "plotted": true,
       "km": "546",
       "chargeMinutes": 398,
@@ -20289,30 +20917,6 @@
       "plotted": true,
       "km": "23",
       "chargeMinutes": 22,
-      "note": ""
-    },
-    {
-      "key": "2026-11-23",
-      "day": "Day 83",
-      "date": "Nov 23",
-      "province": "Massachusetts",
-      "from": "Paxtonia, Pennsylvania",
-      "to": "Somerville, Massachusetts",
-      "plotted": true,
-      "km": "894",
-      "chargeMinutes": 719,
-      "note": ""
-    },
-    {
-      "key": "2026-11-22",
-      "day": "Day 82",
-      "date": "Nov 22",
-      "province": "Pennsylvania",
-      "from": "Columbia, Missouri",
-      "to": "Paxtonia, Pennsylvania",
-      "plotted": true,
-      "km": "1,557",
-      "chargeMinutes": 131,
       "note": ""
     }
   ]

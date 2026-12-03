@@ -1,3 +1,10 @@
 [
-{"id":"110629145","s":1796135077,"e":1796136477,"kwh":2.64,"cost":null,"sc":false,"soc0":72,"soc1":76,"kw":null,"prov":"Michigan","town":"Newaygo"}
+{"id":"110629145","s":1796135077,"e":1796136477,"kwh":2.64,"cost":null,"sc":false,"soc0":72,"soc1":76,"kw":null,"prov":"Michigan","town":"Newaygo"},
+{"id":"110633246","s":1796141768,"e":1796142812,"kwh":27.8,"cost":15.58,"sc":true,"soc0":48,"soc1":93,"kw":null,"prov":"Michigan","town":"Grand Rapids"},
+{"id":"110641109","s":1796154833,"e":1796156102,"kwh":42.38,"cost":21.65,"sc":true,"soc0":6,"soc1":75,"kw":null,"prov":"Michigan","town":"Port Huron"},
+{"id":"110648640","s":1796163700,"e":1796167116,"kwh":6.96,"cost":null,"sc":false,"soc0":34,"soc1":45,"kw":null,"prov":"Ontario","town":"New Hamburg"},
+{"id":"110648688","s":1796167143,"e":1796167196,"kwh":0.1,"cost":null,"sc":false,"soc0":45,"soc1":45,"kw":null,"prov":"Ontario","town":"New Hamburg"},
+{"id":"110674299","s":1796182091,"e":1796198804,"kwh":34.63,"cost":null,"sc":false,"soc0":44,"soc1":100,"kw":null,"prov":"Ontario","town":"New Hamburg"},
+{"id":"110690761","s":1796222059,"e":1796222806,"kwh":0.98,"cost":null,"sc":false,"soc0":98,"soc1":100,"kw":null,"prov":"Ontario","town":"New Hamburg"},
+{"id":"110697079","s":1796231356,"e":1796232585,"kwh":23.25,"cost":6.79,"sc":true,"soc0":62,"soc1":100,"kw":null,"prov":"Ontario","town":"Niagara Falls"}
 ]
