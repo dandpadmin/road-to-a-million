@@ -1,4 +1,9 @@
-const { Eyebrow, Plate, StatReadout, ProgressRule, Badge } = window.RoadToAMillionDesignSystem_6606d4;
+const { Eyebrow, StatReadout, ProgressRule, Badge } = window.RoadToAMillionDesignSystem_6606d4;
+
+/* No boxes: sections sit straight on the page background (Dan, Dec 2026).
+   Plate is kept as a name so call sites don't change, but it draws a plain
+   grid with no fill, border, radius or padding. */
+const Plate = ({ style, className, children }) => <div className={className} style={{ display: 'grid', alignContent: 'start', ...(style || {}), borderRadius: 0 }}>{children}</div>;
 
 /* The data panels sit on a raised grey rather than on the page ground — 6% bone
    over midnight, so stacked panels separate without the page flipping light.
@@ -44,11 +49,11 @@ const HEAD_FONT = '"Montserrat", "Arial", sans-serif';
    own (maps, charts) pass rule={false} — the inner frame already separates.
    `right` holds the panel's controls or a short caption. */
 const OUTLINE = 'rgba(246,240,227,.18)';
-function BandHead({ children, right, pad = 26, inset, size = 18, rule = true }) {
+function BandHead({ children, right, pad = 26, inset, size = 18, rule = true, color }) {
   const x = inset !== undefined ? inset : Math.max(pad, 18);
   return (
     <div className="rtam-band" style={{ margin: '-' + pad + 'px -' + pad + 'px 0', padding: Math.max(14, Math.round(pad * 0.7)) + 'px ' + x + 'px ' + (rule ? Math.round(size * 0.6) : 0) + 'px', borderBottom: rule ? '1px solid ' + OUTLINE : 'none', display: 'flex', alignItems: 'center', justifyContent: 'space-between', columnGap: 14, rowGap: 8, flexWrap: 'wrap' }}>
-      <span style={{ fontFamily: HEAD_FONT, fontWeight: 600, fontSize: size, lineHeight: 1.15, letterSpacing: '-.03em', color: BRONZE_D }}>{children}</span>
+      <span style={{ fontFamily: HEAD_FONT, fontWeight: 600, fontSize: size, lineHeight: 1.15, letterSpacing: '-.03em', color: color || BRONZE_D }}>{children}</span>
       {right && <span style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>{right}</span>}
     </div>
   );
@@ -73,6 +78,7 @@ function BandButton({ active, onClick, href, children }) {
   st.id = 'rtam-counter-style';
   st.textContent = [
     '.rtam-counters{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:clamp(28px,3.5vw,56px)}',
+    '@media (max-width:860px){.rtam-daymap-frame{margin:0 -18px}}',
     '@media (max-width:860px){.rtam-counters{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:18px;gap:28px;margin:0 -18px;padding:0 18px 6px;scrollbar-width:none}.rtam-counters::-webkit-scrollbar{display:none}.rtam-counters>*{flex:0 0 72%;scroll-snap-align:start}}',
   ].join('');
   document.head.appendChild(st);
@@ -153,7 +159,7 @@ function DistanceBars({ days, activeKey, onSelect, head, headRight }) {
   const max = Math.max(...days.map(d => d.km));
   return (
     <Plate tone="raised" pad={24} style={{ gap: 12, borderRadius: RR }}>
-      {head && <BandHead pad={24} right={headRight}>{head}</BandHead>}
+      {head && <BandHead pad={0} inset={0} right={headRight} rule={false}>{head}</BandHead>}
       <div style={{ display: 'flex', alignItems: 'flex-end', gap: 6, height: 96, marginTop: head ? 12 : 0, borderBottom: '1px solid ' + HAIR }}>
         {days.map((d, i) => {
           const selectable = !!(onSelect && d.key);
@@ -351,7 +357,7 @@ function DayMap({ map, right }) {
        the map sits on the panel colour, edge to edge. */
     <section style={{ display: 'grid', gap: 14 }} aria-label={title}>
       <BandHead pad={0} inset={0} rule={false} right={right}>{title}</BandHead>
-      <div ref={boxRef} className="rtam-daymap-frame" style={{ position: 'relative', background: PANEL, border: plotted ? 'none' : '1px dashed ' + HAIR, borderRadius: RR, overflow: 'visible' }} onClick={() => setOpenStop(null)}>
+      <div ref={boxRef} className="rtam-daymap-frame" style={{ position: 'relative', background: PANEL, border: plotted ? 'none' : '1px dashed ' + HAIR, overflow: 'visible' }} onClick={() => setOpenStop(null)}>
         {/* aspect-ratio keeps the box at the viewBox's shape, so the equal-scale
             projection is not stretched by the column width. */}
         <svg viewBox={'0 0 ' + W + ' ' + H} preserveAspectRatio="none" style={{ display: 'block', width: '100%', height: 'auto', aspectRatio: W + ' / ' + H, borderRadius: RR }}>

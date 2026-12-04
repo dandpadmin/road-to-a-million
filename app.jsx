@@ -1,4 +1,4 @@
-const { Badge, Wordmark, Eyebrow, Plate, StatReadout, ProgressRule, Chip } = window.RoadToAMillionDesignSystem_6606d4;
+const { Badge, Wordmark, Eyebrow, StatReadout, ProgressRule, Chip } = window.RoadToAMillionDesignSystem_6606d4;
 const { DayMap, DayList, EfficiencyScatter, ChargeTimes, ChargeCurve, NerdStat, FirmwareLog, RouteMap, BandHead, BandButton, bandNote, Dropdowns, Dropdown, CountUp, DayStrip, ChargingByMonth, RecentCharges, OtherCosts, rtamMoney } = window;
 const { useState, useEffect } = React;
 const FALLBACK = window.RTAM_DATA;
@@ -69,7 +69,7 @@ function App() {
   const daysLeft = D.avgPerDay > 0 ? Math.round(remaining / D.avgPerDay) : null;
 
   return (
-    <div style={{ minHeight: '100vh' }}>
+    <div style={{ minHeight: '100vh', overflowX: 'clip' }}>
       <div className="rtam-topbar" style={{ position: 'sticky', top: 0, zIndex: 40, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 24, padding: '0 40px', minHeight: 56, background: 'rgba(28,36,44,.86)', backdropFilter: 'blur(14px)', borderBottom: '1px solid rgba(246,240,227,.14)' }}>
         {/* "every 2H" mirrors the cron in .github/workflows/snapshot.yml; change both together. */}
         <span className="rtam-topbar-status" style={{ fontFamily: '"Montserrat", "Arial", sans-serif', fontWeight: 600, fontSize: 13, textAlign: 'center', letterSpacing: '-.01em', color: D.liveKm ? '#E8B33A' : '#00B4D9' }}>● {D.liveKm ? 'Km every 2H · map delayed ' + (D.locationEmbargoHours ?? 24) + 'H' : 'Delayed ' + (D.embargoHours ?? 24) + 'H'} · through Day {D.day}{stamp ? ' · updated ' + stamp : ''}</span>
@@ -147,8 +147,12 @@ function App() {
             <BandButton href="archive.html">Archive</BandButton>
           </React.Fragment>} />
 
+        {/* Colour change, not a box: a full-bleed copper band behind Every Road
+            So Far, easing back to the page navy before The Full Record. */}
         {RouteMap && (
-          <RouteMap data={route} base={base} head="Every Road So Far" headRight={<span style={bandNote}>Since Day 1 · a glow means driven more than once</span>} />
+          <div className="rtam-copperband" style={{ marginInline: 'calc(50% - 50vw)', paddingInline: 'calc(50vw - 50%)', paddingBlock: '56px 64px', background: 'linear-gradient(180deg, #B08A5C 0%, #A47D51 55%, #94703F 100%)' }}>
+            <RouteMap onCopper data={route} base={base} head="Every Road So Far" headRight={<span style={{ ...bandNote, color: 'rgba(28,36,44,.75)' }}>Since Day 1 · a glow means driven more than once</span>} />
+          </div>
         )}
 
         {/* Everything below the big map sits in dropdowns, closed on arrival,

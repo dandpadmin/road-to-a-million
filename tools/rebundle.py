@@ -33,6 +33,14 @@ for u in babel:
         src = (ROOT / name).read_text()
         if head == src[:400] or ('function ' + name[:-4] + '(' in decode(man[u]).decode()):
             by_head[name] = u
+# Each source defines a function no other file does; find its module by that,
+# so editing a file's first lines can't make it unfindable.
+MARK = {'Panels.jsx': 'function BandHead(', 'Nerd.jsx': 'function EfficiencyScatter('}
+for name, mark in MARK.items():
+    if name not in by_head:
+        for u in babel:
+            if mark in decode(man[u]).decode() and u not in by_head.values():
+                by_head[name] = u; break
 for name in ('Panels.jsx', 'Nerd.jsx'):
     if name not in by_head:
         # fall back on the first identifying line

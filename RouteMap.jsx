@@ -141,7 +141,9 @@ function GlowSwatch({ n }) {
   );
 }
 
-function RouteMap({ data, base, head, headRight }) {
+function RouteMap({ data, base, head, headRight, onCopper }) {
+  /* On the copper band the text around the map switches to navy; the map itself stays dark. */
+  const NAVY_TXT = 'rgba(28,36,44,.85)', NAVY_DIM = 'rgba(28,36,44,.62)', NAVY_HAIR = 'rgba(28,36,44,.28)';
   const P = React.useMemo(() => (data && data.days && data.days.length ? prepare(data) : null), [data]);
   const B = React.useMemo(() => (base ? {
     land: new Path2D(base.land), lakes: new Path2D(base.lakes), subunits: new Path2D(base.subunits), borders: new Path2D(base.borders),
@@ -431,18 +433,18 @@ function RouteMap({ data, base, head, headRight }) {
 
   return (
     <section style={{ display: 'grid', gap: 14 }} aria-label={head || 'Route map'}>
-      {head && window.BandHead && <window.BandHead pad={0} inset={0} right={headRight} rule={false}>{head}</window.BandHead>}
+      {head && window.BandHead && <window.BandHead pad={0} inset={0} right={headRight} rule={false} color={onCopper ? '#1C242C' : undefined}>{head}</window.BandHead>}
       {mapBox}
       {full && <div style={{ aspectRatio: narrow ? '1 / 1' : '16 / 10', margin: bleed ? '0 -' + PAGE_PAD_PHONE + 'px' : 0 }}></div>}
-      <div style={{ display: 'flex', gap: '10px 18px', flexWrap: 'wrap', alignItems: 'center', ...mono }}>
+      <div style={{ display: 'flex', gap: '10px 18px', flexWrap: 'wrap', alignItems: 'center', ...mono, color: onCopper ? NAVY_TXT : mono.color }}>
         <span style={{ display: 'inline-flex', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>
           {[1, 2, 3, 5].map((n) => (
             <span key={n} style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><GlowSwatch n={n} />{n === 5 ? '5×+' : n + '×'}</span>
           ))}
         </span>
-        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 7 }}><span style={{ width: 8, height: 8, background: BRONZE_D, display: 'inline-block' }}></span>Day 1 · Winkler HQ</span>
+        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 7 }}><span style={{ width: 8, height: 8, background: onCopper ? '#1C242C' : BRONZE_D, display: 'inline-block' }}></span>Day 1 · Winkler HQ</span>
         <span style={{ display: 'inline-flex', alignItems: 'center', gap: 7 }}><span style={{ width: 8, height: 8, borderRadius: '50%', background: CYAN_LINE, display: 'inline-block' }}></span>{asOf ? 'Through ' + asOf : 'Latest cleared point'}</span>
-        <span style={{ marginLeft: 'auto', color: INK_4 }}>{(data && data.note) || 'Town level · delayed 24h'}</span>
+        <span style={{ marginLeft: 'auto', color: onCopper ? NAVY_DIM : INK_4 }}>{(data && data.note) || 'Town level · delayed 24h'}</span>
       </div>
       {S && (
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(170px, 1fr))', gap: 10 }}>
@@ -451,9 +453,9 @@ function RouteMap({ data, base, head, headRight }) {
             [S.repeatPct + '%', 'of that road was driven more than once'],
             [S.repeatDays + ' of ' + S.days, 'days drove a road for the second time or more'],
           ].map(([b, s]) => (
-            <div key={s} style={{ borderTop: '1px solid ' + HAIR, paddingTop: 10, display: 'grid', gap: 2 }}>
-              <span style={{ fontFamily: 'var(--font-mono, "IBM Plex Mono", monospace)', fontWeight: 600, fontSize: 20, lineHeight: 1.1, fontVariantNumeric: 'tabular-nums', color: '#F6F0E3' }}>{b}</span>
-              <span style={{ fontFamily: '"Montserrat", "Arial", sans-serif', fontWeight: 600, fontSize: 14, letterSpacing: '-.01em', color: INK_3 }}>{s}</span>
+            <div key={s} style={{ borderTop: '1px solid ' + (onCopper ? NAVY_HAIR : HAIR), paddingTop: 10, display: 'grid', gap: 2 }}>
+              <span style={{ fontFamily: 'var(--font-mono, "IBM Plex Mono", monospace)', fontWeight: 600, fontSize: 20, lineHeight: 1.1, fontVariantNumeric: 'tabular-nums', color: onCopper ? '#1C242C' : '#F6F0E3' }}>{b}</span>
+              <span style={{ fontFamily: '"Montserrat", "Arial", sans-serif', fontWeight: 600, fontSize: 14, letterSpacing: '-.01em', color: onCopper ? NAVY_TXT : INK_3 }}>{s}</span>
             </div>
           ))}
         </div>
