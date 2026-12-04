@@ -207,11 +207,29 @@ function DistanceBars({ days, activeKey, onSelect, head, headRight, tone }) {
 const townOnly = (s) => String(s || '—').split(',')[0].trim();
 const provinceOf = (s) => { const p = String(s || '').split(','); return p.length > 1 ? p[p.length - 1].trim() : ''; };
 
+/* Province and state names shortened to their postal codes for the route
+   line, so it stays on one line on a phone ("New Hamburg, ON → Newaygo, MI"). */
+const REGION_CODE = {
+  'British Columbia': 'BC', 'Alberta': 'AB', 'Saskatchewan': 'SK', 'Manitoba': 'MB', 'Ontario': 'ON', 'Quebec': 'QC', 'Québec': 'QC',
+  'New Brunswick': 'NB', 'Nova Scotia': 'NS', 'Prince Edward Island': 'PE', 'Newfoundland and Labrador': 'NL', 'Yukon': 'YT',
+  'Northwest Territories': 'NT', 'Nunavut': 'NU',
+  'Alabama': 'AL', 'Alaska': 'AK', 'Arizona': 'AZ', 'Arkansas': 'AR', 'California': 'CA', 'Colorado': 'CO', 'Connecticut': 'CT',
+  'Delaware': 'DE', 'District of Columbia': 'DC', 'Florida': 'FL', 'Georgia': 'GA', 'Hawaii': 'HI', 'Idaho': 'ID', 'Illinois': 'IL',
+  'Indiana': 'IN', 'Iowa': 'IA', 'Kansas': 'KS', 'Kentucky': 'KY', 'Louisiana': 'LA', 'Maine': 'ME', 'Maryland': 'MD',
+  'Massachusetts': 'MA', 'Michigan': 'MI', 'Minnesota': 'MN', 'Mississippi': 'MS', 'Missouri': 'MO', 'Montana': 'MT',
+  'Nebraska': 'NE', 'Nevada': 'NV', 'New Hampshire': 'NH', 'New Jersey': 'NJ', 'New Mexico': 'NM', 'New York': 'NY',
+  'North Carolina': 'NC', 'North Dakota': 'ND', 'Ohio': 'OH', 'Oklahoma': 'OK', 'Oregon': 'OR', 'Pennsylvania': 'PA',
+  'Rhode Island': 'RI', 'South Carolina': 'SC', 'South Dakota': 'SD', 'Tennessee': 'TN', 'Texas': 'TX', 'Utah': 'UT',
+  'Vermont': 'VT', 'Virginia': 'VA', 'Washington': 'WA', 'West Virginia': 'WV', 'Wisconsin': 'WI', 'Wyoming': 'WY',
+};
+const regionCode = (p) => REGION_CODE[p] || p;
+const shortPlace = (s) => { const t = townOnly(s), p = provinceOf(s); return p ? t + ', ' + regionCode(p) : t; };
+
 function routeLabel(from, to, fallback) {
-  if (!from || !to || from === '—' || to === '—') return fallback || '—';
+  if (!from || !to || from === '—' || to === '—') return fallback ? regionCode(fallback) : '—';
   const pf = provinceOf(from), pt = provinceOf(to);
-  if (pf && pf === pt) return townOnly(from) + ' → ' + townOnly(to) + ' · ' + pt;
-  return from + ' → ' + to;
+  if (pf && pf === pt) return townOnly(from) + ' → ' + townOnly(to) + ', ' + regionCode(pt);
+  return shortPlace(from) + ' → ' + shortPlace(to);
 }
 
 /* Today is still inside the location embargo, so it has no route and no map.
@@ -529,10 +547,16 @@ function DayStrip({ rows, activeKey, onSelect }) {
   const FILL = DAY_HL, PAGE = NAVY, R = 10;
   return (
     <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: 10, minWidth: 0 }}>
-      <div style={{ fontFamily: HEAD_FONT, fontWeight: 600, fontSize: 16, lineHeight: 1.45, letterSpacing: '-.01em', color: INK, minHeight: 23 }}>
-        {open ? (open.plotted ? routeLabel(open.from, open.to, open.province) : SOON) : 'Pick a day to see its route'}
-        {open && open.note && <span style={{ display: 'block', fontSize: 14, color: INK_3, marginTop: 4 }}>{open.note}</span>}
-      </div>
+      {/* One line, fixed height, so changing day never shifts the page; a
+          name too long for the screen ends in an ellipsis (full text on hover). */}
+      {(() => {
+        const line = open ? (open.plotted ? routeLabel(open.from, open.to, open.province) : SOON) : 'Pick a day to see its route';
+        return (
+          <div title={line + (open && open.note ? ' · ' + open.note : '')} style={{ fontFamily: HEAD_FONT, fontWeight: 600, fontSize: 'clamp(14px, 4.1vw, 16px)', lineHeight: '24px', height: 24, letterSpacing: '-.01em', color: INK, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+            {line}{open && open.note && <span style={{ color: INK_3 }}>{' · ' + open.note}</span>}
+          </div>
+        );
+      })()}
       <div ref={stripRef} className="rtam-daystrip" style={{ display: 'flex', alignItems: 'flex-end', gap: 10, overflowX: 'auto', scrollbarWidth: 'none', WebkitOverflowScrolling: 'touch', overscrollBehaviorX: 'contain' }}>
         {rows.map((r, i) => {
           const can = !!(r.plotted && onSelect);
