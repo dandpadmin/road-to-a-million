@@ -31,6 +31,22 @@ function niceScale(min, max, steps) {
    2°C band. */
 const CTRY = { CA: { color: CYAN_LINE, label: 'Canada' }, US: { color: BRONZE_D, label: 'United States' } };
 const HEAD = '"Montserrat", "Arial", sans-serif';
+/* Readable text and controls, after the driveprotected.com theme: notes in
+   sentence case at 14px (its --text-sm), filters as round pill buttons, and a
+   select like its form inputs. Figures stay in mono. */
+const NOTE = { fontFamily: HEAD, fontWeight: 600, fontSize: 14, lineHeight: 1.5, letterSpacing: '-.01em', color: INK_2 };
+const NOTE_DIM = { ...NOTE, fontSize: 13, color: INK_3 };
+function Pill({ active, onClick, children, color }) {
+  return (
+    <button type="button" onClick={onClick} aria-pressed={active ? 'true' : 'false'} className="rtam-pill"
+      style={{ display: 'inline-flex', alignItems: 'center', gap: 8, padding: '9px 18px', borderRadius: 999, cursor: 'pointer', whiteSpace: 'nowrap', fontFamily: HEAD, fontWeight: 600, fontSize: 15, lineHeight: 1.2, letterSpacing: '-.01em', border: '2px solid ' + (active ? INK : 'rgba(246,240,227,.22)'), background: active ? INK : 'transparent', color: active ? '#1C242C' : INK }}>
+      {color && <span style={{ width: 10, height: 10, borderRadius: 999, background: color, display: 'inline-block' }}></span>}
+      {children}
+    </button>
+  );
+}
+const SELECT_BG = '#1C242C url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2712%27 height=%278%27%3E%3Cpath d=%27M1 1l5 5 5-5%27 fill=%27none%27 stroke=%27%23F6F0E3%27 stroke-width=%271.6%27/%3E%3C/svg%3E") no-repeat right 16px center';
+const SELECT = { appearance: 'none', WebkitAppearance: 'none', width: '100%', minHeight: 48, padding: '12px 44px 12px 16px', borderRadius: 8, border: '1px solid rgba(246,240,227,.3)', background: SELECT_BG, color: INK, fontFamily: HEAD, fontWeight: 600, fontSize: 16, lineHeight: 1.3, letterSpacing: '-.01em', cursor: 'pointer' };
 function EfficiencyScatter({ data, head, headRight }) {
   const Band = window.BandHead;
   const pts = (data && data.points) || [];
@@ -40,12 +56,15 @@ function EfficiencyScatter({ data, head, headRight }) {
   const [bw, setBw] = React.useState(720);
   const narrow = bw < 560;
   const W = Math.max(280, Math.round(bw)), H = narrow ? Math.round(W * 0.9) : Math.round(W * 0.47), L = narrow ? 44 : 58, R = 14, T = 16, B = 42;
-  const [hoverPlace, setHoverPlace] = React.useState(null);
+  const [country, setCountry] = React.useState(null); // null = both
   const [lockPlace, setLockPlace] = React.useState(null);
   const [tip, setTip] = React.useState(null); // index into pts
   const boxRef = React.useRef(null);
   const canHover = typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(hover: hover)').matches;
-  const active = hoverPlace || lockPlace;
+  /* A dot is "on" when it belongs to the chosen place, or failing that the
+     chosen country; with neither chosen every dot is on. */
+  const isOn = (p) => lockPlace ? p.prov === lockPlace : country ? p.ctry === country : true;
+  const active = !!(lockPlace || country);
   React.useEffect(() => {
     const el = boxRef.current;
     if (!el || typeof ResizeObserver === 'undefined') return;
@@ -74,7 +93,7 @@ function EfficiencyScatter({ data, head, headRight }) {
     const x = (e.clientX - r.left) * k, y = (e.clientY - r.top) * k;
     let best = null, bd = (14 * k) ** 2;
     pts.forEach((p, i) => {
-      if (active && p.prov !== active) return;
+      if (!isOn(p)) return;
       const d = (px(p.t) - x) ** 2 + (py(p.wh) - y) ** 2;
       if (d < bd) { bd = d; best = i; }
     });
@@ -82,20 +101,9 @@ function EfficiencyScatter({ data, head, headRight }) {
   };
   /* Legend: grouped by country, in order of first appearance. */
   const groups = ['CA', 'US'].map((c) => ({ c, places: [...new Set(pts.filter((p) => p.ctry === c).map((p) => p.prov))] })).filter((g) => g.places.length);
-  const order = pts.map((p, i) => i).sort((a, b) => (active ? (pts[a].prov === active) - (pts[b].prov === active) : 0));
+  const order = pts.map((p, i) => i).sort((a, b) => (active ? isOn(pts[a]) - isOn(pts[b]) : 0));
+  const placeGroups = groups.filter((g) => !country || g.c === country);
   const tp = tip !== null ? pts[tip] : null;
-  const chip = (place, c) => {
-    const on = active === place, locked = lockPlace === place, dim = active && !on;
-    return (
-      <button key={place}
-        onMouseEnter={canHover ? () => setHoverPlace(place) : undefined}
-        onMouseLeave={canHover ? () => setHoverPlace(null) : undefined}
-        onClick={() => { setLockPlace(locked ? null : place); setTip(null); }}
-        style={{ display: 'inline-flex', alignItems: 'center', gap: narrow ? 6 : 7, padding: narrow ? '5px 8px' : '6px 10px', cursor: 'pointer', borderRadius: RR, background: locked ? 'rgba(246,240,227,.08)' : 'transparent', border: '1px solid ' + (on ? CTRY[c].color : 'rgba(246,240,227,.14)'), color: dim ? INK_4 : INK_2, fontFamily: 'var(--font-mono)', fontSize: narrow ? 10 : 11, letterSpacing: narrow ? '.08em' : '.12em', textTransform: 'uppercase', lineHeight: 1.2 }}>
-        <span style={{ width: 8, height: 8, background: CTRY[c].color, opacity: dim ? 0.35 : 1, display: 'inline-block' }}></span>{place}
-      </button>
-    );
-  };
   return (
     <Plate tone="raised" pad={24} style={{ gap: 16, borderRadius: RR }}>
       {head && <Band pad={24} right={headRight} rule={false}>{head}</Band>}
@@ -118,7 +126,7 @@ function EfficiencyScatter({ data, head, headRight }) {
           {/* Freezing is the line that matters in this dataset. */}
           {xs.lo < 0 && xs.hi > 0 && <line x1={px(0)} y1={T} x2={px(0)} y2={H - B} stroke="rgba(246,240,227,.22)" strokeDasharray="3 4" strokeWidth="1" />}
           {order.map((i) => {
-            const p = pts[i], on = active && p.prov === active;
+            const p = pts[i], on = active && isOn(p);
             return <circle key={i} cx={px(p.t)} cy={py(p.wh)} r={on ? 3.8 : 3} fill={colorOf(p)} fillOpacity={active ? (on ? 0.95 : 0.1) : 0.7} />;
           })}
           {trend.length > 1 && <polyline points={trend.map((q) => px(q.t).toFixed(1) + ',' + py(q.wh).toFixed(1)).join(' ')} fill="none" stroke={INK} strokeOpacity={active ? 0.45 : 0.9} strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" />}
@@ -130,42 +138,38 @@ function EfficiencyScatter({ data, head, headRight }) {
           const below = y < 40;
           return (
             <div style={{ position: 'absolute', left: x + '%', top: y + '%', transform: 'translate(' + left + ',' + (below ? '14px' : 'calc(-100% - 14px)') + ')', pointerEvents: 'none', zIndex: 3, minWidth: narrow ? 0 : 200, maxWidth: narrow ? 230 : 280, padding: '12px 14px', display: 'grid', gap: 6, background: '#1C242C', border: '1px solid rgba(246,240,227,.18)', borderRadius: RR, boxShadow: '0 10px 28px rgba(0,0,0,.45)' }}>
-              {tp.day && <span style={{ fontSize: 10, letterSpacing: '.16em', textTransform: 'uppercase', color: BRONZE_D }}>Day {tp.day} · {tp.date}</span>}
-              <span style={{ fontFamily: HEAD, fontWeight: 600, letterSpacing: '-.03em', fontSize: 15, lineHeight: 1.25, color: INK }}>{tp.town ? tp.town + ', ' : ''}{tp.prov}</span>
-              <span style={{ fontSize: 12, letterSpacing: '.06em', color: INK_2, whiteSpace: 'nowrap', fontVariantNumeric: 'tabular-nums' }}>{Math.round(tp.t)}°C · <span style={{ color: colorOf(tp) }}>{tp.wh} Wh/km</span> · {tp.km} km</span>
+              {tp.day && <span style={{ ...NOTE_DIM, color: BRONZE_D }}>Day {tp.day} · {tp.date}</span>}
+              <span style={{ fontFamily: HEAD, fontWeight: 600, letterSpacing: '-.03em', fontSize: 16, lineHeight: 1.25, color: INK }}>{tp.town ? tp.town + ', ' : ''}{tp.prov}</span>
+              <span style={{ ...NOTE, whiteSpace: 'nowrap', fontVariantNumeric: 'tabular-nums' }}>{Math.round(tp.t)}°C · <span style={{ color: colorOf(tp) }}>{tp.wh} Wh/km</span> · {tp.km} km</span>
             </div>
           );
         })()}
       </div>
-      <div style={{ display: 'grid', gap: narrow ? 14 : 12 }}>
-        {narrow ? (
-          /* On a phone the place list becomes one dropdown, grouped by country —
-             the chip list would run to dozens of rows once the US fills in. */
-          <label style={{ display: 'grid', gap: 8 }}>
-            <span style={{ fontSize: 10, letterSpacing: '.16em', textTransform: 'uppercase', color: INK_3 }}>Highlight a place</span>
-            <select value={lockPlace || ''} onChange={(e) => { setLockPlace(e.target.value || null); setTip(null); }}
-              style={{ appearance: 'none', WebkitAppearance: 'none', width: '100%', padding: '12px 40px 12px 14px', borderRadius: RR, border: '1px solid ' + (lockPlace ? (CTRY[(pts.find((p) => p.prov === lockPlace) || {}).ctry] || CTRY.CA).color : 'rgba(246,240,227,.22)'), background: '#1C242C url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2712%27 height=%278%27%3E%3Cpath d=%27M1 1l5 5 5-5%27 fill=%27none%27 stroke=%27%23A47D51%27 stroke-width=%271.5%27/%3E%3C/svg%3E") no-repeat right 14px center', color: INK, fontFamily: 'var(--font-mono)', fontSize: 13, letterSpacing: '.08em', textTransform: 'uppercase' }}>
-              <option value="">All places</option>
-              {groups.map((g) => (
-                <optgroup key={g.c} label={CTRY[g.c].label}>
-                  {g.places.map((pl) => <option key={pl} value={pl}>{pl} ({pts.filter((p) => p.prov === pl).length})</option>)}
-                </optgroup>
-              ))}
-            </select>
-            <span style={{ display: 'flex', gap: 16, fontSize: 10, letterSpacing: '.16em', textTransform: 'uppercase', color: INK_3 }}>
-              {groups.map((g) => <span key={g.c} style={{ display: 'inline-flex', alignItems: 'center', gap: 7 }}><span style={{ width: 8, height: 8, background: CTRY[g.c].color, display: 'inline-block' }}></span>{CTRY[g.c].label}</span>)}
-            </span>
-          </label>
-        ) : groups.map((g) => (
-          <div key={g.c} style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
-            <span style={{ fontFamily: HEAD, fontWeight: 600, letterSpacing: '-.03em', fontSize: 13, color: CTRY[g.c].color, minWidth: 116 }}>{CTRY[g.c].label}</span>
-            {g.places.map((pl) => chip(pl, g.c))}
-          </div>
-        ))}
-        <div style={{ display: 'flex', gap: 18, flexWrap: 'wrap', alignItems: 'center', fontSize: 10, letterSpacing: '.16em', textTransform: 'uppercase', color: INK_3 }}>
-          {trend.length > 1 && <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}><span style={{ width: 22, height: 2.5, background: INK, display: 'inline-block' }}></span>Typical Wh/km at that temperature</span>}
-          <span>{narrow ? 'Pick a place to compare · tap a dot for details' : canHover ? 'Hover a place to compare · click to lock' : 'Tap a place to compare · tap a dot for details'}</span>
-          <span style={{ marginLeft: 'auto', color: INK_4 }}>Outside temperature °C · {pts.length} drives of {(data && data.minKm) || 20} km+</span>
+      {/* Filters, as on the theme's collection tabs: country pills, then one
+          select for a single province or state, filtered to that country. */}
+      <div style={{ display: 'grid', gap: 14 }}>
+        <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', alignItems: 'center' }}>
+          <Pill active={!country} onClick={() => { setCountry(null); setLockPlace(null); setTip(null); }}>All {pts.length} drives</Pill>
+          {groups.map((g) => (
+            <Pill key={g.c} color={CTRY[g.c].color} active={country === g.c} onClick={() => { setCountry(country === g.c ? null : g.c); setLockPlace(null); setTip(null); }}>
+              {CTRY[g.c].label} · {pts.filter((p) => p.ctry === g.c).length}
+            </Pill>
+          ))}
+        </div>
+        <label style={{ display: 'grid', gap: 8, maxWidth: narrow ? 'none' : 420 }}>
+          <span style={NOTE}>Highlight a province or state</span>
+          <select value={lockPlace || ''} onChange={(e) => { setLockPlace(e.target.value || null); setTip(null); }} style={{ ...SELECT, borderColor: lockPlace ? (CTRY[(pts.find((p) => p.prov === lockPlace) || {}).ctry] || CTRY.CA).color : SELECT.border.split(' ').pop() }}>
+            <option value="">{country ? 'All of ' + CTRY[country].label : 'All places'}</option>
+            {placeGroups.map((g) => (
+              <optgroup key={g.c} label={CTRY[g.c].label}>
+                {g.places.slice().sort().map((pl) => <option key={pl} value={pl}>{pl} ({pts.filter((p) => p.prov === pl).length} drives)</option>)}
+              </optgroup>
+            ))}
+          </select>
+        </label>
+        <div style={{ display: 'flex', columnGap: 22, rowGap: 6, flexWrap: 'wrap', alignItems: 'center' }}>
+          {trend.length > 1 && <span style={{ ...NOTE, display: 'inline-flex', alignItems: 'center', gap: 10 }}><span style={{ width: 24, height: 3, background: INK, display: 'inline-block', borderRadius: 2 }}></span>Typical Wh/km at that temperature</span>}
+          <span style={NOTE_DIM}>{canHover ? 'Hover a dot for that drive' : 'Tap a dot for that drive'} · drives of {(data && data.minKm) || 20} km or more</span>
         </div>
       </div>
     </Plate>
@@ -207,7 +211,7 @@ function ChargeTimes({ data, head, headRight }) {
     );
   }
   const narrow = bw < 560;
-  const W = Math.max(280, Math.round(bw)), L = 14, R = 14, LANE = narrow ? 64 : 58, GAP = 34, T = 22, B = 30;
+  const W = Math.max(280, Math.round(bw)), L = 14, R = 18, LANE = narrow ? 64 : 58, GAP = 40, T = 28, B = 34;
   const H = T + lanes.length * LANE + (lanes.length - 1) * GAP + B;
   const all = lanes.flatMap((l) => l.points.map((p) => p.min));
   const lo = 1, hi = Math.max(60, ...all);
@@ -244,17 +248,17 @@ function ChargeTimes({ data, head, headRight }) {
           {TICKS.map((t) => (
             <g key={t}>
               <line x1={px(t)} y1={T - 6} x2={px(t)} y2={H - B} stroke={GRID} strokeWidth="1" />
-              <text x={px(t)} y={H - B + 18} textAnchor="middle" fill={AXIS_TEXT} style={{ fontFamily: 'var(--font-mono)', fontSize: 10, letterSpacing: '1px' }}>{tickLabel(t)}</text>
+              <text x={px(t)} y={H - B + 20} textAnchor="middle" fill={INK_2} style={{ fontFamily: 'var(--font-mono)', fontSize: 12 }}>{tickLabel(t)}</text>
             </g>
           ))}
           {lanes.map((l, i) => {
             const top = laneTop(i), c = LANE_COLOR[l.key] || INK;
             return (
               <g key={l.key}>
-                <text x={L} y={top - 8} fill={c} style={{ fontFamily: HEAD, fontWeight: 600, letterSpacing: '-.03em', fontSize: 12 }}>{l.label}</text>
+                <text x={L} y={top - 9} fill={c} style={{ fontFamily: HEAD, fontWeight: 600, letterSpacing: '-.02em', fontSize: 15 }}>{l.label}</text>
                 <line x1={L} y1={top + LANE} x2={W - R} y2={top + LANE} stroke={AXIS} strokeWidth="1" />
                 {l.points.map((p, j) => (
-                  <circle key={j} cx={px(p.min)} cy={py(i, p, j)} r={3} fill={c} fillOpacity={tp ? (tp === p ? 1 : 0.35) : 0.7} />
+                  <circle key={j} cx={px(p.min)} cy={py(i, p, j)} r={3.4} fill={c} fillOpacity={tp ? (tp === p ? 1 : 0.35) : 0.75} />
                 ))}
                 {l.mean !== null && <line x1={px(l.mean)} y1={top - 2} x2={px(l.mean)} y2={top + LANE} stroke={INK} strokeOpacity=".7" strokeWidth="1.5" strokeDasharray="3 3" />}
                 {l.median !== null && <line x1={px(l.median)} y1={top - 2} x2={px(l.median)} y2={top + LANE} stroke={INK} strokeWidth="2.5" />}
@@ -269,9 +273,9 @@ function ChargeTimes({ data, head, headRight }) {
           const below = y < 45;
           return (
             <div style={{ position: 'absolute', left: x + '%', top: y + '%', transform: 'translate(' + left + ',' + (below ? '14px' : 'calc(-100% - 14px)') + ')', pointerEvents: 'none', zIndex: 3, minWidth: narrow ? 0 : 200, maxWidth: narrow ? 240 : 290, padding: '12px 14px', display: 'grid', gap: 6, background: '#1C242C', border: '1px solid rgba(246,240,227,.18)', borderRadius: RR, boxShadow: '0 10px 28px rgba(0,0,0,.45)' }}>
-              {tp.day && <span style={{ fontSize: 10, letterSpacing: '.16em', textTransform: 'uppercase', color: BRONZE_D }}>Day {tp.day} · {tp.date}</span>}
-              {place(tp) && <span style={{ fontFamily: HEAD, fontWeight: 600, letterSpacing: '-.03em', fontSize: 15, lineHeight: 1.25, color: INK }}>{place(tp)}</span>}
-              <span style={{ fontSize: 12, letterSpacing: '.06em', color: INK_2, whiteSpace: 'nowrap', fontVariantNumeric: 'tabular-nums' }}>
+              {tp.day && <span style={{ ...NOTE_DIM, color: BRONZE_D }}>Day {tp.day} · {tp.date}</span>}
+              {place(tp) && <span style={{ fontFamily: HEAD, fontWeight: 600, letterSpacing: '-.03em', fontSize: 16, lineHeight: 1.25, color: INK }}>{place(tp)}</span>}
+              <span style={{ ...NOTE, whiteSpace: 'nowrap', fontVariantNumeric: 'tabular-nums' }}>
                 <span style={{ color: LANE_COLOR[lanes[tip[0]].key] }}>{fmtMin(tp.min)}</span>
                 {tp.kwh !== null ? ' · +' + tp.kwh + ' kWh' : ''}
                 {tp.soc0 !== null && tp.soc1 !== null ? ' · ' + tp.soc0 + '→' + tp.soc1 + '%' : ''}
@@ -280,22 +284,26 @@ function ChargeTimes({ data, head, headRight }) {
           );
         })()}
       </div>
-      <div style={{ display: 'grid', gridTemplateColumns: narrow ? '1fr' : 'repeat(' + lanes.length + ', minmax(0,1fr))', gap: narrow ? 16 : 20 }}>
+      {/* One card per lane: the typical session as the big figure, the rest
+          as readable sentences rather than small caps. */}
+      <div style={{ display: 'grid', gridTemplateColumns: narrow ? '1fr' : 'repeat(' + lanes.length + ', minmax(0,1fr))', gap: narrow ? 14 : 18 }}>
         {lanes.map((l) => (
-          <div key={l.key} style={{ display: 'grid', gap: 6, alignContent: 'start', paddingTop: 10, borderTop: '1px solid ' + HAIR }}>
-            <span style={{ fontFamily: HEAD, fontWeight: 600, letterSpacing: '-.03em', fontSize: 13, color: LANE_COLOR[l.key] || INK }}>{l.label}</span>
-            <span style={{ fontSize: 12, letterSpacing: '.06em', color: INK, fontVariantNumeric: 'tabular-nums' }}>Typical {fmtMin(l.median)} <span style={{ color: INK_3 }}>· average {fmtMin(l.mean)}</span></span>
-            <span style={{ fontSize: 11, letterSpacing: '.06em', lineHeight: 1.5, color: INK_2 }}>Shortest {fmtMin(l.shortest && l.shortest.min)}{place(l.shortest) ? ' · ' + place(l.shortest) : ''}</span>
-            <span style={{ fontSize: 11, letterSpacing: '.06em', lineHeight: 1.5, color: INK_2 }}>Longest {fmtMin(l.longest && l.longest.min)}{place(l.longest) ? ' · ' + place(l.longest) : ''}</span>
-            <span style={{ fontSize: 10, letterSpacing: '.16em', textTransform: 'uppercase', color: INK_4 }}>{l.n} session{l.n === 1 ? '' : 's'}</span>
+          <div key={l.key} style={{ display: 'grid', gap: 10, alignContent: 'start', padding: '18px 18px 20px', border: '1px solid ' + HAIR, borderTop: '3px solid ' + (LANE_COLOR[l.key] || INK), borderRadius: 8 }}>
+            <span style={{ fontFamily: HEAD, fontWeight: 600, letterSpacing: '-.02em', fontSize: 17, color: INK }}>{l.label}</span>
+            <span style={{ display: 'flex', alignItems: 'baseline', gap: 10, flexWrap: 'wrap' }}>
+              <span style={{ fontFamily: 'var(--font-mono)', fontWeight: 600, fontSize: 28, lineHeight: 1, letterSpacing: '-.03em', color: LANE_COLOR[l.key] || INK, fontVariantNumeric: 'tabular-nums' }}>{fmtMin(l.median)}</span>
+              <span style={NOTE_DIM}>typical session</span>
+            </span>
+            <span style={NOTE}>Average {fmtMin(l.mean)} across {l.n} session{l.n === 1 ? '' : 's'}</span>
+            <span style={NOTE}>Shortest {fmtMin(l.shortest && l.shortest.min)}{place(l.shortest) ? ', ' + place(l.shortest) : ''}</span>
+            <span style={NOTE}>Longest {fmtMin(l.longest && l.longest.min)}{place(l.longest) ? ', ' + place(l.longest) : ''}</span>
           </div>
         ))}
       </div>
-      <div style={{ display: 'flex', gap: 18, flexWrap: 'wrap', alignItems: 'center', fontSize: 10, letterSpacing: '.16em', textTransform: 'uppercase', color: INK_3 }}>
-        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}><span style={{ width: 2.5, height: 14, background: INK, display: 'inline-block' }}></span>Typical</span>
-        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}><span style={{ width: 0, height: 14, borderLeft: '1.5px dashed rgba(246,240,227,.7)', display: 'inline-block' }}></span>Average</span>
-        <span>{canHover ? 'Hover a dot for details' : 'Tap a dot for details'}</span>
-        <span style={{ marginLeft: 'auto', color: INK_4 }}>Session length · log scale · overnight = {fmtMin((data && data.nightMin) || 240)}+ off-network</span>
+      <div style={{ display: 'flex', columnGap: 22, rowGap: 6, flexWrap: 'wrap', alignItems: 'center' }}>
+        <span style={{ ...NOTE, display: 'inline-flex', alignItems: 'center', gap: 10 }}><span style={{ width: 3, height: 16, background: INK, display: 'inline-block' }}></span>Typical</span>
+        <span style={{ ...NOTE, display: 'inline-flex', alignItems: 'center', gap: 10 }}><span style={{ width: 0, height: 16, borderLeft: '2px dashed rgba(246,240,227,.7)', display: 'inline-block' }}></span>Average</span>
+        <span style={NOTE_DIM}>{canHover ? 'Hover a dot for that session' : 'Tap a dot for that session'} · time on a log scale · overnight means {fmtMin((data && data.nightMin) || 240)} or more off the Tesla network</span>
       </div>
     </Plate>
   );
