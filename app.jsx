@@ -132,12 +132,14 @@ function App() {
 
         {/* Daily route, full width like Every Road So Far: the day strip picks
             the day, the map below follows. */}
-        <div className="rtam-boneband" style={{ display: 'grid', gap: 18, marginInline: 'calc(50% - 50vw)', paddingInline: 'calc(50vw - 50%)', paddingBlock: 22, background: '#F6F0E3' }}>
-          <window.BandHead pad={0} inset={0} rule={false} color="#1C242C" weight={700} right={selected
-            ? <BandButton tone="light" onClick={() => setSelected(null)}>Back to latest day</BandButton>
-            : <span style={{ ...bandNote, color: 'rgba(28,36,44,.64)' }}>Showing the latest day</span>}>Daily Log</window.BandHead>
+        <div style={{ display: 'grid', gap: 18 }}>
+          <window.BandHead pad={0} inset={0} rule={false} right={/* The note and the button share one fixed-height slot, so swapping
+              them doesn't shift the page. */
+            <span style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'flex-end', minHeight: 40 }}>{selected
+            ? <BandButton onClick={() => setSelected(null)}>Back to latest day</BandButton>
+            : <span style={bandNote}>Showing the latest day</span>}</span>}>Daily Log</window.BandHead>
           <DayStrip tone="light" rows={D.log || []} activeKey={shownKey} onSelect={setSelected} />
-          <DayMap tone="light" map={shownMap} />
+          <DayMap map={shownMap} />
         </div>
 
         {/* Colour change, not a box: Distance Per Day on a full-bleed bone band. */}

@@ -471,11 +471,15 @@ function DayStrip({ rows, activeKey, onSelect, tone }) {
   }, [activeKey]);
   const open = rows.find((r) => r.key && r.key === activeKey) || null;
   return (
-    <div style={{ display: 'grid', gap: 14, minWidth: 0 }}>
-      <div style={{ fontFamily: HEAD_FONT, fontWeight: 600, fontSize: 16, lineHeight: 1.45, letterSpacing: '-.01em', color: INK, minHeight: 23 }}>
+    <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: 14, minWidth: 0 }}>
+      <div style={{ fontFamily: HEAD_FONT, fontWeight: 600, fontSize: 16, lineHeight: 1.45, letterSpacing: '-.01em', color: window.RTAM_INK.INK, minHeight: 23 }}>
         {open ? (open.plotted ? routeLabel(open.from, open.to, open.province) : SOON) : 'Pick a day to see its route'}
-        {open && open.note && <span style={{ display: 'block', fontSize: 14, color: INK_3, marginTop: 4 }}>{open.note}</span>}
+        {open && open.note && <span style={{ display: 'block', fontSize: 14, color: window.RTAM_INK.INK_3, marginTop: 4 }}>{open.note}</span>}
       </div>
+      {/* On light tone the cards sit in a full-bleed band that fades from the
+          page navy to bone behind them; the heading above and the map below
+          stay on navy. */}
+      <div style={L ? { marginInline: 'calc(50% - 50vw)', paddingInline: 'calc(50vw - 50%)', paddingTop: 34, paddingBottom: 22, background: 'linear-gradient(180deg, #1C242C 0, #F6F0E3 34px, #F6F0E3 100%)' } : undefined}>
       <div ref={stripRef} className="rtam-daystrip" style={{ display: 'flex', gap: 10, overflowX: 'auto', scrollbarWidth: 'thin', paddingBottom: 8, WebkitOverflowScrolling: 'touch', overscrollBehaviorX: 'contain' }}>
         {rows.map((r, i) => {
           const can = !!(r.plotted && onSelect);
@@ -493,6 +497,7 @@ function DayStrip({ rows, activeKey, onSelect, tone }) {
             </button>
           );
         })}
+      </div>
       </div>
     </div>
   );
