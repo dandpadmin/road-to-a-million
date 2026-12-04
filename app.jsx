@@ -72,7 +72,7 @@ function App() {
     <div style={{ minHeight: '100vh' }}>
       <div className="rtam-topbar" style={{ position: 'sticky', top: 0, zIndex: 40, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 24, padding: '0 40px', minHeight: 56, background: 'rgba(28,36,44,.86)', backdropFilter: 'blur(14px)', borderBottom: '1px solid rgba(246,240,227,.14)' }}>
         {/* "every 2H" mirrors the cron in .github/workflows/snapshot.yml; change both together. */}
-        <span className="rtam-topbar-status" style={{ fontSize: 10, textAlign: 'center', letterSpacing: '.2em', textTransform: 'uppercase', color: D.liveKm ? '#E8B33A' : '#00B4D9' }}>● {D.liveKm ? 'Km every 2H · map delayed ' + (D.locationEmbargoHours ?? 24) + 'H' : 'Delayed ' + (D.embargoHours ?? 24) + 'H'} · through Day {D.day}{stamp ? ' · updated ' + stamp : ''}</span>
+        <span className="rtam-topbar-status" style={{ fontFamily: '"Montserrat", "Arial", sans-serif', fontWeight: 600, fontSize: 13, textAlign: 'center', letterSpacing: '-.01em', color: D.liveKm ? '#E8B33A' : '#00B4D9' }}>● {D.liveKm ? 'Km every 2H · map delayed ' + (D.locationEmbargoHours ?? 24) + 'H' : 'Delayed ' + (D.embargoHours ?? 24) + 'H'} · through Day {D.day}{stamp ? ' · updated ' + stamp : ''}</span>
       </div>
 
       <div className="rtam-page" style={{ maxWidth: 1180, margin: '0 auto', padding: '56px 40px 90px', display: 'grid', gap: 48 }}>
@@ -93,17 +93,17 @@ function App() {
                 <span style={{ fontFamily: 'var(--font-mono)', fontWeight: 600, fontSize: 86, lineHeight: .95, letterSpacing: '-.04em', color: '#F6F0E3', fontVariantNumeric: 'tabular-nums' }}>{D.odometer.toLocaleString()}</span>
                 <span style={{ fontSize: 22, fontWeight: 500, letterSpacing: '.2em', textTransform: 'uppercase', color: '#A47D51' }}>km</span>
               </div>
-              <div style={{ fontSize: 13, letterSpacing: '.16em', textTransform: 'uppercase', color: 'rgba(246,240,227,.55)' }}>{D.route}</div>
+              <div style={{ fontFamily: '"Montserrat", "Arial", sans-serif', fontWeight: 600, fontSize: 16, letterSpacing: '-.01em', color: 'rgba(246,240,227,.55)' }}>{D.route}</div>
             </div>
             <div className="rtam-hero-right" style={{ display: 'grid', gap: 10, justifyItems: 'end', textAlign: 'right' }}>
               <span style={{ fontFamily: '"Montserrat", "Arial", sans-serif', fontWeight: 600, fontSize: 16, lineHeight: 1.1, letterSpacing: '-.03em', color: '#A47D51' }}>Remaining</span>
               <div style={{ fontSize: 34, fontWeight: 600, fontVariantNumeric: 'tabular-nums', color: '#F6F0E3' }}>{remaining.toLocaleString()} <span style={{ fontSize: 14, letterSpacing: '.18em', color: '#A47D51' }}>KM</span></div>
-              <div style={{ fontSize: 11, letterSpacing: '.16em', textTransform: 'uppercase', color: 'rgba(246,240,227,.5)' }}>{daysLeft === null ? 'Pace not established yet' : '≈ ' + daysLeft.toLocaleString() + ' days at current pace'}</div>
+              <div style={{ fontFamily: '"Montserrat", "Arial", sans-serif', fontWeight: 600, fontSize: 14, letterSpacing: '-.01em', color: 'rgba(246,240,227,.5)' }}>{daysLeft === null ? 'Pace not established yet' : '≈ ' + daysLeft.toLocaleString() + ' days at current pace'}</div>
             </div>
           </div>
           <div style={{ display: 'grid', gap: 10 }}>
             <ProgressRule percent={pct} height={5} />
-            <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 11, letterSpacing: '.18em', textTransform: 'uppercase', color: 'rgba(246,240,227,.5)' }}>
+            <div style={{ fontFamily: '"Montserrat", "Arial", sans-serif', fontWeight: 600, display: 'flex', justifyContent: 'space-between', fontSize: 14, letterSpacing: '-.01em', color: 'rgba(246,240,227,.5)' }}>
               <span>{pct.toFixed(1)}% complete</span><span style={{ color: '#A47D51' }}>1,000,000 km goal</span>
             </div>
           </div>
@@ -116,7 +116,7 @@ function App() {
             <span className="rtam-charge-n" style={{ fontFamily: 'var(--font-mono)', fontWeight: 600, fontSize: 56, lineHeight: .74, paddingTop: 2, letterSpacing: '-.04em', color: '#F6F0E3', fontVariantNumeric: 'tabular-nums' }}>{D.chargeLifetime.toLocaleString()}</span>
             <span className="rtam-charge-tag" style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', padding: '0 12px', background: '#F6F0E3', color: '#1C242C', borderRadius: 'var(--rtam-r)', fontFamily: '"Montserrat", "Arial", sans-serif', fontWeight: 600, fontSize: 18, lineHeight: 1.1, letterSpacing: '-.03em' }}>Charge Sessions<br />So Far</span>
           </div>
-          <div className="rtam-charge-split" style={{ display: 'flex', gap: 10, flexWrap: 'wrap', fontSize: 11, letterSpacing: '.16em', textTransform: 'uppercase', color: 'rgba(246,240,227,.8)' }}>
+          <div className="rtam-charge-split" style={{ fontFamily: '"Montserrat", "Arial", sans-serif', fontWeight: 600, display: 'flex', gap: 10, flexWrap: 'wrap', fontSize: 14, letterSpacing: '-.01em', color: 'rgba(246,240,227,.8)' }}>
             <span>{D.chargeLifetimeSupercharger.toLocaleString()} Tesla Supercharger</span>
             <span style={{ color: 'rgba(246,240,227,.4)' }}>·</span>
             <span>{D.chargeLifetimeOther.toLocaleString()} other networks</span>
@@ -188,14 +188,14 @@ function App() {
             {N && (
               <Dropdown title="Charge Curve" meta="kW by state of charge">
                 <ChargeCurve data={N.chargeCurve} />
-                <span style={{ fontSize: 11, lineHeight: 1.5, letterSpacing: '.14em', textTransform: 'uppercase', color: 'rgba(246,240,227,.58)' }}>{N.chargeCurve.note}</span>
+                <span style={{ fontFamily: '"Montserrat", "Arial", sans-serif', fontWeight: 600, fontSize: 14, lineHeight: 1.5, letterSpacing: '-.01em', color: 'rgba(246,240,227,.58)' }}>{N.chargeCurve.note}</span>
               </Dropdown>
             )}
 
             {N && (
               <Dropdown title="Firmware" meta={(N.firmware && N.firmware.length) ? 'Now on ' + N.firmware[N.firmware.length - 1].version : 'Logged as it changes'}>
                 <FirmwareLog versions={N.firmware} />
-                <span style={{ fontSize: 11, lineHeight: 1.5, letterSpacing: '.14em', textTransform: 'uppercase', color: 'rgba(246,240,227,.58)' }}>Logged when the car reports a new version</span>
+                <span style={{ fontFamily: '"Montserrat", "Arial", sans-serif', fontWeight: 600, fontSize: 14, lineHeight: 1.5, letterSpacing: '-.01em', color: 'rgba(246,240,227,.58)' }}>Logged when the car reports a new version</span>
               </Dropdown>
             )}
 
@@ -212,7 +212,7 @@ function App() {
                   <ChargingByMonth data={C} head="Charging by Month" />
                   <RecentCharges data={C} head="Latest Charges" headRight={<span style={bandNote}>At least a day old</span>} />
                 </div>
-                <span style={{ fontSize: 11, lineHeight: 1.6, letterSpacing: '.14em', textTransform: 'uppercase', color: 'rgba(246,240,227,.58)' }}>{C.other.toLocaleString()} of {C.sessions.toLocaleString()} sessions were on other networks or at destinations, where the car reports no price. Paid ones are added by hand under maintenance, repairs and other costs.</span>
+                <span style={{ fontFamily: '"Montserrat", "Arial", sans-serif', fontWeight: 600, fontSize: 14, lineHeight: 1.6, letterSpacing: '-.01em', color: 'rgba(246,240,227,.58)' }}>{C.other.toLocaleString()} of {C.sessions.toLocaleString()} sessions were on other networks or at destinations, where the car reports no price. Paid ones are added by hand under maintenance, repairs and other costs.</span>
               </Dropdown>
             )}
 

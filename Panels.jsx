@@ -54,10 +54,12 @@ function BandHead({ children, right, pad = 26, inset, size = 18, rule = true }) 
   );
 }
 /* Caption and control styles for use in a header row. */
-const bandNote = { fontFamily: HEAD_FONT, fontWeight: 600, fontSize: 12, letterSpacing: '.06em', textTransform: 'uppercase', color: 'rgba(246,240,227,.6)' };
+const bandNote = { fontFamily: HEAD_FONT, fontWeight: 600, fontSize: 14, letterSpacing: '-.01em', color: 'rgba(246,240,227,.6)' };
 function BandButton({ active, onClick, href, children }) {
-  const st = { padding: '8px 14px', cursor: 'pointer', borderRadius: RR, background: active ? BRONZE_D : 'transparent', color: active ? NAVY : 'rgba(246,240,227,.85)', border: '1.5px solid ' + (active ? BRONZE_D : 'rgba(164,125,81,.7)'), fontFamily: HEAD_FONT, fontWeight: 600, fontSize: 12, letterSpacing: '.06em', textTransform: 'uppercase', textDecoration: 'none', lineHeight: 1.2 };
-  return href ? <a href={href} style={st}>{children}</a> : <button onClick={onClick} style={st}>{children}</button>;
+  /* Round pill, as the driveprotected.com theme's tab and secondary buttons:
+     filled Bone when selected, a 2px outline otherwise, sentence case. */
+  const st = { display: 'inline-flex', alignItems: 'center', padding: '8px 16px', cursor: 'pointer', borderRadius: 999, background: active ? INK : 'transparent', color: active ? NAVY : INK, border: '2px solid ' + (active ? INK : 'rgba(246,240,227,.28)'), fontFamily: HEAD_FONT, fontWeight: 600, fontSize: 14, letterSpacing: '-.01em', textDecoration: 'none', lineHeight: 1.2, whiteSpace: 'nowrap' };
+  return href ? <a href={href} className="rtam-pill" style={st}>{children}</a> : <button type="button" onClick={onClick} className="rtam-pill" aria-pressed={active ? 'true' : 'false'} style={st}>{children}</button>;
 }
 
 function Metric({ label, value, unit, sub, size = 40 }) {
@@ -68,7 +70,7 @@ function Metric({ label, value, unit, sub, size = 40 }) {
           (.rtam-metric-row in the mobile rules). */}
       <div className="rtam-metric-row" style={{ display: 'flex', alignItems: 'center', columnGap: 20, rowGap: 10, flexWrap: 'wrap' }}>
         <StatReadout className="rtam-bonestat" value={value} unit={unit} size={size} tone="accent" style={{ flex: '0 0 auto' }} />
-        {sub && <div style={{ flex: '1 1 150px', fontSize: 12, lineHeight: 1.55, letterSpacing: '.12em', textTransform: 'uppercase', color: INK_2 }}>{sub}</div>}
+        {sub && <div style={{ fontFamily: HEAD_FONT, fontWeight: 600, flex: '1 1 150px', fontSize: 14, lineHeight: 1.55, letterSpacing: '-.01em', color: INK_2 }}>{sub}</div>}
       </div>
     </Plate>
   );
@@ -92,7 +94,7 @@ function DistanceBars({ days, activeKey, onSelect, head, headRight }) {
           );
         })}
       </div>
-      <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 10, letterSpacing: '.16em', textTransform: 'uppercase', color: INK_3 }}>
+      <div style={{ fontFamily: HEAD_FONT, fontWeight: 600, display: 'flex', justifyContent: 'space-between', fontSize: 13, letterSpacing: '-.01em', color: INK_3 }}>
         <span>{days[0].label}</span><span style={{ color: BRONZE_D }}>peak {max.toLocaleString()} km</span><span>{days[days.length - 1].label}</span>
       </div>
     </Plate>
@@ -125,12 +127,12 @@ function LogRow({ day, date, province, from, to, km, note, plotted, active, onSe
       onClick={clickable ? onSelect : undefined}
       title={clickable ? 'Show this day on the map' : undefined}
       style={{ display: 'grid', gridTemplateColumns: '90px 120px 1fr 110px', gap: 20, padding: '18px 14px', margin: '0 -14px', borderBottom: '1px solid ' + HAIR_2, alignItems: 'baseline', cursor: clickable ? 'pointer' : 'default', background: active ? SEL : 'transparent', boxShadow: active ? 'inset 2px 0 0 ' + CYAN_LINE : 'none' }}>
-      <div style={{ fontSize: 12, fontWeight: 600, letterSpacing: '.16em', textTransform: 'uppercase', color: CYAN_D }}>{day}</div>
-      <div style={{ fontSize: 12, letterSpacing: '.14em', textTransform: 'uppercase', color: INK_3 }}>{date}</div>
+      <div style={{ fontFamily: HEAD_FONT, fontSize: 15, fontWeight: 600, letterSpacing: '-.01em', color: CYAN_D }}>{day}</div>
+      <div style={{ fontFamily: HEAD_FONT, fontWeight: 600, fontSize: 14, letterSpacing: '-.01em', color: INK_3 }}>{date}</div>
       <div style={{ display: 'grid', gap: 5 }}>
         {plotted
-          ? <div style={{ fontSize: 13, letterSpacing: '.14em', textTransform: 'uppercase', color: active ? INK : INK_2 }}>{routeLabel(from, to, province)}</div>
-          : <div style={{ fontSize: 12, letterSpacing: '.12em', textTransform: 'uppercase', color: INK_4 }}>{SOON}</div>}
+          ? <div style={{ fontFamily: HEAD_FONT, fontWeight: 600, fontSize: 15, letterSpacing: '-.01em', color: active ? INK : INK_2 }}>{routeLabel(from, to, province)}</div>
+          : <div style={{ fontFamily: HEAD_FONT, fontWeight: 600, fontSize: 14, letterSpacing: '-.01em', color: INK_4 }}>{SOON}</div>}
         {note && <div style={{ fontSize: 13, lineHeight: 1.6, color: INK_3 }}>{note}</div>}
       </div>
       <div style={{ fontSize: 15, fontWeight: 600, fontVariantNumeric: 'tabular-nums', textAlign: 'right', color: INK }}>{km} <span style={{ color: BRONZE_D, fontSize: 11, letterSpacing: '.18em' }}>KM</span></div>
@@ -219,7 +221,7 @@ function StopPopup({ stop }) {
       {stop.sessions.map((c, i) => (
         <div key={i} style={{ display: 'grid', gap: 5, paddingTop: i ? 12 : 0, borderTop: i ? '1px solid ' + HAIR_2 : 'none' }}>
           <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 18 }}>
-            <span style={{ fontSize: 14, letterSpacing: '.1em', textTransform: 'uppercase', color: INK }}>{c.network}</span>
+            <span style={{ fontFamily: HEAD_FONT, fontWeight: 600, fontSize: 15, letterSpacing: '-.01em', color: INK }}>{c.network}</span>
             <span style={{ fontFamily: 'var(--font-mono)', fontWeight: 600, fontSize: 22, color: CYAN, fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap' }}>{plugged(c.minutes) || '\u2014'}</span>
           </div>
           {c.socStart !== null && c.socEnd !== null && (
@@ -310,9 +312,9 @@ function DayMap({ map }) {
           </svg>
         )}
         {active && <StopPopup stop={active} />}
-        {!plotted && <span style={{ position: 'absolute', left: 12, bottom: 10, fontSize: 9, letterSpacing: '.2em', textTransform: 'uppercase', color: INK_4 }}>Awaiting the first closed day</span>}
+        {!plotted && <span style={{ fontFamily: HEAD_FONT, fontWeight: 600, position: 'absolute', left: 12, bottom: 10, fontSize: 13, letterSpacing: '-.01em', color: INK_4 }}>Awaiting the first closed day</span>}
       </div>
-      <div style={{ display: 'flex', alignItems: 'flex-end', gap: 20, flexWrap: 'wrap', fontSize: 11, letterSpacing: '.16em', textTransform: 'uppercase', color: INK_3 }}>
+      <div style={{ fontFamily: HEAD_FONT, fontWeight: 600, display: 'flex', alignItems: 'flex-end', gap: 20, flexWrap: 'wrap', fontSize: 14, letterSpacing: '-.01em', color: INK_3 }}>
         <div style={{ flex: '1 1 auto', display: 'grid', gap: 8, justifyItems: 'start' }}>
           {barPct > 0 && (
             <div style={{ width: barPct + '%', minWidth: 40, display: 'flex', alignItems: 'center' }}>
@@ -322,7 +324,7 @@ function DayMap({ map }) {
             </div>
           )}
           {barPct > 0 && <span style={{ whiteSpace: 'nowrap' }}>{barKm.toLocaleString()} km</span>}
-          {charged.length > 0 && <span style={{ fontSize: 10, letterSpacing: '.18em', color: INK_4, whiteSpace: 'nowrap' }}>Hover / tap pins for charge info</span>}
+          {charged.length > 0 && <span style={{ fontFamily: HEAD_FONT, fontWeight: 600, fontSize: 13, letterSpacing: '-.01em', color: INK_3, whiteSpace: 'nowrap' }}>Hover / tap pins for charge info</span>}
         </div>
         {/* Right-hand stack: distance, time plugged in, stops — one under the other
             so the two figures share an edge and read as a pair. */}
@@ -387,17 +389,17 @@ function DayList({ rows, activeKey, onSelect, onLatest, following }) {
               {/* The selected day: a solid block behind DAY and its number, from
                   the row's left edge to just short of the details. */}
               <div className="rtam-dl-head" style={{ gridRow: 'span ' + (r.note ? 3 : 2), display: 'grid', gap: 1, alignContent: 'start', ...(active ? { background: DAY_HL, margin: '-14px -7px -14px -18px', padding: '14px 7px 14px 18px' } : {}) }}>
-                <span className="rtam-dl-daypre" style={{ fontSize: 9, fontWeight: 600, letterSpacing: '.2em', textTransform: 'uppercase', color: active ? 'rgba(28,36,44,.72)' : INK_4 }}>Day</span>
+                <span className="rtam-dl-daypre" style={{ fontFamily: HEAD_FONT, fontSize: 12, fontWeight: 600, letterSpacing: '-.01em', color: active ? 'rgba(28,36,44,.72)' : INK_4 }}>Day</span>
                 <span className="rtam-dl-day" style={{ fontSize: 26, fontWeight: 600, lineHeight: 1, letterSpacing: '-.02em', fontVariantNumeric: 'tabular-nums', color: active ? NAVY : CYAN_D }}>{dayNo}</span>
               </div>
-              <div className="rtam-dl-date" style={{ fontSize: 10, fontWeight: 600, letterSpacing: '.16em', textTransform: 'uppercase', color: INK_3 }}>{r.date}</div>
-              <div className="rtam-dl-km" style={{ fontSize: 12, fontWeight: 600, fontVariantNumeric: 'tabular-nums', textAlign: 'right', color: INK }}>{r.km} <span style={{ color: BRONZE_D, fontSize: 9, letterSpacing: '.16em' }}>KM</span>
-                {r.chargeMinutes > 0 && <div className="rtam-dl-charge" style={{ marginTop: 3, fontSize: 10, fontWeight: 600, letterSpacing: '.06em', color: CYAN_D }}>{plugged(r.chargeMinutes)} <span style={{ color: BRONZE_D, fontSize: 9, letterSpacing: '.16em' }}>CHG</span></div>}
+              <div className="rtam-dl-date" style={{ fontFamily: HEAD_FONT, fontSize: 13, fontWeight: 600, letterSpacing: '-.01em', color: INK_3 }}>{r.date}</div>
+              <div className="rtam-dl-km" style={{ fontSize: 14, fontWeight: 600, fontVariantNumeric: 'tabular-nums', textAlign: 'right', color: INK }}>{r.km} <span style={{ color: BRONZE_D, fontSize: 9, letterSpacing: '.16em' }}>KM</span>
+                {r.chargeMinutes > 0 && <div className="rtam-dl-charge" style={{ marginTop: 3, fontSize: 12, fontWeight: 600, letterSpacing: '0', color: CYAN_D }}>{plugged(r.chargeMinutes)} <span style={{ color: BRONZE_D, fontSize: 9, letterSpacing: '.16em' }}>CHG</span></div>}
               </div>
               {r.plotted
-                ? <div className="rtam-dl-loc" style={{ gridColumn: '2 / -1', fontSize: 11, lineHeight: 1.5, letterSpacing: '.1em', textTransform: 'uppercase', color: active ? INK : INK_2 }}>{routeLabel(r.from, r.to, r.province)}</div>
-                : <div className="rtam-dl-soon" style={{ gridColumn: '2 / -1', fontSize: 10, lineHeight: 1.5, letterSpacing: '.1em', textTransform: 'uppercase', color: INK_4 }}>{SOON}</div>}
-              {r.note && <div className="rtam-dl-note" style={{ gridColumn: '2 / -1', fontSize: 11, lineHeight: 1.55, color: INK_3 }}>{r.note}</div>}
+                ? <div className="rtam-dl-loc" style={{ fontFamily: HEAD_FONT, fontWeight: 600, gridColumn: '2 / -1', fontSize: 14, lineHeight: 1.5, letterSpacing: '-.01em', color: active ? INK : INK_2 }}>{routeLabel(r.from, r.to, r.province)}</div>
+                : <div className="rtam-dl-soon" style={{ fontFamily: HEAD_FONT, fontWeight: 600, gridColumn: '2 / -1', fontSize: 13, lineHeight: 1.5, letterSpacing: '-.01em', color: INK_4 }}>{SOON}</div>}
+              {r.note && <div className="rtam-dl-note" style={{ gridColumn: '2 / -1', fontFamily: HEAD_FONT, fontWeight: 600, fontSize: 13, lineHeight: 1.5, letterSpacing: '-.01em', color: INK_3 }}>{r.note}</div>}
             </div>
           );
         })}
@@ -420,11 +422,11 @@ function SplitMetric({ label, a, b, sub }) {
         {[a, b].map((m, i) => (
           <div key={i} className="rtam-metric-row" style={{ display: 'flex', alignItems: 'center', columnGap: 14, rowGap: 8, flexWrap: 'wrap', paddingLeft: i ? 20 : 0, borderLeft: i ? '1px solid ' + HAIR : 'none' }}>
             <StatReadout className="rtam-bonestat" value={m.value} unit={m.unit || ''} size={40} tone="accent" style={{ flex: '0 0 auto' }} />
-            <div style={{ flex: '1 1 80px', fontSize: 12, lineHeight: 1.45, letterSpacing: '.12em', textTransform: 'uppercase', color: INK_2 }}>{m.label}</div>
+            <div style={{ fontFamily: HEAD_FONT, fontWeight: 600, flex: '1 1 80px', fontSize: 14, lineHeight: 1.45, letterSpacing: '-.01em', color: INK_2 }}>{m.label}</div>
           </div>
         ))}
       </div>
-      {sub && <div style={{ fontSize: 12, lineHeight: 1.55, letterSpacing: '.12em', textTransform: 'uppercase', color: INK_2 }}>{sub}</div>}
+      {sub && <div style={{ fontFamily: HEAD_FONT, fontWeight: 600, fontSize: 14, lineHeight: 1.55, letterSpacing: '-.01em', color: INK_2 }}>{sub}</div>}
     </Plate>
   );
 }
@@ -445,13 +447,14 @@ function SplitMetric({ label, a, b, sub }) {
     '.rtam-dd>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:26px;outline:none}',
     '.rtam-dd>summary::-webkit-details-marker{display:none}',
     '.rtam-dd-title{font-family:' + HEAD_FONT + ';font-weight:600;font-size:clamp(18px,1.9vw,22px);line-height:1.2;letter-spacing:-.03em;color:' + INK + ';transition:color .2s}',
-    '.rtam-dd-meta{font-family:' + HEAD_FONT + ';font-weight:600;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:' + INK_3 + ';text-align:right}',
+    '.rtam-dd-meta{font-family:' + HEAD_FONT + ';font-weight:600;font-size:14px;letter-spacing:-.01em;color:' + INK_3 + ';text-align:right}',
     '.rtam-dd-icon{flex:0 0 auto;width:14px;height:14px;color:' + BRONZE_D + ';transition:transform .3s ease}',
     '.rtam-dd[data-open="true"] .rtam-dd-icon{transform:rotate(45deg)}',
     '.rtam-dd>summary:hover .rtam-dd-title,.rtam-dd>summary:focus-visible .rtam-dd-title{color:' + CYAN + '}',
     '.rtam-dd>summary:focus-visible{box-shadow:0 0 0 2px ' + CYAN + ';border-radius:4px}',
     '.rtam-dd-body{padding-block-end:32px;display:grid;gap:20px}',
     '@media (max-width:560px){.rtam-dd>summary{padding-block:20px}.rtam-dd-meta{display:none}}',
+    '.rtam-pill{transition:background-color .2s,color .2s,border-color .2s}.rtam-pill[aria-pressed="false"]:hover,a.rtam-pill:hover{border-color:' + INK + '!important}.rtam-pill:focus-visible{outline:2px solid ' + CYAN + ';outline-offset:2px}',
   ].join('');
   document.head.appendChild(st);
 })();

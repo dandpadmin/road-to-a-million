@@ -76,7 +76,7 @@ function EfficiencyScatter({ data, head, headRight }) {
     return (
       <Plate tone="raised" pad={24} style={{ gap: 16, borderRadius: RR }}>
         {head && <Band pad={24} right={headRight} rule={false}>{head}</Band>}
-        <div style={{ padding: 40, textAlign: 'center', fontSize: 11, letterSpacing: '.18em', textTransform: 'uppercase', color: INK_4 }}>Awaiting drives with temperature data</div>
+        <div style={{ fontFamily: HEAD, fontWeight: 600, padding: 40, textAlign: 'center', fontSize: 14, letterSpacing: '-.01em', color: INK_4 }}>Awaiting drives with temperature data</div>
       </Plate>
     );
   }
@@ -206,7 +206,7 @@ function ChargeTimes({ data, head, headRight }) {
     return (
       <Plate tone="raised" pad={24} style={{ gap: 16, borderRadius: RR }}>
         {head && <Band pad={24} right={headRight} rule={false}>{head}</Band>}
-        <div style={{ padding: 40, textAlign: 'center', fontSize: 11, letterSpacing: '.18em', textTransform: 'uppercase', color: INK_4 }}>Awaiting charge sessions</div>
+        <div style={{ fontFamily: HEAD, fontWeight: 600, padding: 40, textAlign: 'center', fontSize: 14, letterSpacing: '-.01em', color: INK_4 }}>Awaiting charge sessions</div>
       </Plate>
     );
   }
@@ -320,7 +320,7 @@ function ChargeCurve({ data, head }) {
     return (
       <Plate tone="raised" pad={24} style={{ gap: 16, borderRadius: RR }}>
         {head && <Band pad={24} rule={false}>{head}</Band>}
-        <div style={{ padding: 34, textAlign: 'center', fontSize: 11, letterSpacing: '.18em', textTransform: 'uppercase', color: INK_4 }}>Curve fills in as sessions accumulate — {pts.length} of the 2 points needed</div>
+        <div style={{ fontFamily: HEAD, fontWeight: 600, padding: 34, textAlign: 'center', fontSize: 14, letterSpacing: '-.01em', color: INK_4 }}>Curve fills in as sessions accumulate — {pts.length} of the 2 points needed</div>
       </Plate>
     );
   }
@@ -364,7 +364,7 @@ function NerdStat({ label, value, unit, sub }) {
           box runs full width (.rtam-metricgrid in the mobile rules). */}
       <div className="rtam-metric-row" style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', columnGap: 18, rowGap: 16 }}>
         <StatReadout className="rtam-bonestat" value={value} unit={unit || ''} size={34} tone="accent" style={{ flex: '0 0 auto' }} />
-        {sub && <div style={{ fontSize: 12, lineHeight: 1.55, letterSpacing: '.12em', textTransform: 'uppercase', color: INK_2 }}>{sub}</div>}
+        {sub && <div style={{ fontFamily: HEAD, fontWeight: 600, fontSize: 14, lineHeight: 1.55, letterSpacing: '-.01em', color: INK_2 }}>{sub}</div>}
       </div>
     </Plate>
   );
@@ -376,15 +376,15 @@ function FirmwareLog({ versions, head }) {
   const Band = window.BandHead;
   const list = (versions || []).slice().reverse();
   if (!list.length) {
-    return <Plate tone="raised" pad={22} style={{ gap: 16, borderRadius: RR }}>{head && <Band pad={22}>{head}</Band>}<span style={{ fontSize: 11, letterSpacing: '.16em', textTransform: 'uppercase', color: INK_4 }}>Recording from today — no changes seen yet</span></Plate>;
+    return <Plate tone="raised" pad={22} style={{ gap: 16, borderRadius: RR }}>{head && <Band pad={22}>{head}</Band>}<span style={{ fontFamily: HEAD, fontWeight: 600, fontSize: 14, letterSpacing: '-.01em', color: INK_4 }}>Recording from today — no changes seen yet</span></Plate>;
   }
   return (
     <Plate tone="raised" pad={22} style={{ gap: 0, alignContent: 'start', borderRadius: RR }}>
       {head && <div style={{ marginBottom: 8 }}><Band pad={22}>{head}</Band></div>}
       {list.map((v, i) => (
-        <div key={v.version + i} style={{ display: 'flex', justifyContent: 'space-between', gap: 16, padding: '11px 0', borderBottom: '1px solid ' + window.RTAM_INK.HAIR_2 }}>
-          <span style={{ fontSize: 12, fontVariantNumeric: 'tabular-nums', color: i === 0 ? INK : INK_2 }}>{v.version}</span>
-          <span style={{ fontSize: 10, letterSpacing: '.16em', textTransform: 'uppercase', color: INK_3 }}>{i === 0 ? 'Current · from ' : 'From '}{v.since}</span>
+        <div key={v.version + i} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: 16, padding: '14px 0', borderBottom: '1px solid ' + window.RTAM_INK.HAIR_2 }}>
+          <span style={{ fontSize: 15, fontVariantNumeric: 'tabular-nums', color: i === 0 ? INK : INK_2 }}>{v.version}</span>
+          <span style={{ fontFamily: HEAD, fontWeight: 600, fontSize: 13, letterSpacing: '-.01em', color: INK_3 }}>{i === 0 ? 'Current · from ' : 'From '}{v.since}</span>
         </div>
       ))}
     </Plate>
@@ -406,25 +406,25 @@ const dayName = (key) => {
 
 function CostTable({ head, headRight, cols, rows, empty }) {
   const Band = window.BandHead;
-  const cell = (c, i) => ({ padding: '10px 0', paddingLeft: i ? 16 : 0, textAlign: c.num ? 'right' : 'left', whiteSpace: c.wrap ? 'normal' : 'nowrap' });
+  const cell = (c, i) => ({ padding: '13px 0', paddingLeft: i ? 18 : 0, textAlign: c.num ? 'right' : 'left', whiteSpace: c.wrap ? 'normal' : 'nowrap' });
   return (
     <Plate tone="raised" pad={22} style={{ gap: 12, alignContent: 'start', borderRadius: RR, minWidth: 0 }}>
       {head && <Band pad={22} size={16} right={headRight}>{head}</Band>}
       {rows.length ? (
         <div style={{ overflowX: 'auto' }}>
-          <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 13, color: INK }}>
+          <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 15, color: INK }}>
             <thead><tr>{cols.map((c, i) => (
-              <th key={c.label} style={{ ...cell(c, i), paddingTop: 0, fontFamily: HEAD, fontWeight: 600, fontSize: 11, letterSpacing: '.12em', textTransform: 'uppercase', color: INK_3, borderBottom: '1px solid ' + HAIR }}>{c.label}</th>
+              <th key={c.label} style={{ ...cell(c, i), paddingTop: 0, fontFamily: HEAD, fontWeight: 600, fontSize: 13, letterSpacing: '-.01em', color: INK_3, borderBottom: '1px solid ' + HAIR }}>{c.label}</th>
             ))}</tr></thead>
             <tbody>{rows.map((r, ri) => (
               <tr key={ri}>{cols.map((c, i) => (
-                <td key={c.label} style={{ ...cell(c, i), borderBottom: ri === rows.length - 1 ? 'none' : '1px solid ' + HAIR, fontFamily: c.num ? 'var(--font-mono)' : 'inherit', fontVariantNumeric: 'tabular-nums', color: c.dim ? INK_2 : INK }}>{c.get(r)}</td>
+                <td key={c.label} style={{ ...cell(c, i), borderBottom: ri === rows.length - 1 ? 'none' : '1px solid ' + HAIR, fontFamily: c.num ? 'var(--font-mono)' : HEAD, fontWeight: c.num ? 400 : 600, letterSpacing: c.num ? 0 : '-.01em', fontVariantNumeric: 'tabular-nums', color: c.dim ? INK_2 : INK }}>{c.get(r)}</td>
               ))}</tr>
             ))}</tbody>
           </table>
         </div>
       ) : (
-        <span style={{ fontSize: 12, lineHeight: 1.6, letterSpacing: '.12em', textTransform: 'uppercase', color: INK_4 }}>{empty}</span>
+        <span style={{ fontFamily: HEAD, fontWeight: 600, fontSize: 14, lineHeight: 1.6, letterSpacing: '-.01em', color: INK_4 }}>{empty}</span>
       )}
     </Plate>
   );

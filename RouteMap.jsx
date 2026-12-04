@@ -395,9 +395,9 @@ function RouteMap({ data, base, head, headRight }) {
     ? new Date(data.asOf).toLocaleDateString('en-CA', { month: 'short', day: 'numeric', timeZone: 'America/Winnipeg' })
     : null;
   const drawn = !!P;
-  const btn = { width: 34, height: 34, borderRadius: 4, border: '1px solid ' + HAIR, background: 'rgba(28,36,44,.88)', color: '#F6F0E3', font: '600 17px/1 var(--font-mono, "IBM Plex Mono", monospace)', cursor: 'pointer', display: 'grid', placeItems: 'center', padding: 0 };
+  const btn = { width: 36, height: 36, borderRadius: '50%', border: '1px solid ' + HAIR, background: 'rgba(28,36,44,.88)', color: '#F6F0E3', font: '600 17px/1 var(--font-mono, "IBM Plex Mono", monospace)', cursor: 'pointer', display: 'grid', placeItems: 'center', padding: 0 };
   const icon = { width: 16, height: 16, fill: 'none', stroke: 'currentColor', strokeWidth: 1.6 };
-  const mono = { fontSize: 10, letterSpacing: '.16em', textTransform: 'uppercase', color: INK_3 };
+  const mono = { fontFamily: '"Montserrat", "Arial", sans-serif', fontWeight: 600, fontSize: 13, letterSpacing: '-.01em', color: INK_3 };
   const S = P && P.stats;
 
   const mapBox = (
@@ -424,7 +424,7 @@ function RouteMap({ data, base, head, headRight }) {
       </div>
       <div ref={tipRef} hidden style={{ position: 'absolute', pointerEvents: 'none', background: 'rgba(28,36,44,.95)', border: '1px solid ' + HAIR, borderRadius: 4, padding: '7px 10px', fontSize: 11, lineHeight: 1.45, letterSpacing: '.05em', color: 'rgba(246,240,227,.78)', whiteSpace: 'nowrap', transform: 'translate(-50%, calc(-100% - 12px))' }}></div>
       {!drawn && (
-        <div style={{ position: 'absolute', inset: 0, display: 'grid', placeItems: 'center', fontSize: 11, letterSpacing: '.18em', textTransform: 'uppercase', color: INK_4, pointerEvents: 'none' }}>Route draws in after the first full day clears</div>
+        <div style={{ fontFamily: '"Montserrat", "Arial", sans-serif', fontWeight: 600, position: 'absolute', inset: 0, display: 'grid', placeItems: 'center', fontSize: 14, letterSpacing: '-.01em', color: INK_4, pointerEvents: 'none' }}>Route draws in after the first full day clears</div>
       )}
     </div>
   );
@@ -453,7 +453,7 @@ function RouteMap({ data, base, head, headRight }) {
           ].map(([b, s]) => (
             <div key={s} style={{ borderTop: '1px solid ' + HAIR, paddingTop: 10, display: 'grid', gap: 2 }}>
               <span style={{ fontFamily: 'var(--font-mono, "IBM Plex Mono", monospace)', fontWeight: 600, fontSize: 20, lineHeight: 1.1, fontVariantNumeric: 'tabular-nums', color: '#F6F0E3' }}>{b}</span>
-              <span style={{ fontSize: 12, color: INK_3 }}>{s}</span>
+              <span style={{ fontFamily: '"Montserrat", "Arial", sans-serif', fontWeight: 600, fontSize: 14, letterSpacing: '-.01em', color: INK_3 }}>{s}</span>
             </div>
           ))}
         </div>
