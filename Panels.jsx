@@ -334,7 +334,7 @@ function StopPopup({ stop }) {
   );
 }
 
-function DayMap({ map, right, tone }) {
+function DayMap({ map, right, tone, titleTone }) {
   const L = tone === 'light';
   const T1 = L ? NAVY : INK, T3 = L ? 'rgba(28,36,44,.64)' : INK_3, TC = L ? BRONZE_D : CYAN_D, RULE = L ? 'rgba(28,36,44,.45)' : 'rgba(246,240,227,.45)';
   const W = 720, H = 460;
@@ -382,7 +382,7 @@ function DayMap({ map, right, tone }) {
     /* Full width and unboxed, framed like Every Road So Far (RouteMap.jsx):
        the map sits on the panel colour, edge to edge. */
     <section style={{ display: 'grid', gap: 14 }} aria-label={title}>
-      <BandHead pad={0} inset={0} rule={false} right={right} color={L ? NAVY : undefined} weight={L ? 700 : 600}>{title}</BandHead>
+      <BandHead pad={0} inset={0} rule={false} right={right} color={titleTone === 'cream' ? INK : L ? NAVY : undefined} weight={L || titleTone === 'cream' ? 700 : 600}>{title}</BandHead>
       <div ref={boxRef} className="rtam-daymap-frame" style={{ position: 'relative', background: PANEL, border: plotted ? 'none' : '1px dashed ' + HAIR, overflow: 'visible' }} onClick={() => setOpenStop(null)}>
         {/* aspect-ratio keeps the box at the viewBox's shape, so the equal-scale
             projection is not stretched by the column width. */}
@@ -452,11 +452,14 @@ function DayStrip({ rows, activeKey, onSelect, tone }) {
   /* tone="light": the strip sits on bone. Navy type and outlines, bronze day
      numbers; the picked day stays a cyan block. */
   const L = tone === 'light';
-  const INK = L ? NAVY : window.RTAM_INK.INK;
-  const INK_2 = L ? 'rgba(28,36,44,.8)' : window.RTAM_INK.INK_2;
-  const INK_3 = L ? 'rgba(28,36,44,.64)' : window.RTAM_INK.INK_3;
-  const HAIR = L ? 'rgba(28,36,44,.22)' : window.RTAM_INK.HAIR;
-  const CYAN_D = L ? BRONZE_D : window.RTAM_INK.CYAN_D;
+  /* tone="copper": the cards sit on copper, so navy type, outlines and numbers. */
+  const C = tone === 'copper';
+  const D = L || C;
+  const INK = D ? NAVY : window.RTAM_INK.INK;
+  const INK_2 = D ? 'rgba(28,36,44,.8)' : window.RTAM_INK.INK_2;
+  const INK_3 = D ? 'rgba(28,36,44,.7)' : window.RTAM_INK.INK_3;
+  const HAIR = C ? 'rgba(28,36,44,.35)' : L ? 'rgba(28,36,44,.22)' : window.RTAM_INK.HAIR;
+  const CYAN_D = C ? NAVY : L ? BRONZE_D : window.RTAM_INK.CYAN_D;
   const stripRef = React.useRef(null);
   React.useEffect(() => {
     const strip = stripRef.current;
@@ -472,9 +475,9 @@ function DayStrip({ rows, activeKey, onSelect, tone }) {
   const open = rows.find((r) => r.key && r.key === activeKey) || null;
   return (
     <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: 10, minWidth: 0 }}>
-      <div style={{ fontFamily: HEAD_FONT, fontWeight: 600, fontSize: 16, lineHeight: 1.45, letterSpacing: '-.01em', color: window.RTAM_INK.INK, minHeight: 23 }}>
+      <div style={{ fontFamily: HEAD_FONT, fontWeight: 600, fontSize: 16, lineHeight: 1.45, letterSpacing: '-.01em', color: C ? NAVY : window.RTAM_INK.INK, minHeight: 23 }}>
         {open ? (open.plotted ? routeLabel(open.from, open.to, open.province) : SOON) : 'Pick a day to see its route'}
-        {open && open.note && <span style={{ display: 'block', fontSize: 14, color: window.RTAM_INK.INK_3, marginTop: 4 }}>{open.note}</span>}
+        {open && open.note && <span style={{ display: 'block', fontSize: 14, color: C ? 'rgba(28,36,44,.7)' : window.RTAM_INK.INK_3, marginTop: 4 }}>{open.note}</span>}
       </div>
       {/* On light tone the cards sit in a full-bleed band that fades from the
           page navy to bone behind them; the heading above and the map below
@@ -492,7 +495,7 @@ function DayStrip({ rows, activeKey, onSelect, tone }) {
               <span style={{ fontFamily: HEAD_FONT, fontWeight: 600, fontSize: 13, letterSpacing: '-.01em', color: on ? 'rgba(28,36,44,.72)' : INK_3 }}>Day</span>
               <span style={{ fontFamily: 'var(--font-mono)', fontWeight: 600, fontSize: 34, lineHeight: 1, letterSpacing: '-.03em', fontVariantNumeric: 'tabular-nums', color: on ? NAVY : CYAN_D }}>{dayNo}</span>
               <span style={{ fontFamily: HEAD_FONT, fontWeight: 600, fontSize: 14, letterSpacing: '-.01em', color: on ? NAVY : INK_2 }}>{r.date}</span>
-              <span style={{ fontFamily: 'var(--font-mono)', fontWeight: 600, fontSize: 16, fontVariantNumeric: 'tabular-nums', color: on ? NAVY : INK }}>{r.km} <span style={{ fontFamily: HEAD_FONT, fontSize: 12, color: on ? 'rgba(28,36,44,.72)' : BRONZE_D }}>km</span></span>
+              <span style={{ fontFamily: 'var(--font-mono)', fontWeight: 600, fontSize: 16, fontVariantNumeric: 'tabular-nums', color: on ? NAVY : INK }}>{r.km} <span style={{ fontFamily: HEAD_FONT, fontSize: 12, color: on ? 'rgba(28,36,44,.72)' : C ? 'rgba(28,36,44,.7)' : BRONZE_D }}>km</span></span>
               {r.chargeMinutes > 0 && <span style={{ fontFamily: HEAD_FONT, fontWeight: 600, fontSize: 13, letterSpacing: '-.01em', color: on ? NAVY : CYAN_D }}>{plugged(r.chargeMinutes)}</span>}
             </button>
           );
