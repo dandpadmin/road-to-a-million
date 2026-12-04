@@ -86,7 +86,7 @@ function BandButton({ active, onClick, href, children }) {
     '.rtam-bone .rtam-dd-title{color:#1C242C}',
     '.rtam-bone .rtam-dd-meta{color:rgba(28,36,44,.62)}',
     '.rtam-bone .rtam-dd-icon{color:#1C242C}',
-    '.rtam-bone .rtam-dd>summary:hover .rtam-dd-title,.rtam-bone .rtam-dd>summary:focus-visible .rtam-dd-title{color:#00799A}',
+    '.rtam-bone .rtam-dd>summary:hover .rtam-dd-title,.rtam-bone .rtam-dd>summary:focus-visible .rtam-dd-title{color:#A47D51}',
     '@media (max-width:860px){.rtam-counters{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:18px;gap:28px;margin:0 -18px;padding:0 18px 6px;scrollbar-width:none}.rtam-counters::-webkit-scrollbar{display:none}.rtam-counters>*{flex:0 0 72%;scroll-snap-align:start}}',
   ].join('');
   document.head.appendChild(st);
@@ -134,7 +134,7 @@ function CountUp({ text }) {
 function Counter({ value, unit, label, sub, color, size = 'clamp(40px, 4.6vw, 60px)', tone }) {
   /* tone="light" for the bone section: navy type, deeper cyan and bronze. */
   const L = tone === 'light';
-  const fig = color || (L ? '#007A94' : CYAN_D);
+  const fig = color || (L ? '#A47D51' : CYAN_D);
   return (
     <div style={{ display: 'grid', gap: 12, alignContent: 'start', paddingTop: 18, borderTop: '1px solid ' + (L ? 'rgba(28,36,44,.16)' : HAIR), minWidth: 0 }}>
       <span style={{ display: 'flex', alignItems: 'baseline', gap: 10, flexWrap: 'wrap' }}>

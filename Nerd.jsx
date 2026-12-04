@@ -15,7 +15,7 @@ const B_INK_4 = 'rgba(28,36,44,.48)';
 const B_HAIR = 'rgba(28,36,44,.16)';
 const B_GRID = 'rgba(28,36,44,.08)';
 const B_CYAN_LINE = '#00A3C4';          // dots and lines
-const B_CYAN_D = '#007A94';             // cyan text on bone
+const B_CYAN_D = '#A47D51';             // figures on bone: the brand bronze
 const B_BRONZE_D = '#1C242C';           // was bronze text; navy on bone keeps the colours simple
 const B_BRONZE_MARK = '#A47D51';        // bronze dots and lines
 const B_BONE = '#F6F0E3';
@@ -313,9 +313,11 @@ function ChargeTimes({ data, head, headRight }) {
               <span style={{ fontFamily: 'var(--font-mono)', fontWeight: 600, fontSize: 28, lineHeight: 1, letterSpacing: '-.03em', color: LANE_COLOR[l.key] || B_INK, fontVariantNumeric: 'tabular-nums' }}>{fmtMin(l.median)}</span>
               <span style={NOTE_DIM}>typical session</span>
             </span>
-            <span style={NOTE}>Average {fmtMin(l.mean)} across {l.n} session{l.n === 1 ? '' : 's'}</span>
-            <span style={NOTE}>Shortest {fmtMin(l.shortest && l.shortest.min)}{place(l.shortest) ? ', ' + place(l.shortest) : ''}</span>
-            <span style={NOTE}>Longest {fmtMin(l.longest && l.longest.min)}{place(l.longest) ? ', ' + place(l.longest) : ''}</span>
+            {/* The figure in the lane's colour, the place in a lighter tone, so
+                the time reads first. */}
+            <span style={NOTE}><span style={{ color: LANE_COLOR[l.key] || B_INK }}>Average {fmtMin(l.mean)}</span> <span style={{ color: B_INK_4 }}>across {l.n} session{l.n === 1 ? '' : 's'}</span></span>
+            <span style={NOTE}><span style={{ color: LANE_COLOR[l.key] || B_INK }}>Shortest {fmtMin(l.shortest && l.shortest.min)}</span>{place(l.shortest) && <span style={{ display: 'block', color: B_INK_4 }}>{place(l.shortest)}</span>}</span>
+            <span style={NOTE}><span style={{ color: LANE_COLOR[l.key] || B_INK }}>Longest {fmtMin(l.longest && l.longest.min)}</span>{place(l.longest) && <span style={{ display: 'block', color: B_INK_4 }}>{place(l.longest)}</span>}</span>
           </div>
         ))}
       </div>
@@ -365,7 +367,7 @@ function ChargeCurve({ data, head }) {
         <line x1={L} y1={H - B} x2={W - R} y2={H - B} stroke={B_AXIS} strokeWidth="1" />
         <polyline points={line} fill="none" stroke={B_CYAN_LINE} strokeWidth="2.5" />
         {pts.map((p, i) => (
-          <circle key={i} cx={px(p.soc)} cy={py(p.kw)} r={4} fill={PANEL} stroke={B_CYAN_LINE} strokeWidth="2">
+          <circle key={i} cx={px(p.soc)} cy={py(p.kw)} r={4.5} fill={B_CYAN_LINE}>
             <title>{p.soc}% · {p.kw} kW · {p.n} session{p.n === 1 ? '' : 's'}</title>
           </circle>
         ))}
