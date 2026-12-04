@@ -139,7 +139,7 @@ function Counter({ value, unit, label, sub, color, size = 'clamp(40px, 4.6vw, 60
     <div style={{ display: 'grid', gap: 12, alignContent: 'start', paddingTop: 18, borderTop: '1px solid ' + (L ? 'rgba(28,36,44,.16)' : HAIR), minWidth: 0 }}>
       <span style={{ display: 'flex', alignItems: 'baseline', gap: 10, flexWrap: 'wrap' }}>
         <span style={{ fontFamily: 'var(--font-mono)', fontWeight: 600, fontSize: size, lineHeight: 1, letterSpacing: '-.04em', color: fig, fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap' }}><CountUp text={value} /></span>
-        {unit && <span style={{ fontFamily: HEAD_FONT, fontWeight: 600, fontSize: 16, letterSpacing: '.04em', color: L ? '#7A5A36' : BRONZE_D }}>{unit}</span>}
+        {unit && <span style={{ fontFamily: HEAD_FONT, fontWeight: 600, fontSize: 16, letterSpacing: '.04em', color: L ? '#1C242C' : BRONZE_D }}>{unit}</span>}
       </span>
       <span style={{ fontFamily: HEAD_FONT, fontWeight: 600, fontSize: 'clamp(19px, 1.7vw, 23px)', lineHeight: 1.15, letterSpacing: '-.03em', color: L ? '#1C242C' : INK }}>{label}</span>
       {sub && <span style={{ fontFamily: HEAD_FONT, fontWeight: 600, fontSize: 14, lineHeight: 1.5, letterSpacing: '-.01em', color: L ? 'rgba(28,36,44,.64)' : INK_3 }}>{sub}</span>}
@@ -574,7 +574,7 @@ function DayList({ rows, activeKey, onSelect, onLatest, following }) {
     '.rtam-dd>summary:focus-visible{box-shadow:0 0 0 2px ' + CYAN + ';border-radius:4px}',
     '.rtam-dd-body{padding-block-end:32px;display:grid;gap:20px}',
     '@media (max-width:560px){.rtam-dd>summary{padding-block:20px}.rtam-dd-meta{display:none}}',
-    '.rtam-pill{transition:background-color .2s,color .2s,border-color .2s}.rtam-pill[aria-pressed="false"]:hover,a.rtam-pill:hover{border-color:' + INK + '!important}.rtam-pill:focus-visible{outline:2px solid ' + CYAN + ';outline-offset:2px}',
+    '.rtam-pill{transition:background-color .2s,color .2s,border-color .2s}.rtam-pill[aria-pressed="false"]:hover,a.rtam-pill:hover{border-color:var(--pill-hover,' + INK + ')!important}.rtam-pill:focus-visible{outline:2px solid ' + CYAN + ';outline-offset:2px}',
   ].join('');
   document.head.appendChild(st);
 })();

@@ -16,7 +16,7 @@ const B_HAIR = 'rgba(28,36,44,.16)';
 const B_GRID = 'rgba(28,36,44,.08)';
 const B_CYAN_LINE = '#00A3C4';          // dots and lines
 const B_CYAN_D = '#007A94';             // cyan text on bone
-const B_BRONZE_D = '#7A5A36';           // bronze text on bone
+const B_BRONZE_D = '#1C242C';           // was bronze text; navy on bone keeps the colours simple
 const B_BRONZE_MARK = '#A47D51';        // bronze dots and lines
 const B_BONE = '#F6F0E3';
 
@@ -58,7 +58,7 @@ const NOTE_DIM = { ...NOTE, fontSize: 13, color: B_INK_3 };
 function Pill({ active, onClick, children, color }) {
   return (
     <button type="button" onClick={onClick} aria-pressed={active ? 'true' : 'false'} className="rtam-pill"
-      style={{ display: 'inline-flex', alignItems: 'center', gap: 8, padding: '9px 18px', borderRadius: 999, cursor: 'pointer', whiteSpace: 'nowrap', fontFamily: HEAD, fontWeight: 600, fontSize: 15, lineHeight: 1.2, letterSpacing: '-.01em', border: '2px solid ' + (active ? B_INK : 'rgba(28,36,44,.22)'), background: active ? B_INK : 'transparent', color: active ? B_BONE : B_INK }}>
+      style={{ '--pill-hover': color || B_INK, display: 'inline-flex', alignItems: 'center', gap: 8, padding: '9px 18px', borderRadius: 999, cursor: 'pointer', whiteSpace: 'nowrap', fontFamily: HEAD, fontWeight: 600, fontSize: 15, lineHeight: 1.2, letterSpacing: '-.01em', border: '2px solid ' + (active ? B_INK : 'rgba(28,36,44,.22)'), background: active ? B_INK : 'transparent', color: active ? B_BONE : B_INK }}>
       {color && <span style={{ width: 10, height: 10, borderRadius: 999, background: color, display: 'inline-block' }}></span>}
       {children}
     </button>
