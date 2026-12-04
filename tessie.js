@@ -1015,6 +1015,51 @@ export function ledgerRows({ drives, charges }) {
 /* Month a ledger row files under, Winnipeg time. */
 export function ledgerMonth(row) { return (dayKey(row.s) || '0000-00').slice(0, 7); }
 
+/* What the trip has spent on charging, from the whole ledger rather than the
+   recent Tessie window, so the totals never drop off as the trip grows. The
+   ledger only holds charges past the location embargo, so these run a day
+   behind and every town in `recent` is at least LOCATION_EMBARGO_HOURS old.
+   Tessie reports a cost for Tesla Supercharger sessions; other networks come
+   through with none, and anything paid there belongs in costs.json. */
+export function chargingSummary(ledger, recentCount = 12) {
+  const charges = ((ledger && ledger.charges) || []).slice().sort((a, b) => a.s - b.s);
+  const km = ((ledger && ledger.drives) || []).reduce((t, d) => t + (d.km || 0), 0);
+  let cost = 0, priced = 0, kwh = 0, pricedKwh = 0, sc = 0;
+  const months = new Map();
+  for (const c of charges) {
+    const add = c.kwh > 0 ? c.kwh : 0;
+    const money = c.cost > 0 ? c.cost : 0;
+    kwh += add;
+    if (c.sc) sc += 1;
+    if (money) { cost += money; priced += 1; pricedKwh += add; }
+    const m = ledgerMonth(c);
+    if (!months.has(m)) months.set(m, { month: m, sessions: 0, kwh: 0, cost: 0 });
+    const row = months.get(m);
+    row.sessions += 1; row.kwh += add; row.cost += money;
+  }
+  const r2 = (n) => Number(n.toFixed(2));
+  return {
+    through: charges.length ? dayKey(charges[charges.length - 1].e || charges[charges.length - 1].s) : null,
+    sessions: charges.length,
+    supercharger: sc,
+    other: charges.length - sc,
+    priced,
+    kwh: Math.round(kwh),
+    cost: r2(cost),
+    perKwh: pricedKwh > 0 ? Number((cost / pricedKwh).toFixed(3)) : 0,
+    km: Math.round(km),
+    perKm: km > 0 ? Number((cost / km).toFixed(3)) : 0,
+    currency: 'CAD',
+    byMonth: [...months.values()].map((m) => ({ ...m, kwh: Math.round(m.kwh), cost: r2(m.cost) })),
+    recent: charges.slice(-recentCount).reverse().map((c) => ({
+      date: dayKey(c.s), town: c.town || null, prov: c.prov || null,
+      kwh: c.kwh > 0 ? Number(c.kwh.toFixed(1)) : null,
+      cost: c.cost > 0 ? r2(c.cost) : null,
+      network: c.sc ? 'Supercharger' : 'Other',
+    })),
+  };
+}
+
 /* Back into Tessie field names so every existing reader works unchanged. */
 function expandLedgerDrives(ledger) {
   return ((ledger && ledger.drives) || []).map((r) => ({

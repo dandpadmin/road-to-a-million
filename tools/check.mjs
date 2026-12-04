@@ -103,9 +103,24 @@ check('Status label matches the schedule', () => {
 });
 
 check('Published JSON files parse', () => {
-  const files = ['odometer.json', 'history.json', 'route.json', 'routemap.json', 'basemap.json'];
+  const files = ['odometer.json', 'history.json', 'route.json', 'routemap.json', 'basemap.json', 'costs.json'];
   for (const d of ['ledger', 'archive']) for (const f of readdirSync(join(ROOT, d))) if (f.endsWith('.json')) files.push(`${d}/${f}`);
   for (const f of files) JSON.parse(readFileSync(join(ROOT, f), 'utf8'));
+});
+
+check('costs.json entries are complete and carry no location', () => {
+  const c = JSON.parse(readFileSync(join(ROOT, 'costs.json'), 'utf8'));
+  if (!Array.isArray(c.entries)) throw new Error('costs.json needs an "entries" list');
+  const allowed = new Set(['date', 'category', 'item', 'amount', 'km', 'note']);
+  c.entries.forEach((e, i) => {
+    const at = `entry ${i + 1}${e.item ? ` ("${e.item}")` : ''}`;
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(e.date || '')) throw new Error(`${at}: date must be YYYY-MM-DD`);
+    if (!e.item) throw new Error(`${at}: needs an item`);
+    if (typeof e.amount !== 'number' || !(e.amount > 0)) throw new Error(`${at}: amount must be a number above 0, no $ sign`);
+    if (e.category && !(c.categories || []).includes(e.category)) throw new Error(`${at}: category "${e.category}" is not in the categories list`);
+    const extra = Object.keys(e).filter((k) => !allowed.has(k));
+    if (extra.length) throw new Error(`${at}: unexpected field ${extra.join(', ')} (no locations: the 24-hour rule)`);
+  });
 });
 
 for (const [ok, name, why] of results) console.log(`${ok ? 'PASS' : 'FAIL'}  ${name}${why ? `\n      ${why}` : ''}`);

@@ -383,4 +383,75 @@ function FirmwareLog({ versions, head }) {
   );
 }
 
-Object.assign(window, { EfficiencyScatter, ChargeTimes, ChargeCurve, NerdStat, FirmwareLog });
+/* Cost tables. Money is right-aligned in mono so the columns line up; a
+   session with no recorded cost shows a dash, never $0. */
+const money = (n, cents = true) => n === null || n === undefined ? '—'
+  : '$' + Number(n).toLocaleString('en-CA', { minimumFractionDigits: cents ? 2 : 0, maximumFractionDigits: cents ? 2 : 0 });
+const monthName = (key) => {
+  const [y, m] = key.split('-').map(Number);
+  return new Date(Date.UTC(y, m - 1, 15)).toLocaleDateString('en-CA', { month: 'short', year: 'numeric', timeZone: 'UTC' });
+};
+const dayName = (key) => {
+  const [y, m, d] = key.split('-').map(Number);
+  return new Date(Date.UTC(y, m - 1, d)).toLocaleDateString('en-CA', { month: 'short', day: 'numeric', timeZone: 'UTC' });
+};
+
+function CostTable({ head, headRight, cols, rows, empty }) {
+  const Band = window.BandHead;
+  const cell = (c, i) => ({ padding: '10px 0', paddingLeft: i ? 16 : 0, textAlign: c.num ? 'right' : 'left', whiteSpace: c.wrap ? 'normal' : 'nowrap' });
+  return (
+    <Plate tone="raised" pad={22} style={{ gap: 12, alignContent: 'start', borderRadius: RR, minWidth: 0 }}>
+      <Band pad={22} size={16} right={headRight}>{head}</Band>
+      {rows.length ? (
+        <div style={{ overflowX: 'auto' }}>
+          <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 13, color: INK }}>
+            <thead><tr>{cols.map((c, i) => (
+              <th key={c.label} style={{ ...cell(c, i), paddingTop: 0, fontFamily: HEAD, fontWeight: 600, fontSize: 11, letterSpacing: '.12em', textTransform: 'uppercase', color: INK_3, borderBottom: '1px solid ' + HAIR }}>{c.label}</th>
+            ))}</tr></thead>
+            <tbody>{rows.map((r, ri) => (
+              <tr key={ri}>{cols.map((c, i) => (
+                <td key={c.label} style={{ ...cell(c, i), borderBottom: ri === rows.length - 1 ? 'none' : '1px solid ' + HAIR, fontFamily: c.num ? 'var(--font-mono)' : 'inherit', fontVariantNumeric: 'tabular-nums', color: c.dim ? INK_2 : INK }}>{c.get(r)}</td>
+              ))}</tr>
+            ))}</tbody>
+          </table>
+        </div>
+      ) : (
+        <span style={{ fontSize: 12, lineHeight: 1.6, letterSpacing: '.12em', textTransform: 'uppercase', color: INK_4 }}>{empty}</span>
+      )}
+    </Plate>
+  );
+}
+
+function ChargingByMonth({ data, head, headRight }) {
+  const rows = (data.byMonth || []).slice().reverse();
+  return <CostTable head={head} headRight={headRight} rows={rows} empty="No charges logged yet" cols={[
+    { label: 'Month', get: (r) => monthName(r.month) },
+    { label: 'Sessions', num: true, get: (r) => r.sessions.toLocaleString() },
+    { label: 'kWh added', num: true, get: (r) => r.kwh.toLocaleString() },
+    { label: 'Spent', num: true, get: (r) => money(r.cost) },
+  ]} />;
+}
+
+function RecentCharges({ data, head, headRight }) {
+  return <CostTable head={head} headRight={headRight} rows={data.recent || []} empty="No charges logged yet" cols={[
+    { label: 'Date', get: (r) => dayName(r.date) },
+    { label: 'Where', wrap: true, dim: true, get: (r) => [r.town, r.prov].filter(Boolean).join(', ') || '—' },
+    { label: 'Network', dim: true, get: (r) => r.network },
+    { label: 'kWh', num: true, get: (r) => r.kwh === null ? '—' : r.kwh.toLocaleString() },
+    { label: 'Cost', num: true, get: (r) => money(r.cost) },
+  ]} />;
+}
+
+/* Costs entered by hand in costs.json: maintenance, repairs, tires and the like. */
+function OtherCosts({ entries, head, headRight }) {
+  const rows = (entries || []).slice().sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+  return <CostTable head={head} headRight={headRight} rows={rows} empty="Nothing logged yet. Maintenance, repairs and tires appear here as they happen." cols={[
+    { label: 'Date', get: (r) => r.date ? dayName(r.date) : '—' },
+    { label: 'Category', dim: true, get: (r) => r.category || 'Other' },
+    { label: 'What', wrap: true, get: (r) => r.item + (r.note ? ' · ' + r.note : '') },
+    { label: 'Odometer', num: true, dim: true, get: (r) => r.km ? r.km.toLocaleString() + ' km' : '—' },
+    { label: 'Cost', num: true, get: (r) => money(r.amount) },
+  ]} />;
+}
+
+Object.assign(window, { EfficiencyScatter, ChargeTimes, ChargeCurve, NerdStat, FirmwareLog, ChargingByMonth, RecentCharges, OtherCosts, rtamMoney: money });

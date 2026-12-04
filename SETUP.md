@@ -66,6 +66,25 @@ some when its servers are busy, so expect roughly 8 to 12 runs a day. The dashbo
 says how fresh the numbers are. Every run adds a commit and rebuilds the site, which is why
 it isn't more frequent.
 
+## Logging a cost (maintenance, repairs, tires)
+
+Charging costs fill in by themselves. Everything else goes in `costs.json`, and the page's
+"What It Costs" section picks it up within a few minutes of saving.
+
+On GitHub, open `costs.json`, click the pencil, and add an entry inside `entries`:
+
+```json
+{ "date": "2026-12-03", "category": "Tires", "item": "Four winter tires, mounted", "amount": 1284.50, "km": 61020 }
+```
+
+- `date` as year-month-day. `amount` as a plain number, no `$`, in Canadian dollars.
+- `category` must be one of the names in the `categories` list at the top of the file.
+- `km` (the odometer at the time) and `note` are optional.
+- Put a comma between entries. Never add a shop name, town or address: the 24-hour rule
+  applies to costs too.
+
+Then **Commit changes**. You can also just ask Claude to add it.
+
 ## The 24-hour location delay
 
 Anything showing where the car is stays at least 24 hours old and rounded to the nearest town.

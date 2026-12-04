@@ -12,7 +12,7 @@
 async function main() {
   const { writeFile, readFile, mkdir } = await import('node:fs/promises');
   const { readdir } = await import('node:fs/promises');
-  const { shape, archiveByMonth, ledgerRows, ledgerMonth, ROUTE_START, ROUTE_VERSION, routeCutoff, routeFold, routePublic, routeMapPublic, dayWindow, dayDriveSpans, dayTrackCells, TRACK_GRID } = await import('../tessie.js');
+  const { shape, chargingSummary, archiveByMonth, ledgerRows, ledgerMonth, ROUTE_START, ROUTE_VERSION, routeCutoff, routeFold, routePublic, routeMapPublic, dayWindow, dayDriveSpans, dayTrackCells, TRACK_GRID } = await import('../tessie.js');
 
   const TOKEN = process.env.TESSIE_TOKEN;
   const VIN = process.env.TESSIE_VIN;
@@ -228,6 +228,8 @@ async function main() {
     ledger,
     dayPaths,
   });
+  /* Lifetime charging spend from the ledger (past the location embargo). */
+  snapshot.charging = chargingSummary(ledger);
 
   await writeFile(OUT, JSON.stringify(snapshot, null, 2));
   await writeFile(HIST, JSON.stringify(history, null, 2));

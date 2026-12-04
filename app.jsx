@@ -1,8 +1,5 @@
 const { Badge, Wordmark, Eyebrow, Plate, StatReadout, ProgressRule, Chip } = window.RoadToAMillionDesignSystem_6606d4;
-const { DayMap, DayList, EfficiencyScatter, ChargeTimes, ChargeCurve, NerdStat, FirmwareLog, RouteMap, BandHead, BandButton, bandNote } = window;
-/* Charging spend is real money and the call on publishing it is still open.
-   Flip to true when it is decided — nothing else needs to change. */
-const SHOW_COST = false;
+const { DayMap, DayList, EfficiencyScatter, ChargeTimes, ChargeCurve, NerdStat, FirmwareLog, RouteMap, BandHead, BandButton, bandNote, ChargingByMonth, RecentCharges, OtherCosts, rtamMoney } = window;
 const { useState, useEffect } = React;
 const FALLBACK = window.RTAM_DATA;
 const A = '../../assets/';
@@ -18,6 +15,8 @@ const FEEDS = ['./odometer.json', RAW + 'odometer.json'];
    basemap never changes, so it is fetched once; the tracks refresh with the feed. */
 const ROUTE_FEEDS = ['./routemap.json', RAW + 'routemap.json'];
 const BASE_FEEDS = ['./basemap.json', RAW + 'basemap.json'];
+/* Costs entered by hand (maintenance, repairs, tires). Edited in the repo, not by the job. */
+const COST_FEEDS = ['./costs.json', RAW + 'costs.json'];
 
 async function firstJson(urls) {
   for (const url of urls) {
@@ -35,12 +34,14 @@ function App() {
   const [D, setD] = useState(FALLBACK);
   const [route, setRoute] = useState(null);
   const [base, setBase] = useState(null);
+  const [costs, setCosts] = useState(null);
   useEffect(() => {
     let live = true;
     firstJson(BASE_FEEDS).then((b) => { if (live && b) setBase(b); });
     const tick = () => {
       firstJson(FEEDS).then((d) => { if (live && d) setD(d); });
       firstJson(ROUTE_FEEDS).then((r) => { if (live && r) setRoute(r); });
+      firstJson(COST_FEEDS).then((c) => { if (live && c) setCosts(c); });
     };
     tick();
     const id = setInterval(tick, 15 * 60 * 1000);
@@ -56,6 +57,12 @@ function App() {
   const shownKey = shownMap ? shownMap.key : null;
   const barDays = range === '8 days' ? (D.days || []).slice(-8) : (D.days || []);
   const N = D.nerd || null;
+  /* Charging comes from the job (lifetime, a day behind); other costs from costs.json. */
+  const C = D.charging || null;
+  const other = (costs && costs.entries) || [];
+  const otherTotal = other.reduce((t, e) => t + (Number(e.amount) || 0), 0);
+  const allTotal = C ? C.cost + otherTotal : otherTotal;
+  const perKmAll = C && C.km > 0 ? allTotal / C.km : 0;
   const pct = (D.odometer / D.goal) * 100;
   const stamp = D.updatedAt ? new Date(D.updatedAt).toLocaleTimeString('en-CA', { hour: '2-digit', minute: '2-digit', timeZone: 'America/Winnipeg' }) : null;
   const remaining = D.goal - D.odometer;
@@ -157,7 +164,6 @@ function App() {
               <NerdStat label="Energy Added" value={(N.energy.added || 0).toLocaleString()} unit="KWH" sub={N.energy.overhead !== null ? N.energy.overhead + '% lost to charging and conditioning' : 'Charging overhead pending'} />
               <NerdStat label="Autopilot Share" value={(N.autopilot.pct || 0).toLocaleString()} unit="%" sub={(N.autopilot.km || 0).toLocaleString() + ' km of the total'} />
               {N.battery && <NerdStat label="Battery Health" value={N.battery.healthPct !== null ? N.battery.healthPct.toLocaleString() : '—'} unit="%" sub={N.battery.rangeNow ? Math.round(N.battery.rangeNow).toLocaleString() + ' km at full charge' : 'Weekly reading'} />}
-              {SHOW_COST && N.cost.total > 0 && <NerdStat label="Charging Spend" value={'$' + N.cost.total.toLocaleString()} unit={N.cost.currency} sub={'$' + N.cost.perKm + ' per km · ' + N.cost.sessions + ' priced sessions'} />}
             </div>
 
             <EfficiencyScatter data={N.efficiency} head="Consumption Against Outside Temperature" headRight={<span style={bandNote}>Wh/km against °C · one dot per drive · coloured by country</span>} />
@@ -174,6 +180,31 @@ function App() {
                 <span style={{ minHeight: 28, fontSize: 11, lineHeight: 1.5, letterSpacing: '.14em', textTransform: 'uppercase', color: 'rgba(246,240,227,.58)' }}>Logged when the car reports a new version</span>
               </div>
             </div>
+          </div>
+        )}
+
+        {C && (
+          <div style={{ display: 'grid', gap: 34, paddingTop: 40, borderTop: '1px solid rgba(246,240,227,.18)' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: 20, flexWrap: 'wrap' }}>
+              <span style={{ fontFamily: '"Montserrat", "Arial", sans-serif', fontWeight: 600, fontSize: 28, lineHeight: 1.1, letterSpacing: '-.03em', color: '#00B4D9' }}>What It Costs</span>
+              <span style={bandNote}>Every dollar, in {C.currency} · charging through {C.through}</span>
+            </div>
+
+            <div className="rtam-metricgrid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(200px,1fr))', gap: 20 }}>
+              <NerdStat label="Total Spent" value={rtamMoney(allTotal, false)} unit={C.currency} sub={'Charging plus ' + other.length + ' other cost' + (other.length === 1 ? '' : 's')} />
+              <NerdStat label="Cost Per KM" value={'$' + perKmAll.toFixed(3)} unit={C.currency} sub={'Across ' + C.km.toLocaleString() + ' km driven'} />
+              <NerdStat label="Charging" value={rtamMoney(C.cost, false)} unit={C.currency} sub={C.priced.toLocaleString() + ' paid sessions · $' + C.perKwh.toFixed(2) + ' per kWh'} />
+              <NerdStat label="Maintenance & Repairs" value={rtamMoney(otherTotal, false)} unit={C.currency} sub={other.length ? other.length + ' item' + (other.length === 1 ? '' : 's') + ' logged' : 'Nothing logged yet'} />
+            </div>
+
+            <div className="rtam-nerdgrid" style={{ display: 'grid', gridTemplateColumns: 'minmax(0,1fr) minmax(0,1.4fr)', gap: 32, alignItems: 'start' }}>
+              <ChargingByMonth data={C} head="Charging by Month" />
+              <RecentCharges data={C} head="Latest Charges" headRight={<span style={bandNote}>At least a day old</span>} />
+            </div>
+
+            <OtherCosts entries={other} head="Maintenance, Repairs & Other Costs" />
+
+            <span style={{ fontSize: 11, lineHeight: 1.6, letterSpacing: '.14em', textTransform: 'uppercase', color: 'rgba(246,240,227,.58)' }}>{C.other.toLocaleString()} of {C.sessions.toLocaleString()} sessions were on other networks or at destinations, where the car reports no price. Paid ones are added by hand under other costs.</span>
           </div>
         )}
 

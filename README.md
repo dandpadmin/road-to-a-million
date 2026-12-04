@@ -27,6 +27,7 @@ compromise of the website yields a stale JSON file and no path to the car.
 | `index.html` | Self-unpacking bundle of the sources. Rebuild with `python3 tools/rebundle.py`; never hand-edit. |
 | `archive.html` | Month-by-month archive page (uses `_ds_bundle.js` and `styles.css`) |
 | `data.js` | Illustrative fallback figures so the page never renders empty. Not real readings. |
+| `costs.json` | Costs entered by hand (maintenance, repairs, tires, paid non-Tesla charging). Edited by people, never by the job. |
 | `tessie.js` | Shapes Tessie data into the published snapshot. All embargo logic lives here. |
 | `job/fetch-snapshot.mjs` | The scheduled job: reads Tessie, writes the snapshot files |
 | `job/check-readonly.mjs` | Fails a run if the job could wake or command the car |
@@ -78,7 +79,12 @@ timing is ever needed, trigger `workflow_dispatch` from an outside scheduler ins
 - Tessie timestamps arrive as Unix seconds and the `/state` odometer is nested and in miles;
   `tessie.js` converts both. Requests pass `distance_format=km`.
 - Charges are split Tesla network vs other by matching "supercharg" in the site name.
-- Charging cost is in the published data; the page hides it with `SHOW_COST` in `app.jsx`.
+- Costs are public, as promised in the first video. `chargingSummary()` in `tessie.js` totals
+  charging from the whole ledger (so totals never drop off as the Tessie window moves on) and the
+  job writes it to `odometer.json` as `charging`. It runs a day behind, like the ledger.
+- Tessie prices Supercharger sessions only. Other networks and destination chargers arrive with
+  no cost; paid ones go in `costs.json` under "Charging (other networks)".
+- The page adds `costs.json` to charging for the totals in "What It Costs".
 - The daily note (what broke, what got replaced, rest days) has no API field and is written by hand.
 
 ## Design notes
