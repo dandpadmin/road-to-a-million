@@ -429,4 +429,89 @@ function SplitMetric({ label, a, b, sub }) {
   );
 }
 
-Object.assign(window, { Metric, SplitMetric, DistanceBars, LogRow, DayList, DayMap, BandHead, BandButton, bandNote: bandNote });
+/* Dropdowns, built to behave like the driveprotected.com theme's accordions
+   (its AccordionDetails): a hairline between rows, a + that turns to × when
+   open, the height easing open over 250 ms and the content fading up 10 px.
+   Colours and type are RTAM's. A row's content mounts on first open, so the
+   closed page stays light and charts measure their real width. Any number of
+   rows can be open at once, as in the theme's FAQ. */
+(function dropdownStyles() {
+  if (typeof document === 'undefined' || document.getElementById('rtam-dd-style')) return;
+  const st = document.createElement('style');
+  st.id = 'rtam-dd-style';
+  st.textContent = [
+    '.rtam-dds{border-block:1px solid ' + HAIR + '}',
+    '.rtam-dd+.rtam-dd{border-block-start:1px solid ' + HAIR + '}',
+    '.rtam-dd>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:26px;outline:none}',
+    '.rtam-dd>summary::-webkit-details-marker{display:none}',
+    '.rtam-dd-title{font-family:' + HEAD_FONT + ';font-weight:600;font-size:clamp(18px,1.9vw,22px);line-height:1.2;letter-spacing:-.03em;color:' + INK + ';transition:color .2s}',
+    '.rtam-dd-meta{font-family:' + HEAD_FONT + ';font-weight:600;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:' + INK_3 + ';text-align:right}',
+    '.rtam-dd-icon{flex:0 0 auto;width:14px;height:14px;color:' + BRONZE_D + ';transition:transform .3s ease}',
+    '.rtam-dd[data-open="true"] .rtam-dd-icon{transform:rotate(45deg)}',
+    '.rtam-dd>summary:hover .rtam-dd-title,.rtam-dd>summary:focus-visible .rtam-dd-title{color:' + CYAN + '}',
+    '.rtam-dd>summary:focus-visible{box-shadow:0 0 0 2px ' + CYAN + ';border-radius:4px}',
+    '.rtam-dd-body{padding-block-end:32px;display:grid;gap:20px}',
+    '@media (max-width:560px){.rtam-dd>summary{padding-block:20px}.rtam-dd-meta{display:none}}',
+  ].join('');
+  document.head.appendChild(st);
+})();
+
+function Dropdowns({ children }) {
+  return <div className="rtam-dds">{children}</div>;
+}
+
+function Dropdown({ title, meta, children }) {
+  const ref = React.useRef(null);
+  const [open, setOpen] = React.useState(false);
+  const [mounted, setMounted] = React.useState(false);
+  const first = React.useRef(true);
+
+  React.useLayoutEffect(() => {
+    if (first.current) { first.current = false; return; }
+    const el = ref.current;
+    const summary = el.querySelector('summary');
+    const body = el.querySelector('.rtam-dd-body');
+    const calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    el.getAnimations().forEach((a) => a.cancel());
+    if (body) body.getAnimations().forEach((a) => a.cancel());
+    if (open) {
+      el.open = true;
+      if (calm || !el.animate) return;
+      el.style.overflow = 'hidden';
+      const grow = el.animate({ height: [summary.offsetHeight + 'px', el.scrollHeight + 'px'] }, { duration: 250, easing: 'ease' });
+      if (body) body.animate({ opacity: [0, 1], transform: ['translateY(10px)', 'translateY(0)'] }, { duration: 150, delay: 150, easing: 'ease', fill: 'backwards' });
+      grow.onfinish = () => { el.style.overflow = ''; };
+    } else {
+      if (calm || !el.animate) { el.open = false; return; }
+      el.style.overflow = 'hidden';
+      if (body) body.animate({ opacity: [1, 0] }, { duration: 150, fill: 'forwards' });
+      const shrink = el.animate({ height: [el.offsetHeight + 'px', summary.offsetHeight + 'px'] }, { duration: 250, easing: 'ease' });
+      shrink.onfinish = () => {
+        el.open = false;
+        el.style.overflow = '';
+        if (body) body.getAnimations().forEach((a) => a.cancel());
+      };
+    }
+  }, [open]);
+
+  const toggle = (e) => {
+    e.preventDefault();
+    if (!open) setMounted(true);
+    setOpen(!open);
+  };
+
+  return (
+    <details ref={ref} className="rtam-dd" data-open={open ? 'true' : 'false'}>
+      <summary onClick={toggle} aria-expanded={open ? 'true' : 'false'}>
+        <span className="rtam-dd-title">{title}</span>
+        <span style={{ display: 'flex', alignItems: 'center', gap: 18, minWidth: 0 }}>
+          {meta && <span className="rtam-dd-meta">{meta}</span>}
+          <svg className="rtam-dd-icon" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 0v14M0 7h14" stroke="currentColor" strokeWidth="1.6" fill="none" /></svg>
+        </span>
+      </summary>
+      <div className="rtam-dd-body">{mounted ? children : null}</div>
+    </details>
+  );
+}
+
+Object.assign(window, { Metric, SplitMetric, DistanceBars, LogRow, DayList, DayMap, BandHead, BandButton, bandNote: bandNote, Dropdowns, Dropdown });

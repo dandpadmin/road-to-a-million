@@ -1,5 +1,5 @@
 const { Badge, Wordmark, Eyebrow, Plate, StatReadout, ProgressRule, Chip } = window.RoadToAMillionDesignSystem_6606d4;
-const { DayMap, DayList, EfficiencyScatter, ChargeTimes, ChargeCurve, NerdStat, FirmwareLog, RouteMap, BandHead, BandButton, bandNote, ChargingByMonth, RecentCharges, OtherCosts, rtamMoney } = window;
+const { DayMap, DayList, EfficiencyScatter, ChargeTimes, ChargeCurve, NerdStat, FirmwareLog, RouteMap, BandHead, BandButton, bandNote, Dropdowns, Dropdown, ChargingByMonth, RecentCharges, OtherCosts, rtamMoney } = window;
 const { useState, useEffect } = React;
 const FALLBACK = window.RTAM_DATA;
 const A = '../../assets/';
@@ -152,67 +152,82 @@ function App() {
           <RouteMap data={route} base={base} head="Every Road So Far" headRight={<span style={bandNote}>Since Day 1 · a glow means driven more than once</span>} />
         )}
 
-        {N && (
-          <div style={{ display: 'grid', gap: 34, paddingTop: 40, borderTop: '1px solid rgba(246,240,227,.18)' }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: 20, flexWrap: 'wrap' }}>
-              <span style={{ fontFamily: '"Montserrat", "Arial", sans-serif', fontWeight: 600, fontSize: 28, lineHeight: 1.1, letterSpacing: '-.03em', color: '#00B4D9' }}>The Numbers Behind It</span>
-            </div>
+        {/* Everything below the big map sits in dropdowns, closed on arrival,
+            so the page stays short and new sections can be added without
+            making it longer to scroll. Same look and motion as the theme's
+            accordions (Dropdown in Panels.jsx). */}
+        <div style={{ display: 'grid', gap: 18 }}>
+          <span style={{ fontFamily: '"Montserrat", "Arial", sans-serif', fontWeight: 600, fontSize: 28, lineHeight: 1.1, letterSpacing: '-.03em', color: '#00B4D9' }}>The Full Record</span>
+          <Dropdowns>
+            {N && (
+              <Dropdown title="Lifetime Numbers" meta={(N.energy.whPerKm || 0).toLocaleString() + ' Wh/km · ' + (N.autopilot.pct || 0) + '% Autopilot'}>
+                <div className="rtam-metricgrid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(200px,1fr))', gap: 20 }}>
+                  <NerdStat label="Lifetime Consumption" value={(N.energy.whPerKm || 0).toLocaleString()} unit="WH/KM" sub={(N.energy.rangeEst ? '≈ ' + N.energy.rangeEst.toLocaleString() + ' km of range at this rate' : (N.energy.kmPerKwh || 0) + ' km per kWh') + ' · median drive ' + (N.efficiency.median || 0) + ' Wh/km'} />
+                  <NerdStat label="Energy Used" value={(N.energy.used || 0).toLocaleString()} unit="KWH" sub={'Best drive ' + (N.efficiency.best || 0) + ' Wh/km'} />
+                  <NerdStat label="Energy Added" value={(N.energy.added || 0).toLocaleString()} unit="KWH" sub={N.energy.overhead !== null ? N.energy.overhead + '% lost to charging and conditioning' : 'Charging overhead pending'} />
+                  <NerdStat label="Autopilot Share" value={(N.autopilot.pct || 0).toLocaleString()} unit="%" sub={(N.autopilot.km || 0).toLocaleString() + ' km of the total'} />
+                  {N.battery && <NerdStat label="Battery Health" value={N.battery.healthPct !== null ? N.battery.healthPct.toLocaleString() : '—'} unit="%" sub={N.battery.rangeNow ? Math.round(N.battery.rangeNow).toLocaleString() + ' km at full charge' : 'Weekly reading'} />}
+                </div>
+              </Dropdown>
+            )}
 
-            <div className="rtam-metricgrid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(200px,1fr))', gap: 20 }}>
-              <NerdStat label="Lifetime Consumption" value={(N.energy.whPerKm || 0).toLocaleString()} unit="WH/KM" sub={(N.energy.rangeEst ? '≈ ' + N.energy.rangeEst.toLocaleString() + ' km of range at this rate' : (N.energy.kmPerKwh || 0) + ' km per kWh') + ' · median drive ' + (N.efficiency.median || 0) + ' Wh/km'} />
-              <NerdStat label="Energy Used" value={(N.energy.used || 0).toLocaleString()} unit="KWH" sub={'Best drive ' + (N.efficiency.best || 0) + ' Wh/km'} />
-              <NerdStat label="Energy Added" value={(N.energy.added || 0).toLocaleString()} unit="KWH" sub={N.energy.overhead !== null ? N.energy.overhead + '% lost to charging and conditioning' : 'Charging overhead pending'} />
-              <NerdStat label="Autopilot Share" value={(N.autopilot.pct || 0).toLocaleString()} unit="%" sub={(N.autopilot.km || 0).toLocaleString() + ' km of the total'} />
-              {N.battery && <NerdStat label="Battery Health" value={N.battery.healthPct !== null ? N.battery.healthPct.toLocaleString() : '—'} unit="%" sub={N.battery.rangeNow ? Math.round(N.battery.rangeNow).toLocaleString() + ' km at full charge' : 'Weekly reading'} />}
-            </div>
+            {N && (
+              <Dropdown title="Consumption Against Outside Temperature" meta="One dot per drive">
+                <span style={bandNote}>Wh/km against °C · coloured by country</span>
+                <EfficiencyScatter data={N.efficiency} />
+              </Dropdown>
+            )}
 
-            <EfficiencyScatter data={N.efficiency} head="Consumption Against Outside Temperature" headRight={<span style={bandNote}>Wh/km against °C · one dot per drive · coloured by country</span>} />
+            {N && N.chargeTimes && (
+              <Dropdown title="Time on the Charger" meta="One dot per session">
+                <span style={bandNote}>Supercharger, other networks, overnight</span>
+                <ChargeTimes data={N.chargeTimes} />
+              </Dropdown>
+            )}
 
-            {N.chargeTimes && <ChargeTimes data={N.chargeTimes} head="Time on the Charger" headRight={<span style={bandNote}>One dot per session · Supercharger, other networks, overnight</span>} />}
+            {N && (
+              <Dropdown title="Charge Curve" meta="kW by state of charge">
+                <ChargeCurve data={N.chargeCurve} />
+                <span style={{ fontSize: 11, lineHeight: 1.5, letterSpacing: '.14em', textTransform: 'uppercase', color: 'rgba(246,240,227,.58)' }}>{N.chargeCurve.note}</span>
+              </Dropdown>
+            )}
 
-            <div className="rtam-nerdgrid" style={{ display: 'grid', gridTemplateColumns: 'minmax(0,1.6fr) minmax(0,1fr)', gap: 32, alignItems: 'stretch' }}>
-              <div style={{ display: 'grid', gridTemplateRows: 'minmax(0,1fr) auto', gap: 14 }}>
-                <ChargeCurve data={N.chargeCurve} head="Charge Curve · kW" />
-                <span style={{ minHeight: 28, fontSize: 11, lineHeight: 1.5, letterSpacing: '.14em', textTransform: 'uppercase', color: 'rgba(246,240,227,.58)' }}>{N.chargeCurve.note}</span>
-              </div>
-              <div style={{ display: 'grid', gridTemplateRows: 'minmax(0,1fr) auto', gap: 14 }}>
-                <FirmwareLog versions={N.firmware} head="Firmware" />
-                <span style={{ minHeight: 28, fontSize: 11, lineHeight: 1.5, letterSpacing: '.14em', textTransform: 'uppercase', color: 'rgba(246,240,227,.58)' }}>Logged when the car reports a new version</span>
-              </div>
-            </div>
-          </div>
-        )}
+            {N && (
+              <Dropdown title="Firmware" meta={(N.firmware && N.firmware.length) ? 'Now on ' + N.firmware[N.firmware.length - 1].version : 'Logged as it changes'}>
+                <FirmwareLog versions={N.firmware} />
+                <span style={{ fontSize: 11, lineHeight: 1.5, letterSpacing: '.14em', textTransform: 'uppercase', color: 'rgba(246,240,227,.58)' }}>Logged when the car reports a new version</span>
+              </Dropdown>
+            )}
 
-        {C && (
-          <div style={{ display: 'grid', gap: 34, paddingTop: 40, borderTop: '1px solid rgba(246,240,227,.18)' }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: 20, flexWrap: 'wrap' }}>
-              <span style={{ fontFamily: '"Montserrat", "Arial", sans-serif', fontWeight: 600, fontSize: 28, lineHeight: 1.1, letterSpacing: '-.03em', color: '#00B4D9' }}>What It Costs</span>
-              <span style={bandNote}>Every dollar, in {C.currency} · charging through {C.through}</span>
-            </div>
+            {C && (
+              <Dropdown title="What It Costs" meta={rtamMoney(allTotal, false) + ' ' + C.currency + ' · $' + perKmAll.toFixed(3) + ' per km'}>
+                <span style={bandNote}>Every dollar, in {C.currency} · charging through {C.through}</span>
+                <div className="rtam-metricgrid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(200px,1fr))', gap: 20 }}>
+                  <NerdStat label="Total Spent" value={rtamMoney(allTotal, false)} unit={C.currency} sub={'Charging plus ' + other.length + ' other cost' + (other.length === 1 ? '' : 's')} />
+                  <NerdStat label="Cost Per KM" value={'$' + perKmAll.toFixed(3)} unit={C.currency} sub={'Across ' + C.km.toLocaleString() + ' km driven'} />
+                  <NerdStat label="Charging" value={rtamMoney(C.cost, false)} unit={C.currency} sub={C.priced.toLocaleString() + ' paid sessions · $' + C.perKwh.toFixed(2) + ' per kWh'} />
+                  <NerdStat label="Maintenance & Repairs" value={rtamMoney(otherTotal, false)} unit={C.currency} sub={other.length ? other.length + ' item' + (other.length === 1 ? '' : 's') + ' logged' : 'Nothing logged yet'} />
+                </div>
+                <div className="rtam-nerdgrid" style={{ display: 'grid', gridTemplateColumns: 'minmax(0,1fr) minmax(0,1.4fr)', gap: 32, alignItems: 'start' }}>
+                  <ChargingByMonth data={C} head="Charging by Month" />
+                  <RecentCharges data={C} head="Latest Charges" headRight={<span style={bandNote}>At least a day old</span>} />
+                </div>
+                <span style={{ fontSize: 11, lineHeight: 1.6, letterSpacing: '.14em', textTransform: 'uppercase', color: 'rgba(246,240,227,.58)' }}>{C.other.toLocaleString()} of {C.sessions.toLocaleString()} sessions were on other networks or at destinations, where the car reports no price. Paid ones are added by hand under maintenance, repairs and other costs.</span>
+              </Dropdown>
+            )}
 
-            <div className="rtam-metricgrid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(200px,1fr))', gap: 20 }}>
-              <NerdStat label="Total Spent" value={rtamMoney(allTotal, false)} unit={C.currency} sub={'Charging plus ' + other.length + ' other cost' + (other.length === 1 ? '' : 's')} />
-              <NerdStat label="Cost Per KM" value={'$' + perKmAll.toFixed(3)} unit={C.currency} sub={'Across ' + C.km.toLocaleString() + ' km driven'} />
-              <NerdStat label="Charging" value={rtamMoney(C.cost, false)} unit={C.currency} sub={C.priced.toLocaleString() + ' paid sessions · $' + C.perKwh.toFixed(2) + ' per kWh'} />
-              <NerdStat label="Maintenance & Repairs" value={rtamMoney(otherTotal, false)} unit={C.currency} sub={other.length ? other.length + ' item' + (other.length === 1 ? '' : 's') + ' logged' : 'Nothing logged yet'} />
-            </div>
+            {C && (
+              <Dropdown title="Maintenance, Repairs & Other Costs" meta={other.length ? rtamMoney(otherTotal, false) + ' · ' + other.length + ' logged' : 'Nothing logged yet'}>
+                <OtherCosts entries={other} />
+              </Dropdown>
+            )}
 
-            <div className="rtam-nerdgrid" style={{ display: 'grid', gridTemplateColumns: 'minmax(0,1fr) minmax(0,1.4fr)', gap: 32, alignItems: 'start' }}>
-              <ChargingByMonth data={C} head="Charging by Month" />
-              <RecentCharges data={C} head="Latest Charges" headRight={<span style={bandNote}>At least a day old</span>} />
-            </div>
-
-            <OtherCosts entries={other} head="Maintenance, Repairs & Other Costs" />
-
-            <span style={{ fontSize: 11, lineHeight: 1.6, letterSpacing: '.14em', textTransform: 'uppercase', color: 'rgba(246,240,227,.58)' }}>{C.other.toLocaleString()} of {C.sessions.toLocaleString()} sessions were on other networks or at destinations, where the car reports no price. Paid ones are added by hand under other costs.</span>
-          </div>
-        )}
-
-        <Plate tone="raised" pad={26} style={{ gap: 18, borderRadius: 'var(--rtam-r)' }}>
-          <BandHead pad={26}>Agreement</BandHead>
-          <p style={{ margin: 0, maxWidth: 720, fontSize: 13, lineHeight: 1.7, color: 'rgba(246,240,227,.62)' }}>The run ends at the earliest of: the odometer reaching 1,000,000 km; the battery failing past reasonable operation; or the vehicle being declared a total loss.</p>
-          <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}><Chip>Started 2 Sep 2026</Chip><Chip>2026 Model 3</Chip></div>
-        </Plate>
+            <Dropdown title="Agreement" meta="How the run ends">
+              <p style={{ margin: 0, maxWidth: 720, fontSize: 13, lineHeight: 1.7, color: 'rgba(246,240,227,.62)' }}>The run ends at the earliest of: the odometer reaching 1,000,000 km; the battery failing past reasonable operation; or the vehicle being declared a total loss.</p>
+              <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}><Chip>Started 2 Sep 2026</Chip><Chip>2026 Model 3</Chip></div>
+            </Dropdown>
+          </Dropdowns>
+        </div>
 
       </div>
     </div>

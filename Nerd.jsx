@@ -401,7 +401,7 @@ function CostTable({ head, headRight, cols, rows, empty }) {
   const cell = (c, i) => ({ padding: '10px 0', paddingLeft: i ? 16 : 0, textAlign: c.num ? 'right' : 'left', whiteSpace: c.wrap ? 'normal' : 'nowrap' });
   return (
     <Plate tone="raised" pad={22} style={{ gap: 12, alignContent: 'start', borderRadius: RR, minWidth: 0 }}>
-      <Band pad={22} size={16} right={headRight}>{head}</Band>
+      {head && <Band pad={22} size={16} right={headRight}>{head}</Band>}
       {rows.length ? (
         <div style={{ overflowX: 'auto' }}>
           <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 13, color: INK }}>
