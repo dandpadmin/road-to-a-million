@@ -79,9 +79,9 @@ function BandButton({ active, onClick, href, children }) {
   st.textContent = [
     '.rtam-counters{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:clamp(28px,3.5vw,56px)}',
     '@media (max-width:860px){.rtam-daymap-frame{margin:0 -18px}}',
-    '.rtam-recordband{margin-bottom:-90px;padding-bottom:260px}@media (max-width:860px){.rtam-recordband{margin-bottom:-64px;padding-bottom:200px}}',
-    /* Bone section: solid bone behind the rows, then a fixed fade to navy below them. */
-    '.rtam-bone{background:linear-gradient(180deg,#F6F0E3 0,#F6F0E3 calc(100% - 220px),#1C242C 100%)}',
+    '.rtam-recordband{margin-bottom:-90px;padding-bottom:90px}@media (max-width:860px){.rtam-recordband{margin-bottom:-64px;padding-bottom:64px}}',
+    /* Bone section: solid bone to the foot of the page, navy type. */
+    '.rtam-bone{background:#F6F0E3;color:#1C242C}',
     '.rtam-bone .rtam-dds,.rtam-bone .rtam-dd+.rtam-dd{border-color:rgba(28,36,44,.18)}',
     '.rtam-bone .rtam-dd-title{color:#1C242C}',
     '.rtam-bone .rtam-dd-meta{color:rgba(28,36,44,.62)}',
@@ -131,15 +131,18 @@ function CountUp({ text }) {
   return <span ref={ref}>{shown}</span>;
 }
 
-function Counter({ value, unit, label, sub, color = CYAN_D, size = 'clamp(40px, 4.6vw, 60px)' }) {
+function Counter({ value, unit, label, sub, color, size = 'clamp(40px, 4.6vw, 60px)', tone }) {
+  /* tone="light" for the bone section: navy type, deeper cyan and bronze. */
+  const L = tone === 'light';
+  const fig = color || (L ? '#007A94' : CYAN_D);
   return (
-    <div style={{ display: 'grid', gap: 12, alignContent: 'start', paddingTop: 18, borderTop: '1px solid ' + HAIR, minWidth: 0 }}>
+    <div style={{ display: 'grid', gap: 12, alignContent: 'start', paddingTop: 18, borderTop: '1px solid ' + (L ? 'rgba(28,36,44,.16)' : HAIR), minWidth: 0 }}>
       <span style={{ display: 'flex', alignItems: 'baseline', gap: 10, flexWrap: 'wrap' }}>
-        <span style={{ fontFamily: 'var(--font-mono)', fontWeight: 600, fontSize: size, lineHeight: 1, letterSpacing: '-.04em', color, fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap' }}><CountUp text={value} /></span>
-        {unit && <span style={{ fontFamily: HEAD_FONT, fontWeight: 600, fontSize: 16, letterSpacing: '.04em', color: BRONZE_D }}>{unit}</span>}
+        <span style={{ fontFamily: 'var(--font-mono)', fontWeight: 600, fontSize: size, lineHeight: 1, letterSpacing: '-.04em', color: fig, fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap' }}><CountUp text={value} /></span>
+        {unit && <span style={{ fontFamily: HEAD_FONT, fontWeight: 600, fontSize: 16, letterSpacing: '.04em', color: L ? '#7A5A36' : BRONZE_D }}>{unit}</span>}
       </span>
-      <span style={{ fontFamily: HEAD_FONT, fontWeight: 600, fontSize: 'clamp(19px, 1.7vw, 23px)', lineHeight: 1.15, letterSpacing: '-.03em', color: INK }}>{label}</span>
-      {sub && <span style={{ fontFamily: HEAD_FONT, fontWeight: 600, fontSize: 14, lineHeight: 1.5, letterSpacing: '-.01em', color: INK_3 }}>{sub}</span>}
+      <span style={{ fontFamily: HEAD_FONT, fontWeight: 600, fontSize: 'clamp(19px, 1.7vw, 23px)', lineHeight: 1.15, letterSpacing: '-.03em', color: L ? '#1C242C' : INK }}>{label}</span>
+      {sub && <span style={{ fontFamily: HEAD_FONT, fontWeight: 600, fontSize: 14, lineHeight: 1.5, letterSpacing: '-.01em', color: L ? 'rgba(28,36,44,.64)' : INK_3 }}>{sub}</span>}
     </div>
   );
 }

@@ -155,10 +155,9 @@ function App() {
             so the page stays short and new sections can be added without
             making it longer to scroll. Same look and motion as the theme's
             accordions (Dropdown in Panels.jsx). */}
-        {/* Colour change, not a box: a full-bleed bone band from under the route
-            map, behind The Full Record's rows, fading to the page navy in a fixed
-            strip below the last row (rtam-bone rules in Panels.jsx). Trial: open
-            rows' charts are still drawn for navy. */}
+        {/* Colour change, not a box: The Full Record sits on solid bone from under
+            the route map to the foot of the page, with dark type (rtam-bone rules
+            in Panels.jsx; Nerd.jsx draws its charts dark-on-bone). */}
         <div className="rtam-recordband rtam-bone" style={{ display: 'grid', gap: 18, marginInline: 'calc(50% - 50vw)', paddingInline: 'calc(50vw - 50%)', paddingTop: 48 }}>
           <span style={{ fontFamily: '"Montserrat", "Arial", sans-serif', fontWeight: 600, fontSize: 28, lineHeight: 1.1, letterSpacing: '-.03em', color: '#1C242C' }}>The Full Record</span>
           <Dropdowns>
@@ -176,14 +175,14 @@ function App() {
 
             {N && (
               <Dropdown title="Consumption Against Outside Temperature" meta="One dot per drive">
-                <span style={bandNote}>Wh/km against °C · coloured by country</span>
+                <span style={{ ...bandNote, color: 'rgba(28,36,44,.64)' }}>Wh/km against °C · coloured by country</span>
                 <EfficiencyScatter data={N.efficiency} />
               </Dropdown>
             )}
 
             {N && N.chargeTimes && (
               <Dropdown title="Time on the Charger" meta="One dot per session">
-                <span style={bandNote}>Supercharger, other networks, overnight</span>
+                <span style={{ ...bandNote, color: 'rgba(28,36,44,.64)' }}>Supercharger, other networks, overnight</span>
                 <ChargeTimes data={N.chargeTimes} />
               </Dropdown>
             )}
@@ -191,20 +190,20 @@ function App() {
             {N && (
               <Dropdown title="Charge Curve" meta="kW by state of charge">
                 <ChargeCurve data={N.chargeCurve} />
-                <span style={{ fontFamily: '"Montserrat", "Arial", sans-serif', fontWeight: 600, fontSize: 14, lineHeight: 1.5, letterSpacing: '-.01em', color: 'rgba(246,240,227,.58)' }}>{N.chargeCurve.note}</span>
+                <span style={{ fontFamily: '"Montserrat", "Arial", sans-serif', fontWeight: 600, fontSize: 14, lineHeight: 1.5, letterSpacing: '-.01em', color: 'rgba(28,36,44,.64)' }}>{N.chargeCurve.note}</span>
               </Dropdown>
             )}
 
             {N && (
               <Dropdown title="Firmware" meta={(N.firmware && N.firmware.length) ? 'Now on ' + N.firmware[N.firmware.length - 1].version : 'Logged as it changes'}>
                 <FirmwareLog versions={N.firmware} />
-                <span style={{ fontFamily: '"Montserrat", "Arial", sans-serif', fontWeight: 600, fontSize: 14, lineHeight: 1.5, letterSpacing: '-.01em', color: 'rgba(246,240,227,.58)' }}>Logged when the car reports a new version</span>
+                <span style={{ fontFamily: '"Montserrat", "Arial", sans-serif', fontWeight: 600, fontSize: 14, lineHeight: 1.5, letterSpacing: '-.01em', color: 'rgba(28,36,44,.64)' }}>Logged when the car reports a new version</span>
               </Dropdown>
             )}
 
             {C && (
               <Dropdown title="What It Costs" meta={rtamMoney(allTotal, false) + ' ' + C.currency + ' · $' + perKmAll.toFixed(3) + ' per km'}>
-                <span style={bandNote}>Every dollar, in {C.currency} · charging through {C.through}</span>
+                <span style={{ ...bandNote, color: 'rgba(28,36,44,.64)' }}>Every dollar, in {C.currency} · charging through {C.through}</span>
                 <div className="rtam-counters">
                   <NerdStat label="Total Spent" value={rtamMoney(allTotal, false)} unit={C.currency} sub={'Charging plus ' + other.length + ' other cost' + (other.length === 1 ? '' : 's')} />
                   <NerdStat label="Cost Per KM" value={'$' + perKmAll.toFixed(3)} unit={C.currency} sub={'Across ' + C.km.toLocaleString() + ' km driven'} />
@@ -213,9 +212,9 @@ function App() {
                 </div>
                 <div className="rtam-nerdgrid" style={{ display: 'grid', gridTemplateColumns: 'minmax(0,1fr) minmax(0,1.4fr)', gap: 32, alignItems: 'start' }}>
                   <ChargingByMonth data={C} head="Charging by Month" />
-                  <RecentCharges data={C} head="Latest Charges" headRight={<span style={bandNote}>At least a day old</span>} />
+                  <RecentCharges data={C} head="Latest Charges" headRight={<span style={{ ...bandNote, color: 'rgba(28,36,44,.64)' }}>At least a day old</span>} />
                 </div>
-                <span style={{ fontFamily: '"Montserrat", "Arial", sans-serif', fontWeight: 600, fontSize: 14, lineHeight: 1.6, letterSpacing: '-.01em', color: 'rgba(246,240,227,.58)' }}>{C.other.toLocaleString()} of {C.sessions.toLocaleString()} sessions were on other networks or at destinations, where the car reports no price. Paid ones are added by hand under maintenance, repairs and other costs.</span>
+                <span style={{ fontFamily: '"Montserrat", "Arial", sans-serif', fontWeight: 600, fontSize: 14, lineHeight: 1.6, letterSpacing: '-.01em', color: 'rgba(28,36,44,.64)' }}>{C.other.toLocaleString()} of {C.sessions.toLocaleString()} sessions were on other networks or at destinations, where the car reports no price. Paid ones are added by hand under maintenance, repairs and other costs.</span>
               </Dropdown>
             )}
 
@@ -226,8 +225,8 @@ function App() {
             )}
 
             <Dropdown title="Agreement" meta="How the run ends">
-              <p style={{ margin: 0, maxWidth: 720, fontSize: 13, lineHeight: 1.7, color: 'rgba(246,240,227,.62)' }}>The run ends at the earliest of: the odometer reaching 1,000,000 km; the battery failing past reasonable operation; or the vehicle being declared a total loss.</p>
-              <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}><Chip>Started 2 Sep 2026</Chip><Chip>2026 Model 3</Chip></div>
+              <p style={{ margin: 0, maxWidth: 720, fontSize: 13, lineHeight: 1.7, color: 'rgba(28,36,44,.78)' }}>The run ends at the earliest of: the odometer reaching 1,000,000 km; the battery failing past reasonable operation; or the vehicle being declared a total loss.</p>
+              <span style={{ fontFamily: '"Montserrat", "Arial", sans-serif', fontWeight: 600, fontSize: 14, letterSpacing: '-.01em', color: 'rgba(28,36,44,.64)' }}>Started 2 Sep 2026 · 2026 Model 3</span>
             </Dropdown>
           </Dropdowns>
         </div>

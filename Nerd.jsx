@@ -4,14 +4,28 @@ const { Eyebrow, StatReadout, Chip } = window.RoadToAMillionDesignSystem_6606d4;
    Plate is kept as a name so call sites don't change, but it draws a plain
    grid with no fill, border, radius or padding. */
 const Plate = ({ style, className, children }) => <div className={className} style={{ display: 'grid', alignContent: 'start', ...(style || {}), borderRadius: 0 }}>{children}</div>;
-const { RR, PANEL, INK, INK_2, INK_3, INK_4, BRONZE_D, CYAN_D, CYAN_LINE, HAIR, GRID } = window.RTAM_INK;
+const { RR, PANEL } = window.RTAM_INK;
+/* Everything in this file is drawn inside The Full Record, which sits on solid
+   bone, so its palette is dark-on-light: navy type and rules, a deeper cyan and
+   bronze where they carry text, the brand cyan and bronze for marks. */
+const B_INK = '#1C242C';
+const B_INK_2 = 'rgba(28,36,44,.8)';
+const B_INK_3 = 'rgba(28,36,44,.64)';
+const B_INK_4 = 'rgba(28,36,44,.48)';
+const B_HAIR = 'rgba(28,36,44,.16)';
+const B_GRID = 'rgba(28,36,44,.08)';
+const B_CYAN_LINE = '#00A3C4';          // dots and lines
+const B_CYAN_D = '#007A94';             // cyan text on bone
+const B_BRONZE_D = '#7A5A36';           // bronze text on bone
+const B_BRONZE_MARK = '#A47D51';        // bronze dots and lines
+const B_BONE = '#F6F0E3';
 
 /* The nerd section. Everything here is derived from payloads the odometer job
    already fetches, so none of it costs an extra Tessie call — except battery
    health, which is one soft request that fails quietly. */
 
-const AXIS = 'rgba(246,240,227,.28)';
-const AXIS_TEXT = INK_3;
+const B_AXIS = 'rgba(28,36,44,.3)';
+const B_AXIS_TEXT = B_INK_3;
 
 /* Round a range outward to sensible tick values so the axis reads in whole
    numbers rather than whatever the extremes happen to be. */
@@ -34,24 +48,24 @@ function niceScale(min, max, steps) {
    come forward, everything else dims. Hovering (or tapping) a dot shows its
    day, town and figures. The Bone line is the typical (median) Wh/km in each
    2°C band. */
-const CTRY = { CA: { color: CYAN_LINE, label: 'Canada' }, US: { color: BRONZE_D, label: 'United States' } };
+const CTRY = { CA: { color: B_CYAN_LINE, label: 'Canada' }, US: { color: B_BRONZE_MARK, label: 'United States' } };
 const HEAD = '"Montserrat", "Arial", sans-serif';
 /* Readable text and controls, after the driveprotected.com theme: notes in
    sentence case at 14px (its --text-sm), filters as round pill buttons, and a
    select like its form inputs. Figures stay in mono. */
-const NOTE = { fontFamily: HEAD, fontWeight: 600, fontSize: 14, lineHeight: 1.5, letterSpacing: '-.01em', color: INK_2 };
-const NOTE_DIM = { ...NOTE, fontSize: 13, color: INK_3 };
+const NOTE = { fontFamily: HEAD, fontWeight: 600, fontSize: 14, lineHeight: 1.5, letterSpacing: '-.01em', color: B_INK_2 };
+const NOTE_DIM = { ...NOTE, fontSize: 13, color: B_INK_3 };
 function Pill({ active, onClick, children, color }) {
   return (
     <button type="button" onClick={onClick} aria-pressed={active ? 'true' : 'false'} className="rtam-pill"
-      style={{ display: 'inline-flex', alignItems: 'center', gap: 8, padding: '9px 18px', borderRadius: 999, cursor: 'pointer', whiteSpace: 'nowrap', fontFamily: HEAD, fontWeight: 600, fontSize: 15, lineHeight: 1.2, letterSpacing: '-.01em', border: '2px solid ' + (active ? INK : 'rgba(246,240,227,.22)'), background: active ? INK : 'transparent', color: active ? '#1C242C' : INK }}>
+      style={{ display: 'inline-flex', alignItems: 'center', gap: 8, padding: '9px 18px', borderRadius: 999, cursor: 'pointer', whiteSpace: 'nowrap', fontFamily: HEAD, fontWeight: 600, fontSize: 15, lineHeight: 1.2, letterSpacing: '-.01em', border: '2px solid ' + (active ? B_INK : 'rgba(28,36,44,.22)'), background: active ? B_INK : 'transparent', color: active ? B_BONE : B_INK }}>
       {color && <span style={{ width: 10, height: 10, borderRadius: 999, background: color, display: 'inline-block' }}></span>}
       {children}
     </button>
   );
 }
-const SELECT_BG = '#1C242C url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2712%27 height=%278%27%3E%3Cpath d=%27M1 1l5 5 5-5%27 fill=%27none%27 stroke=%27%23F6F0E3%27 stroke-width=%271.6%27/%3E%3C/svg%3E") no-repeat right 16px center';
-const SELECT = { appearance: 'none', WebkitAppearance: 'none', width: '100%', minHeight: 48, padding: '12px 44px 12px 16px', borderRadius: 8, border: '1px solid rgba(246,240,227,.3)', background: SELECT_BG, color: INK, fontFamily: HEAD, fontWeight: 600, fontSize: 16, lineHeight: 1.3, letterSpacing: '-.01em', cursor: 'pointer' };
+const SELECT_BG = 'transparent url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2712%27 height=%278%27%3E%3Cpath d=%27M1 1l5 5 5-5%27 fill=%27none%27 stroke=%27%231C242C%27 stroke-width=%271.6%27/%3E%3C/svg%3E") no-repeat right 16px center';
+const SELECT = { appearance: 'none', WebkitAppearance: 'none', width: '100%', minHeight: 48, padding: '12px 44px 12px 16px', borderRadius: 8, border: '1px solid rgba(28,36,44,.3)', background: SELECT_BG, color: B_INK, fontFamily: HEAD, fontWeight: 600, fontSize: 16, lineHeight: 1.3, letterSpacing: '-.01em', cursor: 'pointer' };
 function EfficiencyScatter({ data, head, headRight }) {
   const Band = window.BandHead;
   const pts = (data && data.points) || [];
@@ -80,8 +94,8 @@ function EfficiencyScatter({ data, head, headRight }) {
   if (!pts.length) {
     return (
       <Plate tone="raised" pad={24} style={{ gap: 16, borderRadius: RR }}>
-        {head && <Band pad={0} inset={0} right={headRight} rule={false}>{head}</Band>}
-        <div style={{ fontFamily: HEAD, fontWeight: 600, padding: 40, textAlign: 'center', fontSize: 14, letterSpacing: '-.01em', color: INK_4 }}>Awaiting drives with temperature data</div>
+        {head && <Band color={B_BRONZE_D} pad={0} inset={0} right={headRight} rule={false}>{head}</Band>}
+        <div style={{ fontFamily: HEAD, fontWeight: 600, padding: 40, textAlign: 'center', fontSize: 14, letterSpacing: '-.01em', color: B_INK_4 }}>Awaiting drives with temperature data</div>
       </Plate>
     );
   }
@@ -111,7 +125,7 @@ function EfficiencyScatter({ data, head, headRight }) {
   const tp = tip !== null ? pts[tip] : null;
   return (
     <Plate tone="raised" pad={24} style={{ gap: 16, borderRadius: RR }}>
-      {head && <Band pad={0} inset={0} right={headRight} rule={false}>{head}</Band>}
+      {head && <Band color={B_BRONZE_D} pad={0} inset={0} right={headRight} rule={false}>{head}</Band>}
       <div ref={boxRef} style={{ position: 'relative' }}
         onMouseMove={canHover ? (e) => setTip(pick(e)) : undefined}
         onMouseLeave={canHover ? () => setTip(null) : undefined}
@@ -119,32 +133,32 @@ function EfficiencyScatter({ data, head, headRight }) {
         <svg viewBox={'0 0 ' + W + ' ' + H} preserveAspectRatio="none" style={{ display: 'block', width: '100%', height: 'auto', aspectRatio: W + ' / ' + H, borderRadius: RR }}>
           {ys.ticks.map((v, i) => (
             <g key={'y' + i}>
-              <line x1={L} y1={py(v)} x2={W - R} y2={py(v)} stroke={GRID} strokeWidth="1" />
-              <text x={L - 10} y={py(v) + 4} textAnchor="end" fill={AXIS_TEXT} style={{ fontFamily: 'var(--font-mono)', fontSize: 10, letterSpacing: '1px' }}>{v}</text>
+              <line x1={L} y1={py(v)} x2={W - R} y2={py(v)} stroke={B_GRID} strokeWidth="1" />
+              <text x={L - 10} y={py(v) + 4} textAnchor="end" fill={B_AXIS_TEXT} style={{ fontFamily: 'var(--font-mono)', fontSize: 10, letterSpacing: '1px' }}>{v}</text>
             </g>
           ))}
           {xs.ticks.map((v, i) => (
-            <text key={'x' + i} x={px(v)} y={H - B + 20} textAnchor="middle" fill={AXIS_TEXT} style={{ fontFamily: 'var(--font-mono)', fontSize: 10, letterSpacing: '1px' }}>{v}°</text>
+            <text key={'x' + i} x={px(v)} y={H - B + 20} textAnchor="middle" fill={B_AXIS_TEXT} style={{ fontFamily: 'var(--font-mono)', fontSize: 10, letterSpacing: '1px' }}>{v}°</text>
           ))}
-          <line x1={L} y1={H - B} x2={W - R} y2={H - B} stroke={AXIS} strokeWidth="1" />
-          <line x1={L} y1={T} x2={L} y2={H - B} stroke={AXIS} strokeWidth="1" />
+          <line x1={L} y1={H - B} x2={W - R} y2={H - B} stroke={B_AXIS} strokeWidth="1" />
+          <line x1={L} y1={T} x2={L} y2={H - B} stroke={B_AXIS} strokeWidth="1" />
           {/* Freezing is the line that matters in this dataset. */}
-          {xs.lo < 0 && xs.hi > 0 && <line x1={px(0)} y1={T} x2={px(0)} y2={H - B} stroke="rgba(246,240,227,.22)" strokeDasharray="3 4" strokeWidth="1" />}
+          {xs.lo < 0 && xs.hi > 0 && <line x1={px(0)} y1={T} x2={px(0)} y2={H - B} stroke="rgba(28,36,44,.25)" strokeDasharray="3 4" strokeWidth="1" />}
           {order.map((i) => {
             const p = pts[i], on = active && isOn(p);
             return <circle key={i} cx={px(p.t)} cy={py(p.wh)} r={on ? 3.8 : 3} fill={colorOf(p)} fillOpacity={active ? (on ? 0.95 : 0.1) : 0.7} />;
           })}
-          {trend.length > 1 && <polyline points={trend.map((q) => px(q.t).toFixed(1) + ',' + py(q.wh).toFixed(1)).join(' ')} fill="none" stroke={INK} strokeOpacity={active ? 0.45 : 0.9} strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" />}
-          {tp && <circle cx={px(tp.t)} cy={py(tp.wh)} r={7} fill="none" stroke={INK} strokeWidth="1.5" />}
+          {trend.length > 1 && <polyline points={trend.map((q) => px(q.t).toFixed(1) + ',' + py(q.wh).toFixed(1)).join(' ')} fill="none" stroke={B_INK} strokeOpacity={active ? 0.45 : 0.9} strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" />}
+          {tp && <circle cx={px(tp.t)} cy={py(tp.wh)} r={7} fill="none" stroke={B_INK} strokeWidth="1.5" />}
         </svg>
         {tp && (() => {
           const x = (px(tp.t) / W) * 100, y = (py(tp.wh) / H) * 100;
           const left = x < 25 ? '0' : x > 75 ? '-100%' : '-50%';
           const below = y < 40;
           return (
-            <div style={{ position: 'absolute', left: x + '%', top: y + '%', transform: 'translate(' + left + ',' + (below ? '14px' : 'calc(-100% - 14px)') + ')', pointerEvents: 'none', zIndex: 3, minWidth: narrow ? 0 : 200, maxWidth: narrow ? 230 : 280, padding: '12px 14px', display: 'grid', gap: 6, background: '#1C242C', border: '1px solid rgba(246,240,227,.18)', borderRadius: RR, boxShadow: '0 10px 28px rgba(0,0,0,.45)' }}>
-              {tp.day && <span style={{ ...NOTE_DIM, color: BRONZE_D }}>Day {tp.day} · {tp.date}</span>}
-              <span style={{ fontFamily: HEAD, fontWeight: 600, letterSpacing: '-.03em', fontSize: 16, lineHeight: 1.25, color: INK }}>{tp.town ? tp.town + ', ' : ''}{tp.prov}</span>
+            <div style={{ position: 'absolute', left: x + '%', top: y + '%', transform: 'translate(' + left + ',' + (below ? '14px' : 'calc(-100% - 14px)') + ')', pointerEvents: 'none', zIndex: 3, minWidth: narrow ? 0 : 200, maxWidth: narrow ? 230 : 280, padding: '12px 14px', display: 'grid', gap: 6, background: '#FFFFFF', border: '1px solid rgba(28,36,44,.14)', borderRadius: RR, boxShadow: '0 10px 28px rgba(28,36,44,.18)' }}>
+              {tp.day && <span style={{ ...NOTE_DIM, color: B_BRONZE_D }}>Day {tp.day} · {tp.date}</span>}
+              <span style={{ fontFamily: HEAD, fontWeight: 600, letterSpacing: '-.03em', fontSize: 16, lineHeight: 1.25, color: B_INK }}>{tp.town ? tp.town + ', ' : ''}{tp.prov}</span>
               <span style={{ ...NOTE, whiteSpace: 'nowrap', fontVariantNumeric: 'tabular-nums' }}>{Math.round(tp.t)}°C · <span style={{ color: colorOf(tp) }}>{tp.wh} Wh/km</span> · {tp.km} km</span>
             </div>
           );
@@ -173,7 +187,7 @@ function EfficiencyScatter({ data, head, headRight }) {
           </select>
         </label>
         <div style={{ display: 'flex', columnGap: 22, rowGap: 6, flexWrap: 'wrap', alignItems: 'center' }}>
-          {trend.length > 1 && <span style={{ ...NOTE, display: 'inline-flex', alignItems: 'center', gap: 10 }}><span style={{ width: 24, height: 3, background: INK, display: 'inline-block', borderRadius: 2 }}></span>Typical Wh/km at that temperature</span>}
+          {trend.length > 1 && <span style={{ ...NOTE, display: 'inline-flex', alignItems: 'center', gap: 10 }}><span style={{ width: 24, height: 3, background: B_INK, display: 'inline-block', borderRadius: 2 }}></span>Typical Wh/km at that temperature</span>}
           <span style={NOTE_DIM}>{canHover ? 'Hover a dot for that drive' : 'Tap a dot for that drive'} · drives of {(data && data.minKm) || 20} km or more</span>
         </div>
       </div>
@@ -186,7 +200,7 @@ function EfficiencyScatter({ data, head, headRight }) {
    typical (median) session, the dashed one the average; shortest and longest
    are named underneath. Hover (tap on phones) a dot for its day, town and
    figures. */
-const LANE_COLOR = { sc: CYAN_LINE, other: BRONZE_D, night: 'rgba(246,240,227,.75)' };
+const LANE_COLOR = { sc: B_CYAN_LINE, other: B_BRONZE_MARK, night: 'rgba(28,36,44,.7)' };
 function fmtMin(m) {
   if (m === null || m === undefined) return '—';
   if (m < 60) return m + ' min';
@@ -210,8 +224,8 @@ function ChargeTimes({ data, head, headRight }) {
   if (!lanes.length) {
     return (
       <Plate tone="raised" pad={24} style={{ gap: 16, borderRadius: RR }}>
-        {head && <Band pad={0} inset={0} right={headRight} rule={false}>{head}</Band>}
-        <div style={{ fontFamily: HEAD, fontWeight: 600, padding: 40, textAlign: 'center', fontSize: 14, letterSpacing: '-.01em', color: INK_4 }}>Awaiting charge sessions</div>
+        {head && <Band color={B_BRONZE_D} pad={0} inset={0} right={headRight} rule={false}>{head}</Band>}
+        <div style={{ fontFamily: HEAD, fontWeight: 600, padding: 40, textAlign: 'center', fontSize: 14, letterSpacing: '-.01em', color: B_INK_4 }}>Awaiting charge sessions</div>
       </Plate>
     );
   }
@@ -244,7 +258,7 @@ function ChargeTimes({ data, head, headRight }) {
   const place = (p) => (p ? [p.town, p.prov].filter(Boolean).join(', ') : '');
   return (
     <Plate tone="raised" pad={24} style={{ gap: 16, borderRadius: RR }}>
-      {head && <Band pad={0} inset={0} right={headRight} rule={false}>{head}</Band>}
+      {head && <Band color={B_BRONZE_D} pad={0} inset={0} right={headRight} rule={false}>{head}</Band>}
       <div ref={boxRef} style={{ position: 'relative' }}
         onMouseMove={canHover ? (e) => setTip(pick(e)) : undefined}
         onMouseLeave={canHover ? () => setTip(null) : undefined}
@@ -252,34 +266,34 @@ function ChargeTimes({ data, head, headRight }) {
         <svg viewBox={'0 0 ' + W + ' ' + H} style={{ display: 'block', width: '100%', height: 'auto', aspectRatio: W + ' / ' + H }}>
           {TICKS.map((t) => (
             <g key={t}>
-              <line x1={px(t)} y1={T - 6} x2={px(t)} y2={H - B} stroke={GRID} strokeWidth="1" />
-              <text x={px(t)} y={H - B + 20} textAnchor="middle" fill={INK_2} style={{ fontFamily: 'var(--font-mono)', fontSize: 12 }}>{tickLabel(t)}</text>
+              <line x1={px(t)} y1={T - 6} x2={px(t)} y2={H - B} stroke={B_GRID} strokeWidth="1" />
+              <text x={px(t)} y={H - B + 20} textAnchor="middle" fill={B_INK_2} style={{ fontFamily: 'var(--font-mono)', fontSize: 12 }}>{tickLabel(t)}</text>
             </g>
           ))}
           {lanes.map((l, i) => {
-            const top = laneTop(i), c = LANE_COLOR[l.key] || INK;
+            const top = laneTop(i), c = LANE_COLOR[l.key] || B_INK;
             return (
               <g key={l.key}>
                 <text x={L} y={top - 9} fill={c} style={{ fontFamily: HEAD, fontWeight: 600, letterSpacing: '-.02em', fontSize: 15 }}>{l.label}</text>
-                <line x1={L} y1={top + LANE} x2={W - R} y2={top + LANE} stroke={AXIS} strokeWidth="1" />
+                <line x1={L} y1={top + LANE} x2={W - R} y2={top + LANE} stroke={B_AXIS} strokeWidth="1" />
                 {l.points.map((p, j) => (
                   <circle key={j} cx={px(p.min)} cy={py(i, p, j)} r={3.4} fill={c} fillOpacity={tp ? (tp === p ? 1 : 0.35) : 0.75} />
                 ))}
-                {l.mean !== null && <line x1={px(l.mean)} y1={top - 2} x2={px(l.mean)} y2={top + LANE} stroke={INK} strokeOpacity=".7" strokeWidth="1.5" strokeDasharray="3 3" />}
-                {l.median !== null && <line x1={px(l.median)} y1={top - 2} x2={px(l.median)} y2={top + LANE} stroke={INK} strokeWidth="2.5" />}
+                {l.mean !== null && <line x1={px(l.mean)} y1={top - 2} x2={px(l.mean)} y2={top + LANE} stroke={B_INK} strokeOpacity=".7" strokeWidth="1.5" strokeDasharray="3 3" />}
+                {l.median !== null && <line x1={px(l.median)} y1={top - 2} x2={px(l.median)} y2={top + LANE} stroke={B_INK} strokeWidth="2.5" />}
               </g>
             );
           })}
-          {tp && <circle cx={px(tp.min)} cy={py(tip[0], tp, tip[1])} r={7} fill="none" stroke={INK} strokeWidth="1.5" />}
+          {tp && <circle cx={px(tp.min)} cy={py(tip[0], tp, tip[1])} r={7} fill="none" stroke={B_INK} strokeWidth="1.5" />}
         </svg>
         {tp && (() => {
           const x = (px(tp.min) / W) * 100, y = (py(tip[0], tp, tip[1]) / H) * 100;
           const left = x < 25 ? '0' : x > 75 ? '-100%' : '-50%';
           const below = y < 45;
           return (
-            <div style={{ position: 'absolute', left: x + '%', top: y + '%', transform: 'translate(' + left + ',' + (below ? '14px' : 'calc(-100% - 14px)') + ')', pointerEvents: 'none', zIndex: 3, minWidth: narrow ? 0 : 200, maxWidth: narrow ? 240 : 290, padding: '12px 14px', display: 'grid', gap: 6, background: '#1C242C', border: '1px solid rgba(246,240,227,.18)', borderRadius: RR, boxShadow: '0 10px 28px rgba(0,0,0,.45)' }}>
-              {tp.day && <span style={{ ...NOTE_DIM, color: BRONZE_D }}>Day {tp.day} · {tp.date}</span>}
-              {place(tp) && <span style={{ fontFamily: HEAD, fontWeight: 600, letterSpacing: '-.03em', fontSize: 16, lineHeight: 1.25, color: INK }}>{place(tp)}</span>}
+            <div style={{ position: 'absolute', left: x + '%', top: y + '%', transform: 'translate(' + left + ',' + (below ? '14px' : 'calc(-100% - 14px)') + ')', pointerEvents: 'none', zIndex: 3, minWidth: narrow ? 0 : 200, maxWidth: narrow ? 240 : 290, padding: '12px 14px', display: 'grid', gap: 6, background: '#FFFFFF', border: '1px solid rgba(28,36,44,.14)', borderRadius: RR, boxShadow: '0 10px 28px rgba(28,36,44,.18)' }}>
+              {tp.day && <span style={{ ...NOTE_DIM, color: B_BRONZE_D }}>Day {tp.day} · {tp.date}</span>}
+              {place(tp) && <span style={{ fontFamily: HEAD, fontWeight: 600, letterSpacing: '-.03em', fontSize: 16, lineHeight: 1.25, color: B_INK }}>{place(tp)}</span>}
               <span style={{ ...NOTE, whiteSpace: 'nowrap', fontVariantNumeric: 'tabular-nums' }}>
                 <span style={{ color: LANE_COLOR[lanes[tip[0]].key] }}>{fmtMin(tp.min)}</span>
                 {tp.kwh !== null ? ' · +' + tp.kwh + ' kWh' : ''}
@@ -293,10 +307,10 @@ function ChargeTimes({ data, head, headRight }) {
           as readable sentences rather than small caps. */}
       <div style={{ display: 'grid', gridTemplateColumns: narrow ? '1fr' : 'repeat(' + lanes.length + ', minmax(0,1fr))', gap: narrow ? 14 : 18 }}>
         {lanes.map((l) => (
-          <div key={l.key} style={{ display: 'grid', gap: 10, alignContent: 'start', paddingTop: 16, borderTop: '3px solid ' + (LANE_COLOR[l.key] || INK) }}>
-            <span style={{ fontFamily: HEAD, fontWeight: 600, letterSpacing: '-.02em', fontSize: 17, color: INK }}>{l.label}</span>
+          <div key={l.key} style={{ display: 'grid', gap: 10, alignContent: 'start', paddingTop: 16, borderTop: '3px solid ' + (LANE_COLOR[l.key] || B_INK) }}>
+            <span style={{ fontFamily: HEAD, fontWeight: 600, letterSpacing: '-.02em', fontSize: 17, color: B_INK }}>{l.label}</span>
             <span style={{ display: 'flex', alignItems: 'baseline', gap: 10, flexWrap: 'wrap' }}>
-              <span style={{ fontFamily: 'var(--font-mono)', fontWeight: 600, fontSize: 28, lineHeight: 1, letterSpacing: '-.03em', color: LANE_COLOR[l.key] || INK, fontVariantNumeric: 'tabular-nums' }}>{fmtMin(l.median)}</span>
+              <span style={{ fontFamily: 'var(--font-mono)', fontWeight: 600, fontSize: 28, lineHeight: 1, letterSpacing: '-.03em', color: LANE_COLOR[l.key] || B_INK, fontVariantNumeric: 'tabular-nums' }}>{fmtMin(l.median)}</span>
               <span style={NOTE_DIM}>typical session</span>
             </span>
             <span style={NOTE}>Average {fmtMin(l.mean)} across {l.n} session{l.n === 1 ? '' : 's'}</span>
@@ -306,8 +320,8 @@ function ChargeTimes({ data, head, headRight }) {
         ))}
       </div>
       <div style={{ display: 'flex', columnGap: 22, rowGap: 6, flexWrap: 'wrap', alignItems: 'center' }}>
-        <span style={{ ...NOTE, display: 'inline-flex', alignItems: 'center', gap: 10 }}><span style={{ width: 3, height: 16, background: INK, display: 'inline-block' }}></span>Typical</span>
-        <span style={{ ...NOTE, display: 'inline-flex', alignItems: 'center', gap: 10 }}><span style={{ width: 0, height: 16, borderLeft: '2px dashed rgba(246,240,227,.7)', display: 'inline-block' }}></span>Average</span>
+        <span style={{ ...NOTE, display: 'inline-flex', alignItems: 'center', gap: 10 }}><span style={{ width: 3, height: 16, background: B_INK, display: 'inline-block' }}></span>Typical</span>
+        <span style={{ ...NOTE, display: 'inline-flex', alignItems: 'center', gap: 10 }}><span style={{ width: 0, height: 16, borderLeft: '2px dashed rgba(28,36,44,.6)', display: 'inline-block' }}></span>Average</span>
         <span style={NOTE_DIM}>{canHover ? 'Hover a dot for that session' : 'Tap a dot for that session'} · time on a log scale · overnight means {fmtMin((data && data.nightMin) || 240)} or more off the Tesla network</span>
       </div>
     </Plate>
@@ -324,8 +338,8 @@ function ChargeCurve({ data, head }) {
   if (pts.length < 2) {
     return (
       <Plate tone="raised" pad={24} style={{ gap: 16, borderRadius: RR }}>
-        {head && <Band pad={0} inset={0} rule={false}>{head}</Band>}
-        <div style={{ fontFamily: HEAD, fontWeight: 600, padding: 34, textAlign: 'center', fontSize: 14, letterSpacing: '-.01em', color: INK_4 }}>Curve fills in as sessions accumulate — {pts.length} of the 2 points needed</div>
+        {head && <Band color={B_BRONZE_D} pad={0} inset={0} rule={false}>{head}</Band>}
+        <div style={{ fontFamily: HEAD, fontWeight: 600, padding: 34, textAlign: 'center', fontSize: 14, letterSpacing: '-.01em', color: B_INK_4 }}>Curve fills in as sessions accumulate — {pts.length} of the 2 points needed</div>
       </Plate>
     );
   }
@@ -336,22 +350,22 @@ function ChargeCurve({ data, head }) {
   const line = pts.map(p => px(p.soc).toFixed(1) + ',' + py(p.kw).toFixed(1)).join(' ');
   return (
     <Plate tone="raised" pad={24} style={{ gap: 16, borderRadius: RR }}>
-      {head && <Band pad={0} inset={0} rule={false}>{head}</Band>}
+      {head && <Band color={B_BRONZE_D} pad={0} inset={0} rule={false}>{head}</Band>}
       <div style={{ overflow: 'hidden' }}>
       <svg viewBox={'0 0 ' + W + ' ' + H} preserveAspectRatio="none" style={{ display: 'block', width: '100%', height: 'auto', aspectRatio: W + ' / ' + H }}>
         {ys.ticks.map((v, i) => (
           <g key={i}>
-            <line x1={L} y1={py(v)} x2={W - R} y2={py(v)} stroke={GRID} strokeWidth="1" />
-            <text x={L - 10} y={py(v) + 4} textAnchor="end" fill={AXIS_TEXT} style={{ fontFamily: 'var(--font-mono)', fontSize: 10, letterSpacing: '1px' }}>{v}</text>
+            <line x1={L} y1={py(v)} x2={W - R} y2={py(v)} stroke={B_GRID} strokeWidth="1" />
+            <text x={L - 10} y={py(v) + 4} textAnchor="end" fill={B_AXIS_TEXT} style={{ fontFamily: 'var(--font-mono)', fontSize: 10, letterSpacing: '1px' }}>{v}</text>
           </g>
         ))}
         {[0, 25, 50, 75, 100].map((v) => (
-          <text key={v} x={px(v)} y={H - B + 20} textAnchor="middle" fill={AXIS_TEXT} style={{ fontFamily: 'var(--font-mono)', fontSize: 10, letterSpacing: '1px' }}>{v}%</text>
+          <text key={v} x={px(v)} y={H - B + 20} textAnchor="middle" fill={B_AXIS_TEXT} style={{ fontFamily: 'var(--font-mono)', fontSize: 10, letterSpacing: '1px' }}>{v}%</text>
         ))}
-        <line x1={L} y1={H - B} x2={W - R} y2={H - B} stroke={AXIS} strokeWidth="1" />
-        <polyline points={line} fill="none" stroke={CYAN_LINE} strokeWidth="2.5" />
+        <line x1={L} y1={H - B} x2={W - R} y2={H - B} stroke={B_AXIS} strokeWidth="1" />
+        <polyline points={line} fill="none" stroke={B_CYAN_LINE} strokeWidth="2.5" />
         {pts.map((p, i) => (
-          <circle key={i} cx={px(p.soc)} cy={py(p.kw)} r={4} fill={PANEL} stroke={CYAN_LINE} strokeWidth="2">
+          <circle key={i} cx={px(p.soc)} cy={py(p.kw)} r={4} fill={PANEL} stroke={B_CYAN_LINE} strokeWidth="2">
             <title>{p.soc}% · {p.kw} kW · {p.n} session{p.n === 1 ? '' : 's'}</title>
           </circle>
         ))}
@@ -363,7 +377,7 @@ function ChargeCurve({ data, head }) {
 
 function NerdStat({ label, value, unit, sub }) {
   /* Drawn as a theme number counter (Counter in Panels.jsx). */
-  return <window.Counter value={String(value)} unit={unit} label={label} sub={sub} />;
+  return <window.Counter tone="light" value={String(value)} unit={unit} label={label} sub={sub} />;
 }
 
 /* Firmware is the one thing Tessie reports only as "now" — the job records a
@@ -372,15 +386,15 @@ function FirmwareLog({ versions, head }) {
   const Band = window.BandHead;
   const list = (versions || []).slice().reverse();
   if (!list.length) {
-    return <Plate tone="raised" pad={22} style={{ gap: 16, borderRadius: RR }}>{head && <Band pad={0} inset={0}>{head}</Band>}<span style={{ fontFamily: HEAD, fontWeight: 600, fontSize: 14, letterSpacing: '-.01em', color: INK_4 }}>Recording from today — no changes seen yet</span></Plate>;
+    return <Plate tone="raised" pad={22} style={{ gap: 16, borderRadius: RR }}>{head && <Band color={B_BRONZE_D} pad={0} inset={0}>{head}</Band>}<span style={{ fontFamily: HEAD, fontWeight: 600, fontSize: 14, letterSpacing: '-.01em', color: B_INK_4 }}>Recording from today — no changes seen yet</span></Plate>;
   }
   return (
     <Plate tone="raised" pad={22} style={{ gap: 0, alignContent: 'start', borderRadius: RR }}>
-      {head && <div style={{ marginBottom: 8 }}><Band pad={0} inset={0}>{head}</Band></div>}
+      {head && <div style={{ marginBottom: 8 }}><Band color={B_BRONZE_D} pad={0} inset={0}>{head}</Band></div>}
       {list.map((v, i) => (
-        <div key={v.version + i} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: 16, padding: '14px 0', borderBottom: '1px solid ' + window.RTAM_INK.HAIR_2 }}>
-          <span style={{ fontSize: 15, fontVariantNumeric: 'tabular-nums', color: i === 0 ? INK : INK_2 }}>{v.version}</span>
-          <span style={{ fontFamily: HEAD, fontWeight: 600, fontSize: 13, letterSpacing: '-.01em', color: INK_3 }}>{i === 0 ? 'Current · from ' : 'From '}{v.since}</span>
+        <div key={v.version + i} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: 16, padding: '14px 0', borderBottom: '1px solid ' + B_HAIR }}>
+          <span style={{ fontSize: 15, fontVariantNumeric: 'tabular-nums', color: i === 0 ? B_INK : B_INK_2 }}>{v.version}</span>
+          <span style={{ fontFamily: HEAD, fontWeight: 600, fontSize: 13, letterSpacing: '-.01em', color: B_INK_3 }}>{i === 0 ? 'Current · from ' : 'From '}{v.since}</span>
         </div>
       ))}
     </Plate>
@@ -405,22 +419,22 @@ function CostTable({ head, headRight, cols, rows, empty }) {
   const cell = (c, i) => ({ padding: '13px 0', paddingLeft: i ? 18 : 0, textAlign: c.num ? 'right' : 'left', whiteSpace: c.wrap ? 'normal' : 'nowrap' });
   return (
     <Plate tone="raised" pad={22} style={{ gap: 12, alignContent: 'start', borderRadius: RR, minWidth: 0 }}>
-      {head && <Band pad={0} inset={0} size={16} right={headRight}>{head}</Band>}
+      {head && <Band color={B_BRONZE_D} pad={0} inset={0} size={16} right={headRight}>{head}</Band>}
       {rows.length ? (
         <div style={{ overflowX: 'auto' }}>
-          <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 15, color: INK }}>
+          <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 15, color: B_INK }}>
             <thead><tr>{cols.map((c, i) => (
-              <th key={c.label} style={{ ...cell(c, i), paddingTop: 0, fontFamily: HEAD, fontWeight: 600, fontSize: 13, letterSpacing: '-.01em', color: INK_3, borderBottom: '1px solid ' + HAIR }}>{c.label}</th>
+              <th key={c.label} style={{ ...cell(c, i), paddingTop: 0, fontFamily: HEAD, fontWeight: 600, fontSize: 13, letterSpacing: '-.01em', color: B_INK_3, borderBottom: '1px solid ' + B_HAIR }}>{c.label}</th>
             ))}</tr></thead>
             <tbody>{rows.map((r, ri) => (
               <tr key={ri}>{cols.map((c, i) => (
-                <td key={c.label} style={{ ...cell(c, i), borderBottom: ri === rows.length - 1 ? 'none' : '1px solid ' + HAIR, fontFamily: c.num ? 'var(--font-mono)' : HEAD, fontWeight: c.num ? 400 : 600, letterSpacing: c.num ? 0 : '-.01em', fontVariantNumeric: 'tabular-nums', color: c.dim ? INK_2 : INK }}>{c.get(r)}</td>
+                <td key={c.label} style={{ ...cell(c, i), borderBottom: ri === rows.length - 1 ? 'none' : '1px solid ' + B_HAIR, fontFamily: c.num ? 'var(--font-mono)' : HEAD, fontWeight: c.num ? 400 : 600, letterSpacing: c.num ? 0 : '-.01em', fontVariantNumeric: 'tabular-nums', color: c.dim ? B_INK_2 : B_INK }}>{c.get(r)}</td>
               ))}</tr>
             ))}</tbody>
           </table>
         </div>
       ) : (
-        <span style={{ fontFamily: HEAD, fontWeight: 600, fontSize: 14, lineHeight: 1.6, letterSpacing: '-.01em', color: INK_4 }}>{empty}</span>
+        <span style={{ fontFamily: HEAD, fontWeight: 600, fontSize: 14, lineHeight: 1.6, letterSpacing: '-.01em', color: B_INK_4 }}>{empty}</span>
       )}
     </Plate>
   );
