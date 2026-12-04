@@ -13,5 +13,10 @@
 {"id":"458983574","s":1796156733,"e":1796157011,"km":2.74,"ap":0,"kwh":0.38,"t":5,"prov":"Ontario","town":"Point Edward"},
 {"id":"459011478","s":1796157011,"e":1796163643,"km":162.96,"ap":162.96,"kwh":23.74,"t":4.2,"prov":"Ontario","town":"New Hamburg"},
 {"id":"459255008","s":1796225147,"e":1796231310,"km":157.01,"ap":156.43,"kwh":22.5,"t":7.8,"prov":"Ontario","town":"Niagara Falls"},
-{"id":"459263443","s":1796232755,"e":1796232844,"km":0.37,"ap":0,"kwh":0.12,"t":8.5,"prov":"Ontario","town":"Niagara Falls"}
+{"id":"459263443","s":1796232755,"e":1796232844,"km":0.37,"ap":0,"kwh":0.12,"t":8.5,"prov":"Ontario","town":"Niagara Falls"},
+{"id":"459277751","s":1796235111,"e":1796235479,"km":2.51,"ap":0,"kwh":0.36,"t":11.1,"prov":"Ontario","town":"Niagara Falls"},
+{"id":"459282828","s":1796235955,"e":1796236550,"km":4.94,"ap":2.99,"kwh":0.26,"t":9.8,"prov":"Ontario","town":"Niagara Falls"},
+{"id":"459306289","s":1796239990,"e":1796241712,"km":17.19,"ap":17.19,"kwh":1.36,"t":9.8,"prov":"Ontario","town":"Niagara-on-the-Lake"},
+{"id":"459319665","s":1796244128,"e":1796244831,"km":9.56,"ap":9.48,"kwh":1,"t":9.5,"prov":"Ontario","town":"Niagara-on-the-Lake"},
+{"id":"459319666","s":1796244831,"e":1796244847,"km":0.02,"ap":0,"kwh":0,"t":9.5,"prov":"Ontario","town":"Niagara-on-the-Lake"}
 ]

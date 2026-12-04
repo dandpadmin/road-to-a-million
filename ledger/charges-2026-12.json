@@ -6,5 +6,6 @@
 {"id":"110648688","s":1796167143,"e":1796167196,"kwh":0.1,"cost":null,"sc":false,"soc0":45,"soc1":45,"kw":null,"prov":"Ontario","town":"New Hamburg"},
 {"id":"110674299","s":1796182091,"e":1796198804,"kwh":34.63,"cost":null,"sc":false,"soc0":44,"soc1":100,"kw":null,"prov":"Ontario","town":"New Hamburg"},
 {"id":"110690761","s":1796222059,"e":1796222806,"kwh":0.98,"cost":null,"sc":false,"soc0":98,"soc1":100,"kw":null,"prov":"Ontario","town":"New Hamburg"},
-{"id":"110697079","s":1796231356,"e":1796232585,"kwh":23.25,"cost":6.79,"sc":true,"soc0":62,"soc1":100,"kw":null,"prov":"Ontario","town":"Niagara Falls"}
+{"id":"110697079","s":1796231356,"e":1796232585,"kwh":23.25,"cost":6.79,"sc":true,"soc0":62,"soc1":100,"kw":null,"prov":"Ontario","town":"Niagara Falls"},
+{"id":"110700177","s":1796236642,"e":1796237790,"kwh":1.36,"cost":null,"sc":false,"soc0":98,"soc1":100,"kw":null,"prov":"Ontario","town":"Niagara Falls"}
 ]
