@@ -11,6 +11,7 @@ if (window.parent !== window) window.parent.postMessage({ type: 'rtam:top' }, '*
 @font-face{font-family:"Montserrat";font-style:normal;font-weight:600 700;font-display:swap;src:url("assets/montserrat-600.woff2") format("woff2")}
 body{margin:0;background:#1C242C;color:#F6F0E3;font-family:var(--font-mono)}
 button{font-family:inherit}
+.rtam-scrollrow::-webkit-scrollbar{display:none}
 @media (max-width:860px){.rtam-arc-page{padding:34px 18px 64px!important;gap:34px!important}}
 </style>
 </head>
@@ -81,7 +82,7 @@ function ArchiveApp() {
             <div style={{ display: 'grid', gap: 2, paddingTop: 28, borderTop: '1px solid rgba(246,240,227,.18)' }}>
               <BandHead pad={0} inset={0} rule={false} right={month && <span style={bandNote}>{month.days + ' day' + (month.days === 1 ? '' : 's') + ' · ' + month.km.toLocaleString() + ' km'}</span>}>{month ? month.label : 'Months'}</BandHead>
               {/* Month pills, newest first, in one row that scrolls sideways on a phone. */}
-              <div className="rtam-daystrip" style={{ display: 'flex', gap: 8, overflowX: 'auto', scrollbarWidth: 'none', padding: '10px 0 20px' }}>
+              <div className="rtam-scrollrow" style={{ display: 'flex', gap: 8, overflowX: 'auto', scrollbarWidth: 'none', padding: '10px 0 20px' }}>
                 {index.map((m) => <BandButton key={m.month} active={m.month === monthKey} onClick={() => setMonthKey(m.month)}>{m.label.slice(0, 3) + ' ' + m.month.slice(0, 4)}</BandButton>)}
               </div>
               {monthDays === null && !err && <span style={dim}>Loading the month…</span>}
