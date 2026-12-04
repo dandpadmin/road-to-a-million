@@ -18,5 +18,9 @@
 {"id":"459282828","s":1796235955,"e":1796236550,"km":4.94,"ap":2.99,"kwh":0.26,"t":9.8,"prov":"Ontario","town":"Niagara Falls"},
 {"id":"459306289","s":1796239990,"e":1796241712,"km":17.19,"ap":17.19,"kwh":1.36,"t":9.8,"prov":"Ontario","town":"Niagara-on-the-Lake"},
 {"id":"459319665","s":1796244128,"e":1796244831,"km":9.56,"ap":9.48,"kwh":1,"t":9.5,"prov":"Ontario","town":"Niagara-on-the-Lake"},
-{"id":"459319666","s":1796244831,"e":1796244847,"km":0.02,"ap":0,"kwh":0,"t":9.5,"prov":"Ontario","town":"Niagara-on-the-Lake"}
+{"id":"459319666","s":1796244831,"e":1796244847,"km":0.02,"ap":0,"kwh":0,"t":9.5,"prov":"Ontario","town":"Niagara-on-the-Lake"},
+{"id":"459558556","s":1796309969,"e":1796310874,"km":12.44,"ap":12.39,"kwh":3.02,"t":11.2,"prov":"Ontario","town":"St. Catharines"},
+{"id":"459561899","s":1796311367,"e":1796311385,"km":0.02,"ap":0,"kwh":0,"t":12.5,"prov":"Ontario","town":"St. Catharines"},
+{"id":"459571226","s":1796311385,"e":1796312823,"km":24.7,"ap":23.17,"kwh":4.74,"t":12.7,"prov":"Ontario","town":"Beamsville"},
+{"id":"459628088","s":1796313704,"e":1796321705,"km":231.28,"ap":231.28,"kwh":30.86,"t":13.1,"prov":"Ontario","town":"Peterborough"}
 ]
