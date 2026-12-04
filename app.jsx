@@ -48,14 +48,12 @@ function App() {
     return () => { live = false; clearInterval(id); };
   }, []);
 
-  const [range, setRange] = useState('8 days');
   /* Which day the map is showing. null = follow the feed's newest plotted day,
      so the page keeps advancing on its own until the reader picks a row. */
   const [selected, setSelected] = useState(null);
   const maps = D.dayMaps || [];
   const shownMap = (selected && maps.find(m => m.key === selected)) || D.dayMap;
   const shownKey = shownMap ? shownMap.key : null;
-  const barDays = range === '8 days' ? (D.days || []).slice(-8) : (D.days || []);
   const N = D.nerd || null;
   /* Charging comes from the job (lifetime, a day behind); other costs from costs.json. */
   const C = D.charging || null;
@@ -136,24 +134,16 @@ function App() {
           <div style={{ display: 'grid', gap: 2, paddingTop: 28, borderTop: '1px solid rgba(246,240,227,.18)' }}>
           <window.BandHead pad={0} inset={0} rule={false} right={/* The note and the button share one fixed-height slot, so swapping
               them doesn't shift the page. */
-            <span style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'flex-end', minHeight: 40 }}>{selected
-            ? <BandButton onClick={() => setSelected(null)}>Back to latest day</BandButton>
-            : <span style={bandNote}>Showing the latest day</span>}</span>}>Daily Log</window.BandHead>
+            <span style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'flex-end', gap: 8, minHeight: 40 }}>{selected
+            ? <BandButton onClick={() => setSelected(null)}><span className="rtam-lg">Back to latest day</span><span className="rtam-sm">Latest day</span></BandButton>
+            : <span className="rtam-lg" style={bandNote}>Showing the latest day</span>}
+              <BandButton href="archive.html">Archive</BandButton></span>}>Daily Log</window.BandHead>
           {/* Tabs and map touch: the selected tab opens into the map. */}
           <div style={{ display: 'grid', gap: 0 }}>
             <DayStrip rows={D.log || []} activeKey={shownKey} onSelect={setSelected} />
             <DayMap map={shownMap} />
           </div>
           </div>
-        </div>
-
-        {/* Colour change, not a box: Distance Per Day on a full-bleed bone band. */}
-        <div className="rtam-boneband" style={{ marginInline: 'calc(50% - 50vw)', paddingInline: 'calc(50vw - 50%)', paddingBlock: 22, background: '#F6F0E3' }}>
-          <DistanceBars tone="light" days={barDays} activeKey={shownKey} onSelect={setSelected} head="Distance Per Day" headRight={
-            <React.Fragment>
-              {['8 days', '30 days'].map(r => <BandButton tone="light" key={r} active={range === r} onClick={() => setRange(r)}>{r}</BandButton>)}
-              <BandButton tone="light" href="archive.html">Archive</BandButton>
-            </React.Fragment>} />
         </div>
 
         {RouteMap && (

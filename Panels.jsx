@@ -90,6 +90,8 @@ function BandButton({ active, onClick, href, children, tone }) {
     '.rtam-under-hero{margin-top:-24px}@media (max-width:860px){.rtam-under-hero{margin-top:-17px}}',
     '.rtam-counters{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:clamp(28px,3.5vw,56px)}',
         '.rtam-daystrip::-webkit-scrollbar{display:none}',
+    /* Wide/narrow label pairs: .rtam-lg on desktop, .rtam-sm on phones. */
+    '.rtam-sm{display:none}@media (max-width:560px){.rtam-sm{display:inline}.rtam-lg{display:none!important}}',
     '.rtam-recordband{margin-bottom:-90px;padding-bottom:90px}@media (max-width:860px){.rtam-recordband{margin-bottom:-64px;padding-bottom:64px}}',
     /* Bone section: solid bone to the foot of the page, navy type. */
     '.rtam-bone{background:#F6F0E3;color:#1C242C}',
@@ -425,7 +427,7 @@ function DayMap({ map, right, tone, titleTone }) {
      with the end of the strip, so the tab's edge runs straight into the map's. */
   const [flush, setFlush] = React.useState({ l: false, r: false });
   React.useEffect(() => {
-    const strip = typeof document !== 'undefined' && document.querySelector('.rtam-daystrip');
+    const strip = typeof document !== 'undefined' && document.querySelector('.rtam-daystrip[data-daytabs]');
     if (!strip) return;
     const measure = () => {
       const card = strip.querySelector('[data-open="true"]');
@@ -557,7 +559,7 @@ function DayStrip({ rows, activeKey, onSelect }) {
           </div>
         );
       })()}
-      <div ref={stripRef} className="rtam-daystrip" style={{ display: 'flex', alignItems: 'flex-end', gap: 10, overflowX: 'auto', scrollbarWidth: 'none', WebkitOverflowScrolling: 'touch', overscrollBehaviorX: 'contain' }}>
+      <div ref={stripRef} className="rtam-daystrip" data-daytabs="" style={{ display: 'flex', alignItems: 'flex-end', gap: 10, overflowX: 'auto', scrollbarWidth: 'none', WebkitOverflowScrolling: 'touch', overscrollBehaviorX: 'contain' }}>
         {rows.map((r, i) => {
           const can = !!(r.plotted && onSelect);
           const on = !!(r.key && r.key === activeKey);
@@ -576,7 +578,8 @@ function DayStrip({ rows, activeKey, onSelect }) {
               </span>
               <span style={{ fontFamily: HEAD_FONT, fontWeight: 600, fontSize: 14, letterSpacing: '-.01em', color: on ? NAVY : INK_2 }}>{r.date}</span>
               <span style={{ fontFamily: 'var(--font-mono)', fontWeight: 600, fontSize: 15, fontVariantNumeric: 'tabular-nums', color: on ? NAVY : INK }}>{r.km} <span style={{ fontFamily: HEAD_FONT, fontSize: 12, color: on ? dim : BRONZE_D }}>km</span></span>
-              {r.chargeMinutes > 0 && <span style={{ fontFamily: HEAD_FONT, fontWeight: 600, fontSize: 13, letterSpacing: '-.01em', color: on ? NAVY : CYAN_D }}>{plugged(r.chargeMinutes)}</span>}
+              {/* Always drawn, so every tab is the same height; a day without charging shows a dash. */}
+              <span style={{ fontFamily: HEAD_FONT, fontWeight: 600, fontSize: 13, letterSpacing: '-.01em', color: on ? NAVY : (r.chargeMinutes > 0 ? CYAN_D : INK_3) }}>{r.chargeMinutes > 0 ? plugged(r.chargeMinutes) : r.chargeMinutes === 0 ? 'No charging' : '—'}</span>
               {on && (
                 /* The neck: fills the space down to the map's outline and flares
                    out into it. Fillets are page-coloured quarter circles. */
