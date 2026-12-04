@@ -133,12 +133,15 @@ function App() {
         {/* Daily route, full width like Every Road So Far: the day strip picks
             the day, the map below follows. */}
         <div style={{ display: 'grid', gap: 18 }}>
+          {/* Heading, route line and cards sit tight together; the map keeps its gap. */}
+          <div style={{ display: 'grid', gap: 2 }}>
           <window.BandHead pad={0} inset={0} rule={false} right={/* The note and the button share one fixed-height slot, so swapping
               them doesn't shift the page. */
             <span style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'flex-end', minHeight: 40 }}>{selected
             ? <BandButton onClick={() => setSelected(null)}>Back to latest day</BandButton>
             : <span style={bandNote}>Showing the latest day</span>}</span>}>Daily Log</window.BandHead>
           <DayStrip rows={D.log || []} activeKey={shownKey} onSelect={setSelected} />
+          </div>
           <DayMap map={shownMap} />
         </div>
 

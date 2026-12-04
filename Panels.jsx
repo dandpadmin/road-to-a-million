@@ -471,7 +471,7 @@ function DayStrip({ rows, activeKey, onSelect, tone }) {
   }, [activeKey]);
   const open = rows.find((r) => r.key && r.key === activeKey) || null;
   return (
-    <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: 14, minWidth: 0 }}>
+    <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: 10, minWidth: 0 }}>
       <div style={{ fontFamily: HEAD_FONT, fontWeight: 600, fontSize: 16, lineHeight: 1.45, letterSpacing: '-.01em', color: window.RTAM_INK.INK, minHeight: 23 }}>
         {open ? (open.plotted ? routeLabel(open.from, open.to, open.province) : SOON) : 'Pick a day to see its route'}
         {open && open.note && <span style={{ display: 'block', fontSize: 14, color: window.RTAM_INK.INK_3, marginTop: 4 }}>{open.note}</span>}
