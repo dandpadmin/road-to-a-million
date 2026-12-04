@@ -79,7 +79,14 @@ function BandButton({ active, onClick, href, children }) {
   st.textContent = [
     '.rtam-counters{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:clamp(28px,3.5vw,56px)}',
     '@media (max-width:860px){.rtam-daymap-frame{margin:0 -18px}}',
-    '.rtam-recordband{margin-bottom:-90px;padding-bottom:90px}@media (max-width:860px){.rtam-recordband{margin-bottom:-64px;padding-bottom:64px}}',
+    '.rtam-recordband{margin-bottom:-90px;padding-bottom:260px}@media (max-width:860px){.rtam-recordband{margin-bottom:-64px;padding-bottom:200px}}',
+    /* Bone section: solid bone behind the rows, then a fixed fade to navy below them. */
+    '.rtam-bone{background:linear-gradient(180deg,#F6F0E3 0,#F6F0E3 calc(100% - 220px),#1C242C 100%)}',
+    '.rtam-bone .rtam-dds,.rtam-bone .rtam-dd+.rtam-dd{border-color:rgba(28,36,44,.18)}',
+    '.rtam-bone .rtam-dd-title{color:#1C242C}',
+    '.rtam-bone .rtam-dd-meta{color:rgba(28,36,44,.62)}',
+    '.rtam-bone .rtam-dd-icon{color:#1C242C}',
+    '.rtam-bone .rtam-dd>summary:hover .rtam-dd-title,.rtam-bone .rtam-dd>summary:focus-visible .rtam-dd-title{color:#00799A}',
     '@media (max-width:860px){.rtam-counters{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:18px;gap:28px;margin:0 -18px;padding:0 18px 6px;scrollbar-width:none}.rtam-counters::-webkit-scrollbar{display:none}.rtam-counters>*{flex:0 0 72%;scroll-snap-align:start}}',
   ].join('');
   document.head.appendChild(st);

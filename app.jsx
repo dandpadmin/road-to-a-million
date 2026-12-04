@@ -155,11 +155,12 @@ function App() {
             so the page stays short and new sections can be added without
             making it longer to scroll. Same look and motion as the theme's
             accordions (Dropdown in Panels.jsx). */}
-        {/* Colour change, not a box: a full-bleed band from The Full Record to
-            the foot of the page, navy at the top deepening to copper. The copper
-            stays deep enough for cream text and the charts to read on it. */}
-        <div className="rtam-recordband" style={{ display: 'grid', gap: 18, marginInline: 'calc(50% - 50vw)', paddingInline: 'calc(50vw - 50%)', paddingTop: 8, background: 'linear-gradient(180deg, rgba(28,36,44,0) 0%, #1C242C 4%, #3A3630 38%, #6B5034 78%, #7E5D38 100%)' }}>
-          <span style={{ fontFamily: '"Montserrat", "Arial", sans-serif', fontWeight: 600, fontSize: 28, lineHeight: 1.1, letterSpacing: '-.03em', color: '#00B4D9' }}>The Full Record</span>
+        {/* Colour change, not a box: a full-bleed bone band from under the route
+            map, behind The Full Record's rows, fading to the page navy in a fixed
+            strip below the last row (rtam-bone rules in Panels.jsx). Trial: open
+            rows' charts are still drawn for navy. */}
+        <div className="rtam-recordband rtam-bone" style={{ display: 'grid', gap: 18, marginInline: 'calc(50% - 50vw)', paddingInline: 'calc(50vw - 50%)', paddingTop: 48 }}>
+          <span style={{ fontFamily: '"Montserrat", "Arial", sans-serif', fontWeight: 600, fontSize: 28, lineHeight: 1.1, letterSpacing: '-.03em', color: '#1C242C' }}>The Full Record</span>
           <Dropdowns>
             {N && (
               <Dropdown title="Lifetime Numbers" meta={(N.energy.whPerKm || 0).toLocaleString() + ' Wh/km · ' + (N.autopilot.pct || 0) + '% Autopilot'}>
