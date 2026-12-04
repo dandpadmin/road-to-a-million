@@ -124,7 +124,7 @@ function App() {
           </div>
         </div>
 
-        <div className="rtam-counters">
+        <div className="rtam-counters rtam-under-hero">
           <Metric label="Latest Day" value={D.today.toLocaleString()} unit="km" sub={<React.Fragment>Highest km day so far <span style={{ fontWeight: 700, color: '#F6F0E3' }}>{D.best.toLocaleString()} km</span> — Day {D.bestDay ?? D.day}</React.Fragment>} />
           <Metric label="Daily Average" value={D.avgPerDay.toLocaleString()} unit="km" sub={'Across ' + D.day + ' days'} />
           <SplitMetric label="On the latest day" a={{ value: D.chargeSupercharger, label: 'Supercharger sessions' }} b={{ value: D.chargeOther, label: 'Other network sessions' }} />
@@ -132,16 +132,16 @@ function App() {
 
         {/* Daily route, full width like Every Road So Far: the day strip picks
             the day, the map below follows. */}
-        <div style={{ display: 'grid', gap: 18 }}>
-          <window.BandHead pad={0} inset={0} rule={false} right={selected
-            ? <BandButton onClick={() => setSelected(null)}>Back to latest day</BandButton>
-            : <span style={bandNote}>Showing the latest day</span>}>Daily Log</window.BandHead>
-          <DayStrip rows={D.log || []} activeKey={shownKey} onSelect={setSelected} />
-          <DayMap map={shownMap} />
+        <div className="rtam-boneband" style={{ display: 'grid', gap: 18, marginInline: 'calc(50% - 50vw)', paddingInline: 'calc(50vw - 50%)', paddingBlock: 22, background: '#F6F0E3' }}>
+          <window.BandHead pad={0} inset={0} rule={false} color="#1C242C" weight={700} right={selected
+            ? <BandButton tone="light" onClick={() => setSelected(null)}>Back to latest day</BandButton>
+            : <span style={{ ...bandNote, color: 'rgba(28,36,44,.64)' }}>Showing the latest day</span>}>Daily Log</window.BandHead>
+          <DayStrip tone="light" rows={D.log || []} activeKey={shownKey} onSelect={setSelected} />
+          <DayMap tone="light" map={shownMap} />
         </div>
 
         {/* Colour change, not a box: Distance Per Day on a full-bleed bone band. */}
-        <div className="rtam-boneband" style={{ marginInline: 'calc(50% - 50vw)', paddingInline: 'calc(50vw - 50%)', paddingBlock: 44, background: '#F6F0E3' }}>
+        <div className="rtam-boneband" style={{ marginInline: 'calc(50% - 50vw)', paddingInline: 'calc(50vw - 50%)', paddingBlock: 22, background: '#F6F0E3' }}>
           <DistanceBars tone="light" days={barDays} activeKey={shownKey} onSelect={setSelected} head="Distance Per Day" headRight={
             <React.Fragment>
               {['8 days', '30 days'].map(r => <BandButton tone="light" key={r} active={range === r} onClick={() => setRange(r)}>{r}</BandButton>)}
@@ -161,7 +161,7 @@ function App() {
             the route map to the foot of the page, with dark type (rtam-bone rules
             in Panels.jsx; Nerd.jsx draws its charts dark-on-bone). */}
         <div className="rtam-recordband rtam-bone" style={{ display: 'grid', gap: 18, marginInline: 'calc(50% - 50vw)', paddingInline: 'calc(50vw - 50%)', paddingTop: 48 }}>
-          <span style={{ fontFamily: '"Montserrat", "Arial", sans-serif', fontWeight: 600, fontSize: 28, lineHeight: 1.1, letterSpacing: '-.03em', color: '#1C242C' }}>The Full Record</span>
+          <span style={{ fontFamily: '"Montserrat", "Arial", sans-serif', fontWeight: 600, fontSize: 28, lineHeight: 1.1, letterSpacing: '-.03em', color: '#1C242C', fontWeight: 700 }}>The Full Record</span>
           <Dropdowns>
             {N && (
               <Dropdown title="Lifetime Numbers" meta={(N.energy.whPerKm || 0).toLocaleString() + ' Wh/km · ' + (N.autopilot.pct || 0) + '% Autopilot'}>

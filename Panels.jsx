@@ -32,6 +32,14 @@ window.RTAM_INK = { RR, PANEL, INK, INK_2, INK_3, INK_4, BRONZE_D, CYAN_D, CYAN_
    driveprotected.com theme's heading setting (montserrat_n6, spacing -30) — shipped with the page in assets/. Etna X Condensed was tried for headers and figures and
    dropped — it reads poorly at these sizes. Figures stay in IBM Plex Mono. */
 const HEAD_FONT = '"Montserrat", "Arial", sans-serif';
+(function loadBoldFont() {
+  /* Montserrat Bold (700) for headings on bone, where 600 reads light. */
+  if (typeof document === 'undefined' || document.getElementById('rtam-head-bold')) return;
+  const l = document.createElement('link');
+  l.id = 'rtam-head-bold'; l.rel = 'stylesheet';
+  l.href = 'https://fonts.googleapis.com/css2?family=Montserrat:wght@700&display=swap';
+  document.head.appendChild(l);
+})();
 (function loadHeadFont() {
   if (typeof document === 'undefined' || document.getElementById('rtam-head-font')) return;
   const url = window.RTAM_HEAD_FONT_URL || 'assets/montserrat-600.woff2';
@@ -49,11 +57,11 @@ const HEAD_FONT = '"Montserrat", "Arial", sans-serif';
    own (maps, charts) pass rule={false} — the inner frame already separates.
    `right` holds the panel's controls or a short caption. */
 const OUTLINE = 'rgba(246,240,227,.18)';
-function BandHead({ children, right, pad = 26, inset, size = 18, rule = true, color }) {
+function BandHead({ children, right, pad = 26, inset, size = 18, rule = true, color, weight = 600 }) {
   const x = inset !== undefined ? inset : Math.max(pad, 18);
   return (
     <div className="rtam-band" style={{ margin: '-' + pad + 'px -' + pad + 'px 0', padding: Math.max(14, Math.round(pad * 0.7)) + 'px ' + x + 'px ' + (rule ? Math.round(size * 0.6) : 0) + 'px', borderBottom: rule ? '1px solid ' + OUTLINE : 'none', display: 'flex', alignItems: 'center', justifyContent: 'space-between', columnGap: 14, rowGap: 8, flexWrap: 'wrap' }}>
-      <span style={{ fontFamily: HEAD_FONT, fontWeight: 600, fontSize: size, lineHeight: 1.15, letterSpacing: '-.03em', color: color || BRONZE_D }}>{children}</span>
+      <span style={{ fontFamily: HEAD_FONT, fontWeight: weight, fontSize: size, lineHeight: 1.15, letterSpacing: '-.03em', color: color || BRONZE_D }}>{children}</span>
       {right && <span style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>{right}</span>}
     </div>
   );
@@ -78,13 +86,15 @@ function BandButton({ active, onClick, href, children, tone }) {
   const st = document.createElement('style');
   st.id = 'rtam-counter-style';
   st.textContent = [
+    /* Half the page gap between the header photo and the first counters (48 -> 24, 34 -> 17 on phones). */
+    '.rtam-under-hero{margin-top:-24px}@media (max-width:860px){.rtam-under-hero{margin-top:-17px}}',
     '.rtam-counters{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:clamp(28px,3.5vw,56px)}',
     '@media (max-width:860px){.rtam-daymap-frame{margin:0 -18px}}',
     '.rtam-recordband{margin-bottom:-90px;padding-bottom:90px}@media (max-width:860px){.rtam-recordband{margin-bottom:-64px;padding-bottom:64px}}',
     /* Bone section: solid bone to the foot of the page, navy type. */
     '.rtam-bone{background:#F6F0E3;color:#1C242C}',
     '.rtam-bone .rtam-dds,.rtam-bone .rtam-dd+.rtam-dd{border-color:rgba(28,36,44,.18)}',
-    '.rtam-bone .rtam-dd-title{color:#1C242C}',
+    '.rtam-bone .rtam-dd-title{color:#1C242C;font-weight:700}',
     '.rtam-bone .rtam-dd-meta{color:rgba(28,36,44,.62)}',
     '.rtam-bone .rtam-dd-icon{color:#1C242C}',
     '.rtam-bone .rtam-dd>summary:hover .rtam-dd-title,.rtam-bone .rtam-dd>summary:focus-visible .rtam-dd-title{color:#A47D51}',
@@ -137,7 +147,7 @@ function Counter({ value, unit, label, sub, color, size = 'clamp(40px, 4.6vw, 60
   const L = tone === 'light';
   const fig = color || (L ? '#A47D51' : CYAN_D);
   return (
-    <div style={{ display: 'grid', gap: 12, alignContent: 'start', paddingTop: 18, borderTop: '1px solid ' + (L ? 'rgba(28,36,44,.16)' : HAIR), minWidth: 0 }}>
+    <div style={{ display: 'grid', gap: 12, alignContent: 'start', minWidth: 0 }}>
       <span style={{ display: 'flex', alignItems: 'baseline', gap: 10, flexWrap: 'wrap' }}>
         <span style={{ fontFamily: 'var(--font-mono)', fontWeight: 600, fontSize: size, lineHeight: 1, letterSpacing: '-.04em', color: fig, fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap' }}><CountUp text={value} /></span>
         {unit && <span style={{ fontFamily: HEAD_FONT, fontWeight: 600, fontSize: 16, letterSpacing: '.04em', color: L ? '#1C242C' : BRONZE_D }}>{unit}</span>}
@@ -173,7 +183,7 @@ function DistanceBars({ days, activeKey, onSelect, head, headRight, tone }) {
   const L = tone === 'light';
   return (
     <Plate tone="raised" pad={24} style={{ gap: 12, borderRadius: RR }}>
-      {head && <BandHead pad={0} inset={0} right={headRight} rule={false} color={L ? NAVY : undefined}>{head}</BandHead>}
+      {head && <BandHead pad={0} inset={0} right={headRight} rule={false} color={L ? NAVY : undefined} weight={L ? 700 : 600}>{head}</BandHead>}
       <div style={{ display: 'flex', alignItems: 'flex-end', gap: 6, height: 96, marginTop: head ? 12 : 0, borderBottom: '1px solid ' + (L ? 'rgba(28,36,44,.2)' : HAIR) }}>
         {days.map((d, i) => {
           const selectable = !!(onSelect && d.key);
@@ -324,7 +334,9 @@ function StopPopup({ stop }) {
   );
 }
 
-function DayMap({ map, right }) {
+function DayMap({ map, right, tone }) {
+  const L = tone === 'light';
+  const T1 = L ? NAVY : INK, T3 = L ? 'rgba(28,36,44,.64)' : INK_3, TC = L ? BRONZE_D : CYAN_D, RULE = L ? 'rgba(28,36,44,.45)' : 'rgba(246,240,227,.45)';
   const W = 720, H = 460;
   const pts = (map.path || []).map(([x, y]) => [x * W, y * H]);
   const plotted = pts.length > 1;
@@ -370,7 +382,7 @@ function DayMap({ map, right }) {
     /* Full width and unboxed, framed like Every Road So Far (RouteMap.jsx):
        the map sits on the panel colour, edge to edge. */
     <section style={{ display: 'grid', gap: 14 }} aria-label={title}>
-      <BandHead pad={0} inset={0} rule={false} right={right}>{title}</BandHead>
+      <BandHead pad={0} inset={0} rule={false} right={right} color={L ? NAVY : undefined} weight={L ? 700 : 600}>{title}</BandHead>
       <div ref={boxRef} className="rtam-daymap-frame" style={{ position: 'relative', background: PANEL, border: plotted ? 'none' : '1px dashed ' + HAIR, overflow: 'visible' }} onClick={() => setOpenStop(null)}>
         {/* aspect-ratio keeps the box at the viewBox's shape, so the equal-scale
             projection is not stretched by the column width. */}
@@ -407,23 +419,23 @@ function DayMap({ map, right }) {
         {active && <StopPopup stop={active} />}
         {!plotted && <span style={{ fontFamily: HEAD_FONT, fontWeight: 600, position: 'absolute', left: 12, bottom: 10, fontSize: 13, letterSpacing: '-.01em', color: INK_4 }}>Awaiting the first closed day</span>}
       </div>
-      <div style={{ fontFamily: HEAD_FONT, fontWeight: 600, display: 'flex', alignItems: 'flex-end', gap: 20, flexWrap: 'wrap', fontSize: 14, letterSpacing: '-.01em', color: INK_3 }}>
+      <div style={{ fontFamily: HEAD_FONT, fontWeight: 600, display: 'flex', alignItems: 'flex-end', gap: 20, flexWrap: 'wrap', fontSize: 14, letterSpacing: '-.01em', color: T3 }}>
         <div style={{ flex: '1 1 auto', display: 'grid', gap: 8, justifyItems: 'start' }}>
           {barPct > 0 && (
             <div style={{ width: barPct + '%', minWidth: 40, display: 'flex', alignItems: 'center' }}>
-              <span style={{ width: 1, height: 9, background: 'rgba(246,240,227,.45)' }}></span>
-              <span style={{ flex: 1, height: 1, background: 'rgba(246,240,227,.45)' }}></span>
-              <span style={{ width: 1, height: 9, background: 'rgba(246,240,227,.45)' }}></span>
+              <span style={{ width: 1, height: 9, background: RULE }}></span>
+              <span style={{ flex: 1, height: 1, background: RULE }}></span>
+              <span style={{ width: 1, height: 9, background: RULE }}></span>
             </div>
           )}
           {barPct > 0 && <span style={{ whiteSpace: 'nowrap' }}>{barKm.toLocaleString()} km</span>}
-          {charged.length > 0 && <span style={{ fontFamily: HEAD_FONT, fontWeight: 600, fontSize: 13, letterSpacing: '-.01em', color: INK_3, whiteSpace: 'nowrap' }}>Hover / tap pins for charge info</span>}
+          {charged.length > 0 && <span style={{ fontFamily: HEAD_FONT, fontWeight: 600, fontSize: 13, letterSpacing: '-.01em', color: T3, whiteSpace: 'nowrap' }}>Hover / tap pins for charge info</span>}
         </div>
         {/* Right-hand stack: distance, time plugged in, stops — one under the other
             so the two figures share an edge and read as a pair. */}
         <div style={{ flex: '0 0 auto', display: 'grid', gap: 5, justifyItems: 'end', textAlign: 'right' }}>
-          <span style={{ color: INK, whiteSpace: 'nowrap' }}>{map.km.toLocaleString()} km</span>
-          {map.chargeMinutes > 0 && <span style={{ color: CYAN_D, whiteSpace: 'nowrap' }}>{plugged(map.chargeMinutes)}</span>}
+          <span style={{ color: T1, whiteSpace: 'nowrap' }}>{map.km.toLocaleString()} km</span>
+          {map.chargeMinutes > 0 && <span style={{ color: TC, whiteSpace: 'nowrap' }}>{plugged(map.chargeMinutes)}</span>}
           <span style={{ whiteSpace: 'nowrap' }}>{(map.chargeStops ?? stops.filter(s => s.kind === 'charge').length).toLocaleString()} stops</span>
         </div>
       </div>
@@ -436,7 +448,15 @@ function DayMap({ map, right }) {
    the selected card is a solid cyan block. The strip scrolls only as far as
    needed to keep the picked card in view. Days still inside the location
    embargo show but can't be picked. */
-function DayStrip({ rows, activeKey, onSelect }) {
+function DayStrip({ rows, activeKey, onSelect, tone }) {
+  /* tone="light": the strip sits on bone. Navy type and outlines, bronze day
+     numbers; the picked day stays a cyan block. */
+  const L = tone === 'light';
+  const INK = L ? NAVY : window.RTAM_INK.INK;
+  const INK_2 = L ? 'rgba(28,36,44,.8)' : window.RTAM_INK.INK_2;
+  const INK_3 = L ? 'rgba(28,36,44,.64)' : window.RTAM_INK.INK_3;
+  const HAIR = L ? 'rgba(28,36,44,.22)' : window.RTAM_INK.HAIR;
+  const CYAN_D = L ? BRONZE_D : window.RTAM_INK.CYAN_D;
   const stripRef = React.useRef(null);
   React.useEffect(() => {
     const strip = stripRef.current;

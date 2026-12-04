@@ -94,7 +94,7 @@ function EfficiencyScatter({ data, head, headRight }) {
   if (!pts.length) {
     return (
       <Plate tone="raised" pad={24} style={{ gap: 16, borderRadius: RR }}>
-        {head && <Band color={B_BRONZE_D} pad={0} inset={0} right={headRight} rule={false}>{head}</Band>}
+        {head && <Band color={B_BRONZE_D} weight={700} pad={0} inset={0} right={headRight} rule={false}>{head}</Band>}
         <div style={{ fontFamily: HEAD, fontWeight: 600, padding: 40, textAlign: 'center', fontSize: 14, letterSpacing: '-.01em', color: B_INK_4 }}>Awaiting drives with temperature data</div>
       </Plate>
     );
@@ -125,7 +125,7 @@ function EfficiencyScatter({ data, head, headRight }) {
   const tp = tip !== null ? pts[tip] : null;
   return (
     <Plate tone="raised" pad={24} style={{ gap: 16, borderRadius: RR }}>
-      {head && <Band color={B_BRONZE_D} pad={0} inset={0} right={headRight} rule={false}>{head}</Band>}
+      {head && <Band color={B_BRONZE_D} weight={700} pad={0} inset={0} right={headRight} rule={false}>{head}</Band>}
       <div ref={boxRef} style={{ position: 'relative' }}
         onMouseMove={canHover ? (e) => setTip(pick(e)) : undefined}
         onMouseLeave={canHover ? () => setTip(null) : undefined}
@@ -224,7 +224,7 @@ function ChargeTimes({ data, head, headRight }) {
   if (!lanes.length) {
     return (
       <Plate tone="raised" pad={24} style={{ gap: 16, borderRadius: RR }}>
-        {head && <Band color={B_BRONZE_D} pad={0} inset={0} right={headRight} rule={false}>{head}</Band>}
+        {head && <Band color={B_BRONZE_D} weight={700} pad={0} inset={0} right={headRight} rule={false}>{head}</Band>}
         <div style={{ fontFamily: HEAD, fontWeight: 600, padding: 40, textAlign: 'center', fontSize: 14, letterSpacing: '-.01em', color: B_INK_4 }}>Awaiting charge sessions</div>
       </Plate>
     );
@@ -258,7 +258,7 @@ function ChargeTimes({ data, head, headRight }) {
   const place = (p) => (p ? [p.town, p.prov].filter(Boolean).join(', ') : '');
   return (
     <Plate tone="raised" pad={24} style={{ gap: 16, borderRadius: RR }}>
-      {head && <Band color={B_BRONZE_D} pad={0} inset={0} right={headRight} rule={false}>{head}</Band>}
+      {head && <Band color={B_BRONZE_D} weight={700} pad={0} inset={0} right={headRight} rule={false}>{head}</Band>}
       <div ref={boxRef} style={{ position: 'relative' }}
         onMouseMove={canHover ? (e) => setTip(pick(e)) : undefined}
         onMouseLeave={canHover ? () => setTip(null) : undefined}
@@ -340,7 +340,7 @@ function ChargeCurve({ data, head }) {
   if (pts.length < 2) {
     return (
       <Plate tone="raised" pad={24} style={{ gap: 16, borderRadius: RR }}>
-        {head && <Band color={B_BRONZE_D} pad={0} inset={0} rule={false}>{head}</Band>}
+        {head && <Band color={B_BRONZE_D} weight={700} pad={0} inset={0} rule={false}>{head}</Band>}
         <div style={{ fontFamily: HEAD, fontWeight: 600, padding: 34, textAlign: 'center', fontSize: 14, letterSpacing: '-.01em', color: B_INK_4 }}>Curve fills in as sessions accumulate — {pts.length} of the 2 points needed</div>
       </Plate>
     );
@@ -352,7 +352,7 @@ function ChargeCurve({ data, head }) {
   const line = pts.map(p => px(p.soc).toFixed(1) + ',' + py(p.kw).toFixed(1)).join(' ');
   return (
     <Plate tone="raised" pad={24} style={{ gap: 16, borderRadius: RR }}>
-      {head && <Band color={B_BRONZE_D} pad={0} inset={0} rule={false}>{head}</Band>}
+      {head && <Band color={B_BRONZE_D} weight={700} pad={0} inset={0} rule={false}>{head}</Band>}
       <div style={{ overflow: 'hidden' }}>
       <svg viewBox={'0 0 ' + W + ' ' + H} preserveAspectRatio="none" style={{ display: 'block', width: '100%', height: 'auto', aspectRatio: W + ' / ' + H }}>
         {ys.ticks.map((v, i) => (
@@ -388,11 +388,11 @@ function FirmwareLog({ versions, head }) {
   const Band = window.BandHead;
   const list = (versions || []).slice().reverse();
   if (!list.length) {
-    return <Plate tone="raised" pad={22} style={{ gap: 16, borderRadius: RR }}>{head && <Band color={B_BRONZE_D} pad={0} inset={0}>{head}</Band>}<span style={{ fontFamily: HEAD, fontWeight: 600, fontSize: 14, letterSpacing: '-.01em', color: B_INK_4 }}>Recording from today — no changes seen yet</span></Plate>;
+    return <Plate tone="raised" pad={22} style={{ gap: 16, borderRadius: RR }}>{head && <Band color={B_BRONZE_D} weight={700} pad={0} inset={0}>{head}</Band>}<span style={{ fontFamily: HEAD, fontWeight: 600, fontSize: 14, letterSpacing: '-.01em', color: B_INK_4 }}>Recording from today — no changes seen yet</span></Plate>;
   }
   return (
     <Plate tone="raised" pad={22} style={{ gap: 0, alignContent: 'start', borderRadius: RR }}>
-      {head && <div style={{ marginBottom: 8 }}><Band color={B_BRONZE_D} pad={0} inset={0}>{head}</Band></div>}
+      {head && <div style={{ marginBottom: 8 }}><Band color={B_BRONZE_D} weight={700} pad={0} inset={0}>{head}</Band></div>}
       {list.map((v, i) => (
         <div key={v.version + i} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: 16, padding: '14px 0', borderBottom: '1px solid ' + B_HAIR }}>
           <span style={{ fontSize: 15, fontVariantNumeric: 'tabular-nums', color: i === 0 ? B_INK : B_INK_2 }}>{v.version}</span>
@@ -421,7 +421,7 @@ function CostTable({ head, headRight, cols, rows, empty }) {
   const cell = (c, i) => ({ padding: '13px 0', paddingLeft: i ? 18 : 0, textAlign: c.num ? 'right' : 'left', whiteSpace: c.wrap ? 'normal' : 'nowrap' });
   return (
     <Plate tone="raised" pad={22} style={{ gap: 12, alignContent: 'start', borderRadius: RR, minWidth: 0 }}>
-      {head && <Band color={B_BRONZE_D} pad={0} inset={0} size={16} right={headRight}>{head}</Band>}
+      {head && <Band color={B_BRONZE_D} weight={700} pad={0} inset={0} size={16} right={headRight}>{head}</Band>}
       {rows.length ? (
         <div style={{ overflowX: 'auto' }}>
           <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 15, color: B_INK }}>
