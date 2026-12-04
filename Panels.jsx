@@ -90,6 +90,8 @@ function BandButton({ active, onClick, href, children, tone }) {
     '.rtam-under-hero{margin-top:-24px}@media (max-width:860px){.rtam-under-hero{margin-top:-17px}}',
     '.rtam-counters{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:clamp(28px,3.5vw,56px)}',
         '.rtam-daystrip::-webkit-scrollbar{display:none}',
+    /* Wide/narrow label pairs: .rtam-lg on desktop, .rtam-sm on phones. */
+    '.rtam-sm{display:none}@media (max-width:560px){.rtam-sm{display:inline}.rtam-lg{display:none!important}}',
     '.rtam-recordband{margin-bottom:-90px;padding-bottom:90px}@media (max-width:860px){.rtam-recordband{margin-bottom:-64px;padding-bottom:64px}}',
     /* Bone section: solid bone to the foot of the page, navy type. */
     '.rtam-bone{background:#F6F0E3;color:#1C242C}',
