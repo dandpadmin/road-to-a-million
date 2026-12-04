@@ -357,17 +357,8 @@ function ChargeCurve({ data, head }) {
 }
 
 function NerdStat({ label, value, unit, sub }) {
-  return (
-    <Plate tone="raised" pad={22} style={{ gap: 16, alignContent: 'start', borderRadius: RR }}>
-      <window.BandHead pad={22} size={16}>{label}</window.BandHead>
-      {/* Stacked in the desktop row of four; side by side on phones, where the
-          box runs full width (.rtam-metricgrid in the mobile rules). */}
-      <div className="rtam-metric-row" style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', columnGap: 18, rowGap: 16 }}>
-        <StatReadout className="rtam-bonestat" value={value} unit={unit || ''} size={34} tone="accent" style={{ flex: '0 0 auto' }} />
-        {sub && <div style={{ fontFamily: HEAD, fontWeight: 600, fontSize: 14, lineHeight: 1.55, letterSpacing: '-.01em', color: INK_2 }}>{sub}</div>}
-      </div>
-    </Plate>
-  );
+  /* Drawn as a theme number counter (Counter in Panels.jsx). */
+  return <window.Counter value={String(value)} unit={unit} label={label} sub={sub} />;
 }
 
 /* Firmware is the one thing Tessie reports only as "now" — the job records a

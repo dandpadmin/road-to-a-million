@@ -62,19 +62,90 @@ function BandButton({ active, onClick, href, children }) {
   return href ? <a href={href} className="rtam-pill" style={st}>{children}</a> : <button type="button" onClick={onClick} className="rtam-pill" aria-pressed={active ? 'true' : 'false'} style={st}>{children}</button>;
 }
 
-function Metric({ label, value, unit, sub, size = 40 }) {
+/* Number counters, after the driveprotected.com theme's Number Counter section:
+   no box, a big figure that counts up once as it scrolls into view (1.5 s,
+   the theme's [0.16, 1, 0.3, 1] ease), and a title under it. Figures keep
+   RTAM's mono and cyan, units bronze. In a row they sit in columns on desktop
+   and become a swipeable strip on phones, like the theme's mobile slider. */
+(function counterStyles() {
+  if (typeof document === 'undefined' || document.getElementById('rtam-counter-style')) return;
+  const st = document.createElement('style');
+  st.id = 'rtam-counter-style';
+  st.textContent = [
+    '.rtam-counters{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:clamp(28px,3.5vw,56px)}',
+    '@media (max-width:860px){.rtam-counters{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:18px;gap:28px;margin:0 -18px;padding:0 18px 6px;scrollbar-width:none}.rtam-counters::-webkit-scrollbar{display:none}.rtam-counters>*{flex:0 0 72%;scroll-snap-align:start}}',
+  ].join('');
+  document.head.appendChild(st);
+})();
+
+const EASE_OUT = (t) => { /* cubic-bezier(0.16, 1, 0.3, 1), solved for x = t */
+  let lo = 0, hi = 1, u = t;
+  for (let i = 0; i < 20; i++) { u = (lo + hi) / 2; const x = 3 * (1 - u) * (1 - u) * u * 0.16 + 3 * (1 - u) * u * u * 0.3 + u * u * u; if (x < t) lo = u; else hi = u; }
+  return 3 * (1 - u) * (1 - u) * u * 1 + 3 * (1 - u) * u * u * 1 + u * u * u;
+};
+function CountUp({ text }) {
+  /* Counts the first number in the text up from zero, keeping its commas and
+     decimals and anything around it ($, min, %). Runs once, when first seen. */
+  const str = String(text);
+  const m = str.match(/\d[\d,]*(?:\.\d+)?/);
+  const ref = React.useRef(null);
+  const [shown, setShown] = React.useState(str);
+  const done = React.useRef(false);
+  React.useEffect(() => {
+    if (!m || done.current) { setShown(str); return; }
+    const calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (calm || typeof IntersectionObserver === 'undefined') { done.current = true; setShown(str); return; }
+    const target = parseFloat(m[0].replace(/,/g, ''));
+    const dec = (m[0].split('.')[1] || '').length;
+    const fmt = (v) => v.toLocaleString('en-CA', { minimumFractionDigits: dec, maximumFractionDigits: dec, useGrouping: m[0].includes(',') });
+    setShown(str.replace(m[0], fmt(0)));
+    let raf = 0;
+    const io = new IntersectionObserver((es) => {
+      if (!es.some((e) => e.isIntersecting)) return;
+      io.disconnect();
+      const t0 = performance.now();
+      const step = (now) => {
+        const p = Math.min(1, (now - t0) / 1500);
+        setShown(p === 1 ? str : str.replace(m[0], fmt(target * EASE_OUT(p))));
+        if (p < 1) raf = requestAnimationFrame(step); else done.current = true;
+      };
+      raf = requestAnimationFrame(step);
+    }, { rootMargin: '0px 0px -10% 0px' });
+    io.observe(ref.current);
+    return () => { io.disconnect(); cancelAnimationFrame(raf); };
+  }, [str]);
+  return <span ref={ref}>{shown}</span>;
+}
+
+function Counter({ value, unit, label, sub, color = CYAN_D, size = 'clamp(40px, 4.6vw, 60px)' }) {
   return (
-    <Plate tone="raised" pad={26} style={{ gap: 18, alignContent: 'start', borderRadius: RR }}>
-      <BandHead>{label}</BandHead>
-      {/* Figure and its note side by side on desktop; stacked on phones
-          (.rtam-metric-row in the mobile rules). */}
-      <div className="rtam-metric-row" style={{ display: 'flex', alignItems: 'center', columnGap: 20, rowGap: 10, flexWrap: 'wrap' }}>
-        <StatReadout className="rtam-bonestat" value={value} unit={unit} size={size} tone="accent" style={{ flex: '0 0 auto' }} />
-        {sub && <div style={{ fontFamily: HEAD_FONT, fontWeight: 600, flex: '1 1 150px', fontSize: 14, lineHeight: 1.55, letterSpacing: '-.01em', color: INK_2 }}>{sub}</div>}
-      </div>
-    </Plate>
+    <div style={{ display: 'grid', gap: 12, alignContent: 'start', paddingTop: 18, borderTop: '1px solid ' + HAIR, minWidth: 0 }}>
+      <span style={{ display: 'flex', alignItems: 'baseline', gap: 10, flexWrap: 'wrap' }}>
+        <span style={{ fontFamily: 'var(--font-mono)', fontWeight: 600, fontSize: size, lineHeight: 1, letterSpacing: '-.04em', color, fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap' }}><CountUp text={value} /></span>
+        {unit && <span style={{ fontFamily: HEAD_FONT, fontWeight: 600, fontSize: 16, letterSpacing: '.04em', color: BRONZE_D }}>{unit}</span>}
+      </span>
+      <span style={{ fontFamily: HEAD_FONT, fontWeight: 600, fontSize: 'clamp(19px, 1.7vw, 23px)', lineHeight: 1.15, letterSpacing: '-.03em', color: INK }}>{label}</span>
+      {sub && <span style={{ fontFamily: HEAD_FONT, fontWeight: 600, fontSize: 14, lineHeight: 1.5, letterSpacing: '-.01em', color: INK_3 }}>{sub}</span>}
+    </div>
   );
 }
+function Counters({ children }) {
+  return <div className="rtam-counters">{children}</div>;
+}
+
+/* Metric and SplitMetric keep their old call shapes but now draw counters. */
+function Metric({ label, value, unit, sub }) {
+  return <Counter value={value} unit={unit} label={label} sub={sub} />;
+}
+function SplitMetric({ label, a, b }) {
+  return (
+    <React.Fragment>
+      <Counter value={String(a.value)} unit={a.unit} label={a.label} sub={label} />
+      <Counter value={String(b.value)} unit={b.unit} label={b.label} sub={label} color={BRONZE_D} />
+    </React.Fragment>
+  );
+}
+
 
 /* Sparkline of the last N days' distance, on bone. Bars are selectable when the
    day has a route to show. */
@@ -233,7 +304,7 @@ function StopPopup({ stop }) {
   );
 }
 
-function DayMap({ map }) {
+function DayMap({ map, right }) {
   const W = 720, H = 460;
   const pts = (map.path || []).map(([x, y]) => [x * W, y * H]);
   const plotted = pts.length > 1;
@@ -276,9 +347,11 @@ function DayMap({ map }) {
   const bits = String(map.label || '').split('·').map((s) => s.trim()).filter(Boolean);
   const title = bits.length > 1 ? bits[0] + ' Route · ' + bits.slice(1).join(' · ') : (bits[0] || 'Route');
   return (
-    <Plate tone="raised" pad={13} className="rtam-daymap-plate" style={{ gap: 14, borderRadius: RR }}>
-      <BandHead pad={13} inset={22} rule={false}>{title}</BandHead>
-      <div ref={boxRef} style={{ position: 'relative', border: plotted ? '1px solid ' + HAIR : '1px dashed ' + HAIR, borderRadius: RR, overflow: 'visible' }} onClick={() => setOpenStop(null)}>
+    /* Full width and unboxed, framed like Every Road So Far (RouteMap.jsx):
+       the map sits on the panel colour, edge to edge. */
+    <section style={{ display: 'grid', gap: 14 }} aria-label={title}>
+      <BandHead pad={0} inset={0} rule={false} right={right}>{title}</BandHead>
+      <div ref={boxRef} className="rtam-daymap-frame" style={{ position: 'relative', background: PANEL, border: plotted ? 'none' : '1px dashed ' + HAIR, borderRadius: RR, overflow: 'visible' }} onClick={() => setOpenStop(null)}>
         {/* aspect-ratio keeps the box at the viewBox's shape, so the equal-scale
             projection is not stretched by the column width. */}
         <svg viewBox={'0 0 ' + W + ' ' + H} preserveAspectRatio="none" style={{ display: 'block', width: '100%', height: 'auto', aspectRatio: W + ' / ' + H, borderRadius: RR }}>
@@ -334,7 +407,54 @@ function DayMap({ map }) {
           <span style={{ whiteSpace: 'nowrap' }}>{(map.chargeStops ?? stops.filter(s => s.kind === 'charge').length).toLocaleString()} stops</span>
         </div>
       </div>
-    </Plate>
+    </section>
+  );
+}
+
+/* The day picker above the daily map: a full-width, unboxed strip of day
+   cards that scrolls sideways, newest first. Picking a card moves the map;
+   the selected card is a solid cyan block. The strip scrolls only as far as
+   needed to keep the picked card in view. Days still inside the location
+   embargo show but can't be picked. */
+function DayStrip({ rows, activeKey, onSelect }) {
+  const stripRef = React.useRef(null);
+  React.useEffect(() => {
+    const strip = stripRef.current;
+    if (!strip || strip.scrollWidth <= strip.clientWidth) return;
+    const card = strip.querySelector('[data-open="true"]');
+    if (!card) return;
+    const sr = strip.getBoundingClientRect(), rr = card.getBoundingClientRect(), pad = 16;
+    let d = 0;
+    if (rr.left < sr.left + pad) d = rr.left - sr.left - pad;
+    else if (rr.right > sr.right - pad) d = rr.right - sr.right + pad;
+    if (d) strip.scrollBy({ left: d, behavior: 'smooth' });
+  }, [activeKey]);
+  const open = rows.find((r) => r.key && r.key === activeKey) || null;
+  return (
+    <div style={{ display: 'grid', gap: 14, minWidth: 0 }}>
+      <div style={{ fontFamily: HEAD_FONT, fontWeight: 600, fontSize: 16, lineHeight: 1.45, letterSpacing: '-.01em', color: INK, minHeight: 23 }}>
+        {open ? (open.plotted ? routeLabel(open.from, open.to, open.province) : SOON) : 'Pick a day to see its route'}
+        {open && open.note && <span style={{ display: 'block', fontSize: 14, color: INK_3, marginTop: 4 }}>{open.note}</span>}
+      </div>
+      <div ref={stripRef} className="rtam-daystrip" style={{ display: 'flex', gap: 10, overflowX: 'auto', scrollbarWidth: 'thin', paddingBottom: 8, WebkitOverflowScrolling: 'touch', overscrollBehaviorX: 'contain' }}>
+        {rows.map((r, i) => {
+          const can = !!(r.plotted && onSelect);
+          const on = !!(r.key && r.key === activeKey);
+          const dayNo = String(r.day || '').replace(/^\s*day\s*/i, '');
+          return (
+            <button key={r.key || i} type="button" disabled={!can} data-open={on ? 'true' : 'false'} onClick={can ? () => onSelect(r.key) : undefined}
+              title={can ? 'Show this day on the map' : 'No route yet for this day'}
+              style={{ flex: '0 0 118px', display: 'grid', gap: 6, alignContent: 'start', textAlign: 'left', padding: '14px 14px 16px', borderRadius: 8, cursor: can ? 'pointer' : 'default', border: '1px solid ' + (on ? DAY_HL : HAIR), background: on ? DAY_HL : 'transparent', color: on ? NAVY : INK, opacity: can || on ? 1 : 0.55, fontFamily: 'inherit' }}>
+              <span style={{ fontFamily: HEAD_FONT, fontWeight: 600, fontSize: 13, letterSpacing: '-.01em', color: on ? 'rgba(28,36,44,.72)' : INK_3 }}>Day</span>
+              <span style={{ fontFamily: 'var(--font-mono)', fontWeight: 600, fontSize: 34, lineHeight: 1, letterSpacing: '-.03em', fontVariantNumeric: 'tabular-nums', color: on ? NAVY : CYAN_D }}>{dayNo}</span>
+              <span style={{ fontFamily: HEAD_FONT, fontWeight: 600, fontSize: 14, letterSpacing: '-.01em', color: on ? NAVY : INK_2 }}>{r.date}</span>
+              <span style={{ fontFamily: 'var(--font-mono)', fontWeight: 600, fontSize: 16, fontVariantNumeric: 'tabular-nums', color: on ? NAVY : INK }}>{r.km} <span style={{ fontFamily: HEAD_FONT, fontSize: 12, color: on ? 'rgba(28,36,44,.72)' : BRONZE_D }}>km</span></span>
+              {r.chargeMinutes > 0 && <span style={{ fontFamily: HEAD_FONT, fontWeight: 600, fontSize: 13, letterSpacing: '-.01em', color: on ? NAVY : CYAN_D }}>{plugged(r.chargeMinutes)}</span>}
+            </button>
+          );
+        })}
+      </div>
+    </div>
   );
 }
 
@@ -413,23 +533,6 @@ function DayList({ rows, activeKey, onSelect, onLatest, following }) {
   );
 }
 
-/* Two readouts in one Plate — same footprint as Metric, split by a hairline. */
-function SplitMetric({ label, a, b, sub }) {
-  return (
-    <Plate tone="raised" pad={26} style={{ gap: 18, alignContent: 'start', borderRadius: RR }}>
-      <BandHead>{label}</BandHead>
-      <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0,1fr) minmax(0,1fr)', gap: 20 }}>
-        {[a, b].map((m, i) => (
-          <div key={i} className="rtam-metric-row" style={{ display: 'flex', alignItems: 'center', columnGap: 14, rowGap: 8, flexWrap: 'wrap', paddingLeft: i ? 20 : 0, borderLeft: i ? '1px solid ' + HAIR : 'none' }}>
-            <StatReadout className="rtam-bonestat" value={m.value} unit={m.unit || ''} size={40} tone="accent" style={{ flex: '0 0 auto' }} />
-            <div style={{ fontFamily: HEAD_FONT, fontWeight: 600, flex: '1 1 80px', fontSize: 14, lineHeight: 1.45, letterSpacing: '-.01em', color: INK_2 }}>{m.label}</div>
-          </div>
-        ))}
-      </div>
-      {sub && <div style={{ fontFamily: HEAD_FONT, fontWeight: 600, fontSize: 14, lineHeight: 1.55, letterSpacing: '-.01em', color: INK_2 }}>{sub}</div>}
-    </Plate>
-  );
-}
 
 /* Dropdowns, built to behave like the driveprotected.com theme's accordions
    (its AccordionDetails): a hairline between rows, a + that turns to × when
@@ -517,4 +620,4 @@ function Dropdown({ title, meta, children }) {
   );
 }
 
-Object.assign(window, { Metric, SplitMetric, DistanceBars, LogRow, DayList, DayMap, BandHead, BandButton, bandNote: bandNote, Dropdowns, Dropdown });
+Object.assign(window, { DayStrip, Counter, Counters, CountUp, Metric, SplitMetric, DistanceBars, LogRow, DayList, DayMap, BandHead, BandButton, bandNote: bandNote, Dropdowns, Dropdown });

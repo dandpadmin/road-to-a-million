@@ -1,5 +1,5 @@
 const { Badge, Wordmark, Eyebrow, Plate, StatReadout, ProgressRule, Chip } = window.RoadToAMillionDesignSystem_6606d4;
-const { DayMap, DayList, EfficiencyScatter, ChargeTimes, ChargeCurve, NerdStat, FirmwareLog, RouteMap, BandHead, BandButton, bandNote, Dropdowns, Dropdown, ChargingByMonth, RecentCharges, OtherCosts, rtamMoney } = window;
+const { DayMap, DayList, EfficiencyScatter, ChargeTimes, ChargeCurve, NerdStat, FirmwareLog, RouteMap, BandHead, BandButton, bandNote, Dropdowns, Dropdown, CountUp, DayStrip, ChargingByMonth, RecentCharges, OtherCosts, rtamMoney } = window;
 const { useState, useEffect } = React;
 const FALLBACK = window.RTAM_DATA;
 const A = '../../assets/';
@@ -109,35 +109,34 @@ function App() {
           </div>
         </div>
 
-        {/* Lifetime charge count. The label sits on a Bone plate cut to the
-           figure's height; the network split runs underneath. */}
-        <div className="rtam-charge" style={{ display: 'grid', gap: 14, justifyItems: 'start' }}>
-          <div className="rtam-charge-l" style={{ display: 'flex', alignItems: 'stretch', gap: 16 }}>
-            <span className="rtam-charge-n" style={{ fontFamily: 'var(--font-mono)', fontWeight: 600, fontSize: 56, lineHeight: .74, paddingTop: 2, letterSpacing: '-.04em', color: '#F6F0E3', fontVariantNumeric: 'tabular-nums' }}>{D.chargeLifetime.toLocaleString()}</span>
-            <span className="rtam-charge-tag" style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', padding: '0 12px', background: '#F6F0E3', color: '#1C242C', borderRadius: 'var(--rtam-r)', fontFamily: '"Montserrat", "Arial", sans-serif', fontWeight: 600, fontSize: 18, lineHeight: 1.1, letterSpacing: '-.03em' }}>Charge Sessions<br />So Far</span>
-          </div>
+        {/* Lifetime charge count, as a theme number counter: the figure counts
+           up, its title sits under it, and the network split follows. */}
+        <div className="rtam-charge" style={{ display: 'grid', gap: 10, justifyItems: 'start' }}>
+          <span className="rtam-charge-n" style={{ fontFamily: 'var(--font-mono)', fontWeight: 600, fontSize: 'clamp(44px, 5vw, 60px)', lineHeight: 1, letterSpacing: '-.04em', color: '#F6F0E3', fontVariantNumeric: 'tabular-nums' }}><CountUp text={D.chargeLifetime.toLocaleString()} /></span>
+          <span style={{ fontFamily: '"Montserrat", "Arial", sans-serif', fontWeight: 600, fontSize: 'clamp(19px, 1.7vw, 23px)', lineHeight: 1.15, letterSpacing: '-.03em', color: '#F6F0E3' }}>Charge sessions so far</span>
           <div className="rtam-charge-split" style={{ fontFamily: '"Montserrat", "Arial", sans-serif', fontWeight: 600, display: 'flex', gap: 10, flexWrap: 'wrap', fontSize: 14, letterSpacing: '-.01em', color: 'rgba(246,240,227,.8)' }}>
-            <span>{D.chargeLifetimeSupercharger.toLocaleString()} Tesla Supercharger</span>
+            <span><span style={{ color: '#00B4D9' }}>{D.chargeLifetimeSupercharger.toLocaleString()}</span> Tesla Supercharger</span>
             <span style={{ color: 'rgba(246,240,227,.4)' }}>·</span>
-            <span>{D.chargeLifetimeOther.toLocaleString()} other networks</span>
+            <span><span style={{ color: '#A47D51' }}>{D.chargeLifetimeOther.toLocaleString()}</span> other networks</span>
           </div>
         </div>
 
           </div>
         </div>
 
-        <div className="rtam-metricgrid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(210px,1fr))', gap: 24 }}>
-          <Metric label="Latest Day" value={D.today.toLocaleString()} unit="KM" sub={<React.Fragment>Highest km day so far <span style={{ fontWeight: 700, color: '#F6F0E3' }}>{D.best.toLocaleString()} km</span> — Day {D.bestDay ?? D.day}</React.Fragment>} />
-          <Metric label="Daily Average" value={D.avgPerDay.toLocaleString()} unit="KM" sub={'Across ' + D.day + ' days'} />
-          <SplitMetric label="Latest Day Charge Sessions" a={{ value: D.chargeSupercharger, label: 'Tesla Supercharger' }} b={{ value: D.chargeOther, label: 'Other networks' }} />
+        <div className="rtam-counters">
+          <Metric label="Latest Day" value={D.today.toLocaleString()} unit="km" sub={<React.Fragment>Highest km day so far <span style={{ fontWeight: 700, color: '#F6F0E3' }}>{D.best.toLocaleString()} km</span> — Day {D.bestDay ?? D.day}</React.Fragment>} />
+          <Metric label="Daily Average" value={D.avgPerDay.toLocaleString()} unit="km" sub={'Across ' + D.day + ' days'} />
+          <SplitMetric label="On the latest day" a={{ value: D.chargeSupercharger, label: 'Supercharger sessions' }} b={{ value: D.chargeOther, label: 'Other network sessions' }} />
         </div>
 
-        <div className="rtam-mapgrid" style={{ display: 'grid', gridTemplateColumns: '320px minmax(0,1fr)', gap: 32, alignItems: 'stretch' }}>
-          {/* The log takes the map's height: it sits absolutely inside this
-              cell, so only the map sets the row height and the log scrolls. */}
-          <div className="rtam-daylist-wrap" style={{ position: 'relative', minHeight: 320 }}>
-          <DayList rows={D.log || []} activeKey={shownKey} onSelect={setSelected} onLatest={() => setSelected(null)} following={!selected} />
-          </div>
+        {/* Daily route, full width like Every Road So Far: the day strip picks
+            the day, the map below follows. */}
+        <div style={{ display: 'grid', gap: 18 }}>
+          <window.BandHead pad={0} inset={0} rule={false} right={selected
+            ? <BandButton onClick={() => setSelected(null)}>Back to latest day</BandButton>
+            : <span style={bandNote}>Showing the latest day</span>}>Daily Log</window.BandHead>
+          <DayStrip rows={D.log || []} activeKey={shownKey} onSelect={setSelected} />
           <DayMap map={shownMap} />
         </div>
 
@@ -161,10 +160,10 @@ function App() {
           <Dropdowns>
             {N && (
               <Dropdown title="Lifetime Numbers" meta={(N.energy.whPerKm || 0).toLocaleString() + ' Wh/km · ' + (N.autopilot.pct || 0) + '% Autopilot'}>
-                <div className="rtam-metricgrid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(200px,1fr))', gap: 20 }}>
-                  <NerdStat label="Lifetime Consumption" value={(N.energy.whPerKm || 0).toLocaleString()} unit="WH/KM" sub={(N.energy.rangeEst ? '≈ ' + N.energy.rangeEst.toLocaleString() + ' km of range at this rate' : (N.energy.kmPerKwh || 0) + ' km per kWh') + ' · median drive ' + (N.efficiency.median || 0) + ' Wh/km'} />
-                  <NerdStat label="Energy Used" value={(N.energy.used || 0).toLocaleString()} unit="KWH" sub={'Best drive ' + (N.efficiency.best || 0) + ' Wh/km'} />
-                  <NerdStat label="Energy Added" value={(N.energy.added || 0).toLocaleString()} unit="KWH" sub={N.energy.overhead !== null ? N.energy.overhead + '% lost to charging and conditioning' : 'Charging overhead pending'} />
+                <div className="rtam-counters">
+                  <NerdStat label="Lifetime Consumption" value={(N.energy.whPerKm || 0).toLocaleString()} unit="Wh/km" sub={(N.energy.rangeEst ? '≈ ' + N.energy.rangeEst.toLocaleString() + ' km of range at this rate' : (N.energy.kmPerKwh || 0) + ' km per kWh') + ' · median drive ' + (N.efficiency.median || 0) + ' Wh/km'} />
+                  <NerdStat label="Energy Used" value={(N.energy.used || 0).toLocaleString()} unit="kWh" sub={'Best drive ' + (N.efficiency.best || 0) + ' Wh/km'} />
+                  <NerdStat label="Energy Added" value={(N.energy.added || 0).toLocaleString()} unit="kWh" sub={N.energy.overhead !== null ? N.energy.overhead + '% lost to charging and conditioning' : 'Charging overhead pending'} />
                   <NerdStat label="Autopilot Share" value={(N.autopilot.pct || 0).toLocaleString()} unit="%" sub={(N.autopilot.km || 0).toLocaleString() + ' km of the total'} />
                   {N.battery && <NerdStat label="Battery Health" value={N.battery.healthPct !== null ? N.battery.healthPct.toLocaleString() : '—'} unit="%" sub={N.battery.rangeNow ? Math.round(N.battery.rangeNow).toLocaleString() + ' km at full charge' : 'Weekly reading'} />}
                 </div>
@@ -202,7 +201,7 @@ function App() {
             {C && (
               <Dropdown title="What It Costs" meta={rtamMoney(allTotal, false) + ' ' + C.currency + ' · $' + perKmAll.toFixed(3) + ' per km'}>
                 <span style={bandNote}>Every dollar, in {C.currency} · charging through {C.through}</span>
-                <div className="rtam-metricgrid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(200px,1fr))', gap: 20 }}>
+                <div className="rtam-counters">
                   <NerdStat label="Total Spent" value={rtamMoney(allTotal, false)} unit={C.currency} sub={'Charging plus ' + other.length + ' other cost' + (other.length === 1 ? '' : 's')} />
                   <NerdStat label="Cost Per KM" value={'$' + perKmAll.toFixed(3)} unit={C.currency} sub={'Across ' + C.km.toLocaleString() + ' km driven'} />
                   <NerdStat label="Charging" value={rtamMoney(C.cost, false)} unit={C.currency} sub={C.priced.toLocaleString() + ' paid sessions · $' + C.perKwh.toFixed(2) + ' per kWh'} />
