@@ -139,9 +139,12 @@ function App() {
             <span style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'flex-end', minHeight: 40 }}>{selected
             ? <BandButton onClick={() => setSelected(null)}>Back to latest day</BandButton>
             : <span style={bandNote}>Showing the latest day</span>}</span>}>Daily Log</window.BandHead>
-          <DayStrip rows={D.log || []} activeKey={shownKey} onSelect={setSelected} />
+          {/* Tabs and map touch: the selected tab opens into the map. */}
+          <div style={{ display: 'grid', gap: 0 }}>
+            <DayStrip rows={D.log || []} activeKey={shownKey} onSelect={setSelected} />
+            <DayMap map={shownMap} />
           </div>
-          <DayMap map={shownMap} titleTone="cream" />
+          </div>
         </div>
 
         {/* Colour change, not a box: Distance Per Day on a full-bleed bone band. */}

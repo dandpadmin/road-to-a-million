@@ -89,7 +89,7 @@ function BandButton({ active, onClick, href, children, tone }) {
     /* Half the page gap between the header photo and the first counters (48 -> 24, 34 -> 17 on phones). */
     '.rtam-under-hero{margin-top:-24px}@media (max-width:860px){.rtam-under-hero{margin-top:-17px}}',
     '.rtam-counters{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:clamp(28px,3.5vw,56px)}',
-    '@media (max-width:860px){.rtam-daymap-frame{margin:0 -18px}}',
+        '.rtam-daystrip::-webkit-scrollbar{display:none}',
     '.rtam-recordband{margin-bottom:-90px;padding-bottom:90px}@media (max-width:860px){.rtam-recordband{margin-bottom:-64px;padding-bottom:64px}}',
     /* Bone section: solid bone to the foot of the page, navy type. */
     '.rtam-bone{background:#F6F0E3;color:#1C242C}',
@@ -311,13 +311,14 @@ function plugged(m) {
    time either way. Positioned in percentages over the map box so it tracks the
    svg as the column resizes, and flipped away from whichever edge it is near
    so it never opens off-frame. */
-function StopPopup({ stop }) {
+function StopPopup({ stop, yFrac }) {
+  const sy = yFrac !== undefined ? yFrac : stop.y;
   const left = stop.x <= 0.18 ? '0%' : stop.x >= 0.82 ? '100%' : stop.x * 100 + '%';
   const shiftX = stop.x <= 0.18 ? '0' : stop.x >= 0.82 ? '-100%' : '-50%';
-  const below = stop.y < 0.38;
+  const below = sy < 0.38;
   const P = 18;
   return (
-    <div style={{ position: 'absolute', left, top: stop.y * 100 + '%', transform: 'translate(' + shiftX + ',' + (below ? 'calc(0% + 18px)' : 'calc(-100% - 18px)') + ')', zIndex: 3, pointerEvents: 'none', minWidth: 250, maxWidth: 340, padding: P, display: 'grid', gap: 14, background: NAVY, border: '1px solid ' + HAIR, borderRadius: RR, boxShadow: '0 12px 32px rgba(0,0,0,.5)', overflow: 'hidden' }}>
+    <div style={{ position: 'absolute', left, top: sy * 100 + '%', transform: 'translate(' + shiftX + ',' + (below ? 'calc(0% + 18px)' : 'calc(-100% - 18px)') + ')', zIndex: 3, pointerEvents: 'none', minWidth: 250, maxWidth: 340, padding: P, display: 'grid', gap: 14, background: NAVY, border: '1px solid ' + HAIR, borderRadius: RR, boxShadow: '0 12px 32px rgba(0,0,0,.5)', overflow: 'hidden' }}>
       <BandHead pad={P} size={18}>{stop.town}</BandHead>
       {stop.sessions.map((c, i) => (
         <div key={i} style={{ display: 'grid', gap: 5, paddingTop: i ? 12 : 0, borderTop: i ? '1px solid ' + HAIR_2 : 'none' }}>
@@ -334,16 +335,38 @@ function StopPopup({ stop }) {
   );
 }
 
+function refitDay(map, W0, H0, W, H) {
+  const P = (map.path || []).map(([x, y]) => [x * W0, y * H0]);
+  const S = (map.stops || []).map((s) => [s.x * W0, s.y * H0]);
+  const all = P.concat(S);
+  if (!all.length) return { ...map };
+  const xs = all.map((p) => p[0]), ys = all.map((p) => p[1]);
+  const minX = Math.min(...xs), maxX = Math.max(...xs), minY = Math.min(...ys), maxY = Math.max(...ys);
+  const r = Math.min(1, (W * 0.9) / Math.max(maxX - minX, 1), (H * 0.9) / Math.max(maxY - minY, 1));
+  const cx = (minX + maxX) / 2, cy = (minY + maxY) / 2;
+  const fx = (X) => (W / 2 + (X - cx) * r) / W, fy = (Y) => (H / 2 + (Y - cy) * r) / H;
+  return {
+    ...map,
+    path: P.map(([X, Y]) => [fx(X), fy(Y)]),
+    stops: (map.stops || []).map((s, i) => ({ ...s, x: fx(S[i][0]), y: fy(S[i][1]) })),
+    kmPerPx: map.kmPerPx ? map.kmPerPx / r : 0,
+  };
+}
+
 function DayMap({ map, right, tone, titleTone }) {
   const L = tone === 'light';
   const T1 = L ? NAVY : INK, T3 = L ? 'rgba(28,36,44,.64)' : INK_3, TC = L ? BRONZE_D : CYAN_D, RULE = L ? 'rgba(28,36,44,.45)' : 'rgba(246,240,227,.45)';
-  const W = 720, H = 460;
-  const pts = (map.path || []).map(([x, y]) => [x * W, y * H]);
+  /* The job lays each day out for a 720x460 map. This map is shorter
+     (720x288), so the day is refitted here: one scale on both axes, centred,
+     and never enlarged past its original size, so the scale bar stays honest. */
+  const src = React.useMemo(() => refitDay(map, 720, 460, 720, 288), [map]);
+  const W = 720, H = 288;
+  const pts = (src.path || []).map(([x, y]) => [x * W, y * H]);
   const plotted = pts.length > 1;
   const line = pts.map(p => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' ');
-  const stops = map.stops || [];
+  const stops = src.stops || [];
   const labels = layoutLabels(stops, W, H);
-  const kmPerPx = map.kmPerPx || 0;
+  const kmPerPx = src.kmPerPx || 0;
   let barKm = 0;
   if (kmPerPx > 0) { for (const n of SCALE_STEPS) { if (n / kmPerPx <= W * 0.34) barKm = n; } if (!barKm) barKm = SCALE_STEPS[0]; }
   const barPct = barKm ? (barKm / kmPerPx / W) * 100 : 0;
@@ -375,6 +398,31 @@ function DayMap({ map, right, tone, titleTone }) {
   React.useEffect(() => { setOpenStop(null); }, [map.key]);
   const charged = stops.filter((s) => (s.sessions || []).length);
   const active = charged.find((s) => s.x + ',' + s.y === openStop) || null;
+  /* On a phone the short map would be a strip, so it shows a taller window
+     (the old 720x460) with the route centred in it. */
+  const tall = renderedPx < 560;
+  const vbY = tall ? -(460 - H) / 2 : 0, vbH = tall ? 460 : H;
+  const VB = '0 ' + vbY + ' ' + W + ' ' + vbH;
+  /* Cut the map's top border under the selected day tab, so the tab opens
+     into the map. Measured against the strip, clipped to what's in view. */
+  const [gap, setGap] = React.useState(null);
+  React.useEffect(() => {
+    const frame = boxRef.current;
+    const strip = typeof document !== 'undefined' && document.querySelector('.rtam-daystrip');
+    if (!frame || !strip) return;
+    const measure = () => {
+      const card = strip.querySelector('[data-open="true"]');
+      if (!card) { setGap(null); return; }
+      const f = frame.getBoundingClientRect(), s = strip.getBoundingClientRect(), c = card.getBoundingClientRect();
+      const l = Math.max(c.left, s.left) + 2, rr = Math.min(c.right, s.right) - 2;
+      setGap(rr - l > 4 ? { left: l - f.left, width: rr - l } : null);
+    };
+    measure();
+    const t = setTimeout(measure, 450);
+    strip.addEventListener('scroll', measure, { passive: true });
+    window.addEventListener('resize', measure);
+    return () => { clearTimeout(t); strip.removeEventListener('scroll', measure); window.removeEventListener('resize', measure); };
+  }, [map.key, renderedPx]);
   /* "Day 7 · Sep 8" → "Day 7 Route · Sep 8". */
   const bits = String(map.label || '').split('·').map((s) => s.trim()).filter(Boolean);
   const title = bits.length > 1 ? bits[0] + ' Route · ' + bits.slice(1).join(' · ') : (bits[0] || 'Route');
@@ -382,13 +430,13 @@ function DayMap({ map, right, tone, titleTone }) {
     /* Full width and unboxed, framed like Every Road So Far (RouteMap.jsx):
        the map sits on the panel colour, edge to edge. */
     <section style={{ display: 'grid', gap: 14 }} aria-label={title}>
-      <BandHead pad={0} inset={0} rule={false} right={right} color={titleTone === 'cream' ? INK : L ? NAVY : undefined} weight={L || titleTone === 'cream' ? 700 : 600}>{title}</BandHead>
-      <div ref={boxRef} className="rtam-daymap-frame" style={{ position: 'relative', background: PANEL, border: plotted ? 'none' : '1px dashed ' + HAIR, overflow: 'visible' }} onClick={() => setOpenStop(null)}>
+      <div ref={boxRef} className="rtam-daymap-frame" style={{ position: 'relative', background: PANEL, border: '2px solid ' + (plotted ? CYAN_D : HAIR), borderRadius: 10, overflow: 'visible' }} onClick={() => setOpenStop(null)}>
+        {gap && <span aria-hidden="true" style={{ position: 'absolute', top: -2, left: gap.left - 2, width: gap.width, height: 2, background: PANEL, zIndex: 2 }}></span>}
         {/* aspect-ratio keeps the box at the viewBox's shape, so the equal-scale
             projection is not stretched by the column width. */}
-        <svg viewBox={'0 0 ' + W + ' ' + H} preserveAspectRatio="none" style={{ display: 'block', width: '100%', height: 'auto', aspectRatio: W + ' / ' + H, borderRadius: RR }}>
+        <svg viewBox={VB} preserveAspectRatio="none" style={{ display: 'block', width: '100%', height: 'auto', aspectRatio: W + ' / ' + vbH, borderRadius: 8 }}>
           <defs><pattern id="rtam-grid" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M48 0H0v48" fill="none" stroke={GRID} strokeWidth="1" /></pattern></defs>
-          <rect width={W} height={H} fill="url(#rtam-grid)" />
+          <rect x={0} y={vbY} width={W} height={vbH} fill="url(#rtam-grid)" />
           <polyline points={line} fill="none" stroke={CYAN_LINE} strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" />
           {stops.map((s, i) => (
             <g key={'m' + i}>
@@ -404,7 +452,7 @@ function DayMap({ map, right, tone, titleTone }) {
           ))}
         </svg>
         {charged.length > 0 && (
-          <svg viewBox={'0 0 ' + W + ' ' + H} preserveAspectRatio="none" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%' }}>
+          <svg viewBox={VB} preserveAspectRatio="none" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%' }}>
             {charged.map((s) => {
               const id = s.x + ',' + s.y;
               return (
@@ -416,7 +464,7 @@ function DayMap({ map, right, tone, titleTone }) {
             })}
           </svg>
         )}
-        {active && <StopPopup stop={active} />}
+        {active && <StopPopup stop={active} yFrac={(active.y * H - vbY) / vbH} />}
         {!plotted && <span style={{ fontFamily: HEAD_FONT, fontWeight: 600, position: 'absolute', left: 12, bottom: 10, fontSize: 13, letterSpacing: '-.01em', color: INK_4 }}>Awaiting the first closed day</span>}
       </div>
       <div style={{ fontFamily: HEAD_FONT, fontWeight: 600, display: 'flex', alignItems: 'flex-end', gap: 20, flexWrap: 'wrap', fontSize: 14, letterSpacing: '-.01em', color: T3 }}>
@@ -443,47 +491,46 @@ function DayMap({ map, right, tone, titleTone }) {
   );
 }
 
-/* The day picker above the daily map: a full-width, unboxed strip of day
-   cards that scrolls sideways, newest first. Picking a card moves the map;
-   the selected card is a solid cyan block. The strip scrolls only as far as
-   needed to keep the picked card in view. Days still inside the location
-   embargo show but can't be picked. */
-function DayStrip({ rows, activeKey, onSelect, tone }) {
-  /* tone="light": the strip sits on bone. Navy type and outlines, bronze day
-     numbers; the picked day stays a cyan block. */
-  const L = tone === 'light';
-  /* tone="copper": the cards sit on copper, so navy type, outlines and numbers. */
-  const C = tone === 'copper';
-  const D = L || C;
-  const INK = D ? NAVY : window.RTAM_INK.INK;
-  const INK_2 = D ? 'rgba(28,36,44,.8)' : window.RTAM_INK.INK_2;
-  const INK_3 = D ? 'rgba(28,36,44,.7)' : window.RTAM_INK.INK_3;
-  const HAIR = C ? 'rgba(28,36,44,.35)' : L ? 'rgba(28,36,44,.22)' : window.RTAM_INK.HAIR;
-  const CYAN_D = C ? NAVY : L ? BRONZE_D : window.RTAM_INK.CYAN_D;
+/* The day tabs above the daily map. */
+function DayStrip({ rows, activeKey, onSelect }) {
+  /* The day tabs sit directly on top of the daily map. The selected tab is
+     outlined in cyan, open at the bottom and filled with the map's own grid,
+     so it reads as part of the map (DayMap cuts its top border under it).
+     Picking a day scrolls just far enough to keep its tab in view. */
   const stripRef = React.useRef(null);
+  const [cell, setCell] = React.useState(48);
+  React.useEffect(() => {
+    const strip = stripRef.current;
+    if (!strip || typeof ResizeObserver === 'undefined') return;
+    /* The map's grid is 48 viewBox units on a 720-wide map; match it in px. */
+    const ro = new ResizeObserver(() => setCell((strip.clientWidth / 720) * 48));
+    ro.observe(strip);
+    return () => ro.disconnect();
+  }, []);
   React.useEffect(() => {
     const strip = stripRef.current;
     if (!strip || strip.scrollWidth <= strip.clientWidth) return;
     const card = strip.querySelector('[data-open="true"]');
     if (!card) return;
-    const sr = strip.getBoundingClientRect(), rr = card.getBoundingClientRect(), pad = 16;
+    const sr = strip.getBoundingClientRect(), rr = card.getBoundingClientRect(), pad = 2;
     let d = 0;
     if (rr.left < sr.left + pad) d = rr.left - sr.left - pad;
     else if (rr.right > sr.right - pad) d = rr.right - sr.right + pad;
     if (d) strip.scrollBy({ left: d, behavior: 'smooth' });
   }, [activeKey]);
   const open = rows.find((r) => r.key && r.key === activeKey) || null;
+  const gridFill = {
+    backgroundColor: PANEL,
+    backgroundImage: 'linear-gradient(' + GRID + ' 1px, transparent 1px), linear-gradient(90deg, ' + GRID + ' 1px, transparent 1px)',
+    backgroundSize: cell + 'px ' + cell + 'px',
+  };
   return (
     <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: 10, minWidth: 0 }}>
-      <div style={{ fontFamily: HEAD_FONT, fontWeight: 600, fontSize: 16, lineHeight: 1.45, letterSpacing: '-.01em', color: C ? NAVY : window.RTAM_INK.INK, minHeight: 23 }}>
+      <div style={{ fontFamily: HEAD_FONT, fontWeight: 600, fontSize: 16, lineHeight: 1.45, letterSpacing: '-.01em', color: INK, minHeight: 23 }}>
         {open ? (open.plotted ? routeLabel(open.from, open.to, open.province) : SOON) : 'Pick a day to see its route'}
-        {open && open.note && <span style={{ display: 'block', fontSize: 14, color: C ? 'rgba(28,36,44,.7)' : window.RTAM_INK.INK_3, marginTop: 4 }}>{open.note}</span>}
+        {open && open.note && <span style={{ display: 'block', fontSize: 14, color: INK_3, marginTop: 4 }}>{open.note}</span>}
       </div>
-      {/* On light tone the cards sit in a full-bleed band that fades from the
-          page navy to bone behind them; the heading above and the map below
-          stay on navy. */}
-      <div style={L ? { marginInline: 'calc(50% - 50vw)', paddingInline: 'calc(50vw - 50%)', paddingTop: 34, paddingBottom: 22, background: 'linear-gradient(180deg, #1C242C 0, #F6F0E3 34px, #F6F0E3 100%)' } : undefined}>
-      <div ref={stripRef} className="rtam-daystrip" style={{ display: 'flex', gap: 10, overflowX: 'auto', scrollbarWidth: 'thin', paddingBottom: 8, WebkitOverflowScrolling: 'touch', overscrollBehaviorX: 'contain' }}>
+      <div ref={stripRef} className="rtam-daystrip" style={{ display: 'flex', alignItems: 'flex-end', gap: 10, overflowX: 'auto', scrollbarWidth: 'none', WebkitOverflowScrolling: 'touch', overscrollBehaviorX: 'contain' }}>
         {rows.map((r, i) => {
           const can = !!(r.plotted && onSelect);
           const on = !!(r.key && r.key === activeKey);
@@ -491,16 +538,18 @@ function DayStrip({ rows, activeKey, onSelect, tone }) {
           return (
             <button key={r.key || i} type="button" disabled={!can} data-open={on ? 'true' : 'false'} onClick={can ? () => onSelect(r.key) : undefined}
               title={can ? 'Show this day on the map' : 'No route yet for this day'}
-              style={{ flex: '0 0 118px', display: 'grid', gap: 6, alignContent: 'start', textAlign: 'left', padding: '14px 14px 16px', borderRadius: 8, cursor: can ? 'pointer' : 'default', border: '1px solid ' + (on ? DAY_HL : HAIR), background: on ? DAY_HL : 'transparent', color: on ? NAVY : INK, opacity: can || on ? 1 : 0.55, fontFamily: 'inherit' }}>
-              <span style={{ fontFamily: HEAD_FONT, fontWeight: 600, fontSize: 13, letterSpacing: '-.01em', color: on ? 'rgba(28,36,44,.72)' : INK_3 }}>Day</span>
-              <span style={{ fontFamily: 'var(--font-mono)', fontWeight: 600, fontSize: 34, lineHeight: 1, letterSpacing: '-.03em', fontVariantNumeric: 'tabular-nums', color: on ? NAVY : CYAN_D }}>{dayNo}</span>
-              <span style={{ fontFamily: HEAD_FONT, fontWeight: 600, fontSize: 14, letterSpacing: '-.01em', color: on ? NAVY : INK_2 }}>{r.date}</span>
-              <span style={{ fontFamily: 'var(--font-mono)', fontWeight: 600, fontSize: 16, fontVariantNumeric: 'tabular-nums', color: on ? NAVY : INK }}>{r.km} <span style={{ fontFamily: HEAD_FONT, fontSize: 12, color: on ? 'rgba(28,36,44,.72)' : C ? 'rgba(28,36,44,.7)' : BRONZE_D }}>km</span></span>
-              {r.chargeMinutes > 0 && <span style={{ fontFamily: HEAD_FONT, fontWeight: 600, fontSize: 13, letterSpacing: '-.01em', color: on ? NAVY : CYAN_D }}>{plugged(r.chargeMinutes)}</span>}
+              style={{ flex: '0 0 118px', display: 'grid', gap: 6, alignContent: 'start', textAlign: 'left', cursor: can ? 'pointer' : 'default', color: INK, opacity: can || on ? 1 : 0.55, fontFamily: 'inherit',
+                ...(on
+                  ? { ...gridFill, padding: '14px 13px 28px', marginBottom: 0, border: '2px solid ' + CYAN_D, borderBottom: 'none', borderRadius: '10px 10px 0 0' }
+                  : { background: 'transparent', padding: '14px 14px 16px', marginBottom: 12, border: '1px solid ' + HAIR, borderRadius: 8 }) }}>
+              <span style={{ fontFamily: HEAD_FONT, fontWeight: 600, fontSize: 13, letterSpacing: '-.01em', color: INK_3 }}>Day</span>
+              <span style={{ fontFamily: 'var(--font-mono)', fontWeight: 600, fontSize: 34, lineHeight: 1, letterSpacing: '-.03em', fontVariantNumeric: 'tabular-nums', color: CYAN_D }}>{dayNo}</span>
+              <span style={{ fontFamily: HEAD_FONT, fontWeight: 600, fontSize: 14, letterSpacing: '-.01em', color: INK_2 }}>{r.date}</span>
+              <span style={{ fontFamily: 'var(--font-mono)', fontWeight: 600, fontSize: 16, fontVariantNumeric: 'tabular-nums', color: INK }}>{r.km} <span style={{ fontFamily: HEAD_FONT, fontSize: 12, color: BRONZE_D }}>km</span></span>
+              {r.chargeMinutes > 0 && <span style={{ fontFamily: HEAD_FONT, fontWeight: 600, fontSize: 13, letterSpacing: '-.01em', color: CYAN_D }}>{plugged(r.chargeMinutes)}</span>}
             </button>
           );
         })}
-      </div>
       </div>
     </div>
   );
