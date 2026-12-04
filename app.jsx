@@ -130,11 +130,10 @@ function App() {
           <SplitMetric label="On the latest day" a={{ value: D.chargeSupercharger, label: 'Supercharger sessions' }} b={{ value: D.chargeOther, label: 'Other network sessions' }} />
         </div>
 
-        {/* Daily Log: a full-bleed band, navy at the heading fading to copper,
-            ending just above the day's route title. The map and its info sit on
-            the page navy below it. */}
+        {/* Daily Log on the page navy; the day strip picks the day, the map below follows. */}
         <div style={{ display: 'grid', gap: 18 }}>
-          <div style={{ display: 'grid', gap: 2, marginInline: 'calc(50% - 50vw)', paddingInline: 'calc(50vw - 50%)', paddingTop: 28, paddingBottom: 26, background: 'linear-gradient(180deg, #1C242C 0%, #A47D51 100%)' }}>
+          {/* A thin rule separates the Daily Log from the counters above it. */}
+          <div style={{ display: 'grid', gap: 2, paddingTop: 28, borderTop: '1px solid rgba(246,240,227,.18)' }}>
           <window.BandHead pad={0} inset={0} rule={false} right={/* The note and the button share one fixed-height slot, so swapping
               them doesn't shift the page. */
             <span style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'flex-end', minHeight: 40 }}>{selected
