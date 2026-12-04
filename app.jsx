@@ -138,7 +138,7 @@ function App() {
             <span style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'flex-end', minHeight: 40 }}>{selected
             ? <BandButton onClick={() => setSelected(null)}>Back to latest day</BandButton>
             : <span style={bandNote}>Showing the latest day</span>}</span>}>Daily Log</window.BandHead>
-          <DayStrip tone="light" rows={D.log || []} activeKey={shownKey} onSelect={setSelected} />
+          <DayStrip rows={D.log || []} activeKey={shownKey} onSelect={setSelected} />
           <DayMap map={shownMap} />
         </div>
 
