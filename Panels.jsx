@@ -403,19 +403,17 @@ function DayMap({ map, right, tone, titleTone }) {
   const tall = renderedPx < 560;
   const vbY = tall ? -(460 - H) / 2 : 0, vbH = tall ? 460 : H;
   const VB = '0 ' + vbY + ' ' + W + ' ' + vbH;
-  /* Cut the map's top border under the selected day tab, so the tab opens
-     into the map. Measured against the strip, clipped to what's in view. */
-  const [gap, setGap] = React.useState(null);
+  /* Square the map's top corner on a side where the selected tab runs flush
+     with the end of the strip, so the tab's edge runs straight into the map's. */
+  const [flush, setFlush] = React.useState({ l: false, r: false });
   React.useEffect(() => {
-    const frame = boxRef.current;
     const strip = typeof document !== 'undefined' && document.querySelector('.rtam-daystrip');
-    if (!frame || !strip) return;
+    if (!strip) return;
     const measure = () => {
       const card = strip.querySelector('[data-open="true"]');
-      if (!card) { setGap(null); return; }
-      const f = frame.getBoundingClientRect(), s = strip.getBoundingClientRect(), c = card.getBoundingClientRect();
-      const l = Math.max(c.left, s.left) + 2, rr = Math.min(c.right, s.right) - 2;
-      setGap(rr - l > 4 ? { left: l - f.left, width: rr - l } : null);
+      const s = strip.getBoundingClientRect(), c = card && card.getBoundingClientRect();
+      const l = !!c && c.left - s.left < 12, r = !!c && s.right - c.right < 12;
+      setFlush((f) => (f.l === l && f.r === r ? f : { l, r }));
     };
     measure();
     const t = setTimeout(measure, 450);
@@ -430,8 +428,7 @@ function DayMap({ map, right, tone, titleTone }) {
     /* Full width and unboxed, framed like Every Road So Far (RouteMap.jsx):
        the map sits on the panel colour, edge to edge. */
     <section style={{ display: 'grid', gap: 14 }} aria-label={title}>
-      <div ref={boxRef} className="rtam-daymap-frame" style={{ position: 'relative', background: PANEL, border: '2px solid ' + (plotted ? CYAN_D : HAIR), borderRadius: 10, overflow: 'visible' }} onClick={() => setOpenStop(null)}>
-        {gap && <span aria-hidden="true" style={{ position: 'absolute', top: -2, left: gap.left - 2, width: gap.width, height: 2, background: PANEL, zIndex: 2 }}></span>}
+      <div ref={boxRef} className="rtam-daymap-frame" style={{ position: 'relative', zIndex: 1, marginTop: -2, background: PANEL, border: '2px solid ' + (plotted ? CYAN_D : HAIR), borderRadius: (flush.l ? 0 : 10) + 'px ' + (flush.r ? 0 : 10) + 'px 10px 10px', overflow: 'visible' }} onClick={() => setOpenStop(null)}>
         {/* aspect-ratio keeps the box at the viewBox's shape, so the equal-scale
             projection is not stretched by the column width. */}
         <svg viewBox={VB} preserveAspectRatio="none" style={{ display: 'block', width: '100%', height: 'auto', aspectRatio: W + ' / ' + vbH, borderRadius: 8 }}>
@@ -493,37 +490,43 @@ function DayMap({ map, right, tone, titleTone }) {
 
 /* The day tabs above the daily map. */
 function DayStrip({ rows, activeKey, onSelect }) {
-  /* The day tabs sit directly on top of the daily map. The selected tab is
-     outlined in cyan, open at the bottom and filled with the map's own grid,
-     so it reads as part of the map (DayMap cuts its top border under it).
-     Picking a day scrolls just far enough to keep its tab in view. */
+  /* The day tabs sit directly on the daily map. The selected tab is a solid
+     cyan tab: its bottom is open onto the map's cyan outline and curves out
+     into it like a browser tab (the "neck" below the tab, with page-coloured
+     fillets either side). At either end of the strip the tab runs straight
+     down into the map's side instead (DayMap squares that corner). Picking a
+     day scrolls just far enough to keep its tab in view. */
   const stripRef = React.useRef(null);
-  const [cell, setCell] = React.useState(48);
+  const [edge, setEdge] = React.useState({ l: false, r: false });
   React.useEffect(() => {
     const strip = stripRef.current;
-    if (!strip || typeof ResizeObserver === 'undefined') return;
-    /* The map's grid is 48 viewBox units on a 720-wide map; match it in px. */
-    const ro = new ResizeObserver(() => setCell((strip.clientWidth / 720) * 48));
-    ro.observe(strip);
-    return () => ro.disconnect();
-  }, []);
+    if (!strip) return;
+    const measure = () => {
+      const card = strip.querySelector('[data-open="true"]');
+      if (!card) return;
+      const s = strip.getBoundingClientRect(), c = card.getBoundingClientRect();
+      const l = c.left - s.left < 12, r = s.right - c.right < 12;
+      setEdge((e) => (e.l === l && e.r === r ? e : { l, r }));
+    };
+    measure();
+    strip.addEventListener('scroll', measure, { passive: true });
+    window.addEventListener('resize', measure);
+    const t = setTimeout(measure, 450);
+    return () => { clearTimeout(t); strip.removeEventListener('scroll', measure); window.removeEventListener('resize', measure); };
+  }, [activeKey]);
   React.useEffect(() => {
     const strip = stripRef.current;
     if (!strip || strip.scrollWidth <= strip.clientWidth) return;
     const card = strip.querySelector('[data-open="true"]');
     if (!card) return;
-    const sr = strip.getBoundingClientRect(), rr = card.getBoundingClientRect(), pad = 2;
+    const sr = strip.getBoundingClientRect(), rr = card.getBoundingClientRect(), pad = 12;
     let d = 0;
-    if (rr.left < sr.left + pad) d = rr.left - sr.left - pad;
+    if (rr.left < sr.left + pad) d = rr.left - sr.left - pad; // the browser stops at the start, so the first tab ends flush
     else if (rr.right > sr.right - pad) d = rr.right - sr.right + pad;
     if (d) strip.scrollBy({ left: d, behavior: 'smooth' });
   }, [activeKey]);
   const open = rows.find((r) => r.key && r.key === activeKey) || null;
-  const gridFill = {
-    backgroundColor: PANEL,
-    backgroundImage: 'linear-gradient(' + GRID + ' 1px, transparent 1px), linear-gradient(90deg, ' + GRID + ' 1px, transparent 1px)',
-    backgroundSize: cell + 'px ' + cell + 'px',
-  };
+  const FILL = DAY_HL, PAGE = NAVY, R = 10;
   return (
     <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: 10, minWidth: 0 }}>
       <div style={{ fontFamily: HEAD_FONT, fontWeight: 600, fontSize: 16, lineHeight: 1.45, letterSpacing: '-.01em', color: INK, minHeight: 23 }}>
@@ -535,18 +538,29 @@ function DayStrip({ rows, activeKey, onSelect }) {
           const can = !!(r.plotted && onSelect);
           const on = !!(r.key && r.key === activeKey);
           const dayNo = String(r.day || '').replace(/^\s*day\s*/i, '');
+          const dim = on ? 'rgba(28,36,44,.72)' : INK_3;
           return (
             <button key={r.key || i} type="button" disabled={!can} data-open={on ? 'true' : 'false'} onClick={can ? () => onSelect(r.key) : undefined}
               title={can ? 'Show this day on the map' : 'No route yet for this day'}
-              style={{ flex: '0 0 118px', display: 'grid', gap: 6, alignContent: 'start', textAlign: 'left', cursor: can ? 'pointer' : 'default', color: INK, opacity: can || on ? 1 : 0.55, fontFamily: 'inherit',
+              style={{ position: 'relative', flex: '0 0 112px', display: 'grid', gap: 3, alignContent: 'start', textAlign: 'left', cursor: can ? 'pointer' : 'default', opacity: can || on ? 1 : 0.55, fontFamily: 'inherit', padding: '10px 12px 9px', marginBottom: R, color: on ? NAVY : INK,
                 ...(on
-                  ? { ...gridFill, padding: '14px 13px 28px', marginBottom: 0, border: '2px solid ' + CYAN_D, borderBottom: 'none', borderRadius: '10px 10px 0 0' }
-                  : { background: 'transparent', padding: '14px 14px 16px', marginBottom: 12, border: '1px solid ' + HAIR, borderRadius: 8 }) }}>
-              <span style={{ fontFamily: HEAD_FONT, fontWeight: 600, fontSize: 13, letterSpacing: '-.01em', color: INK_3 }}>Day</span>
-              <span style={{ fontFamily: 'var(--font-mono)', fontWeight: 600, fontSize: 34, lineHeight: 1, letterSpacing: '-.03em', fontVariantNumeric: 'tabular-nums', color: CYAN_D }}>{dayNo}</span>
-              <span style={{ fontFamily: HEAD_FONT, fontWeight: 600, fontSize: 14, letterSpacing: '-.01em', color: INK_2 }}>{r.date}</span>
-              <span style={{ fontFamily: 'var(--font-mono)', fontWeight: 600, fontSize: 16, fontVariantNumeric: 'tabular-nums', color: INK }}>{r.km} <span style={{ fontFamily: HEAD_FONT, fontSize: 12, color: BRONZE_D }}>km</span></span>
-              {r.chargeMinutes > 0 && <span style={{ fontFamily: HEAD_FONT, fontWeight: 600, fontSize: 13, letterSpacing: '-.01em', color: CYAN_D }}>{plugged(r.chargeMinutes)}</span>}
+                  ? { background: FILL, border: '2px solid ' + FILL, borderBottom: 0, borderRadius: R + 'px ' + R + 'px 0 0' }
+                  : { background: 'transparent', border: '1px solid ' + HAIR, borderRadius: 8 }) }}>
+              <span style={{ display: 'flex', alignItems: 'baseline', gap: 7 }}>
+                <span style={{ fontFamily: HEAD_FONT, fontWeight: 600, fontSize: 13, letterSpacing: '-.01em', color: dim }}>Day</span>
+                <span style={{ fontFamily: 'var(--font-mono)', fontWeight: 600, fontSize: 28, lineHeight: 1, letterSpacing: '-.03em', fontVariantNumeric: 'tabular-nums', color: on ? NAVY : CYAN_D }}>{dayNo}</span>
+              </span>
+              <span style={{ fontFamily: HEAD_FONT, fontWeight: 600, fontSize: 14, letterSpacing: '-.01em', color: on ? NAVY : INK_2 }}>{r.date}</span>
+              <span style={{ fontFamily: 'var(--font-mono)', fontWeight: 600, fontSize: 15, fontVariantNumeric: 'tabular-nums', color: on ? NAVY : INK }}>{r.km} <span style={{ fontFamily: HEAD_FONT, fontSize: 12, color: on ? dim : BRONZE_D }}>km</span></span>
+              {r.chargeMinutes > 0 && <span style={{ fontFamily: HEAD_FONT, fontWeight: 600, fontSize: 13, letterSpacing: '-.01em', color: on ? NAVY : CYAN_D }}>{plugged(r.chargeMinutes)}</span>}
+              {on && (
+                /* The neck: fills the space down to the map's outline and flares
+                   out into it. Fillets are page-coloured quarter circles. */
+                <span aria-hidden="true" style={{ position: 'absolute', top: '100%', height: R, left: edge.l ? -2 : -2 - R, right: edge.r ? -2 : -2 - R, background: FILL, pointerEvents: 'none' }}>
+                  {!edge.l && <span style={{ position: 'absolute', left: 0, top: 0, width: R, height: R, background: PAGE, borderBottomRightRadius: R }}></span>}
+                  {!edge.r && <span style={{ position: 'absolute', right: 0, top: 0, width: R, height: R, background: PAGE, borderBottomLeftRadius: R }}></span>}
+                </span>
+              )}
             </button>
           );
         })}
