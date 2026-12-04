@@ -220,7 +220,7 @@ function App() {
                   <ChargingByMonth data={C} head="Charging by Month" />
                   <RecentCharges data={C} head="Latest Charges" headRight={<span style={{ ...bandNote, color: 'rgba(28,36,44,.64)' }}>At least a day old</span>} />
                 </div>
-                <span style={{ fontFamily: '"Montserrat", "Arial", sans-serif', fontWeight: 600, fontSize: 14, lineHeight: 1.6, letterSpacing: '-.01em', color: 'rgba(28,36,44,.64)' }}>{C.other.toLocaleString()} of {C.sessions.toLocaleString()} sessions were on other networks or at destinations, where the car reports no price. Paid ones are added by hand under maintenance, repairs and other costs.</span>
+                <span style={{ fontFamily: '"Montserrat", "Arial", sans-serif', fontWeight: 600, fontSize: 14, lineHeight: 1.6, letterSpacing: '-.01em', color: 'rgba(28,36,44,.64)' }}>{C.usd > 0 ? 'US charges (US$' + C.usd.toLocaleString('en-CA', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' so far) are converted to CAD at the Bank of Canada rate for the day; the latest charges list shows what was billed. ' : ''}{C.other.toLocaleString()} of {C.sessions.toLocaleString()} sessions were on other networks or at destinations, where the car reports no price. Paid ones are added by hand under maintenance, repairs and other costs.</span>
               </Dropdown>
             )}
 

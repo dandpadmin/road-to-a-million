@@ -82,6 +82,10 @@ timing is ever needed, trigger `workflow_dispatch` from an outside scheduler ins
 - Costs are public, as promised in the first video. `chargingSummary()` in `tessie.js` totals
   charging from the whole ledger (so totals never drop off as the Tessie window moves on) and the
   job writes it to `odometer.json` as `charging`. It runs a day behind, like the ledger.
+- Tessie's `cost` has no currency. Charges in a US state are taken as US dollars and converted
+  to CAD at the Bank of Canada daily rate for that date (`ledger/fx-usdcad.json`, filled in by
+  the job); Canadian charges are already CAD. This is an assumption until checked against the
+  Tesla app. The latest-charges table shows what was billed (US$ for US charges).
 - Tessie prices Supercharger sessions only. Other networks and destination chargers arrive with
   no cost; paid ones go in `costs.json` under "Charging (other networks)".
 - The page adds `costs.json` to charging for the totals in "What It Costs".

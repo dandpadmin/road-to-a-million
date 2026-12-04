@@ -12,7 +12,7 @@
 async function main() {
   const { writeFile, readFile, mkdir } = await import('node:fs/promises');
   const { readdir } = await import('node:fs/promises');
-  const { shape, chargingSummary, archiveByMonth, ledgerRows, ledgerMonth, ROUTE_START, ROUTE_VERSION, routeCutoff, routeFold, routePublic, routeMapPublic, dayWindow, dayDriveSpans, dayTrackCells, TRACK_GRID } = await import('../tessie.js');
+  const { shape, chargingSummary, usdDaysNeeded, archiveByMonth, ledgerRows, ledgerMonth, ROUTE_START, ROUTE_VERSION, routeCutoff, routeFold, routePublic, routeMapPublic, dayWindow, dayDriveSpans, dayTrackCells, TRACK_GRID } = await import('../tessie.js');
 
   const TOKEN = process.env.TESSIE_TOKEN;
   const VIN = process.env.TESSIE_VIN;
@@ -228,8 +228,34 @@ async function main() {
     ledger,
     dayPaths,
   });
-  /* Lifetime charging spend from the ledger (past the location embargo). */
-  snapshot.charging = chargingSummary(ledger);
+  /* US charges are converted to CAD at the Bank of Canada daily rate. Rates are
+     kept in ledger/fx-usdcad.json and only missing ones are fetched; if the Bank
+     can't be reached the run carries on with the rates it has. Not Tessie, so it
+     doesn't go through get(). */
+  const FX_FILE = `${LEDGER_DIR}/fx-usdcad.json`;
+  let fx = {};
+  try { fx = JSON.parse(await readFile(FX_FILE, 'utf8')); } catch (e) { /* first run */ }
+  const need = usdDaysNeeded(ledger).filter((d) => !fx[d]);
+  if (need.length) {
+    const start = need[0], end = new Date().toISOString().slice(0, 10);
+    try {
+      const r = await fetch(`https://www.bankofcanada.ca/valet/observations/FXUSDCAD/json?start_date=${start}&end_date=${end}`);
+      if (!r.ok) throw new Error(r.status + ' ' + r.statusText);
+      const body = await r.json();
+      let added = 0;
+      for (const o of body.observations || []) {
+        const v = Number(o.FXUSDCAD && o.FXUSDCAD.v);
+        if (o.d && v > 0 && !fx[o.d]) { fx[o.d] = v; added += 1; }
+      }
+      if (added) {
+        fx = Object.fromEntries(Object.entries(fx).sort(([a], [b]) => a.localeCompare(b)));
+        await writeFile(FX_FILE, JSON.stringify(fx) + '\n');
+        console.log(`fx: added ${added} USD/CAD rates`);
+      }
+    } catch (e) { console.warn('fx: Bank of Canada rates unavailable, using stored rates:', e.message); }
+  }
+  /* Lifetime charging spend from the ledger (past the location embargo), in CAD. */
+  snapshot.charging = chargingSummary(ledger, 12, fx);
 
   await writeFile(OUT, JSON.stringify(snapshot, null, 2));
   await writeFile(HIST, JSON.stringify(history, null, 2));

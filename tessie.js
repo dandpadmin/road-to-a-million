@@ -1021,14 +1021,45 @@ export function ledgerMonth(row) { return (dayKey(row.s) || '0000-00').slice(0, 
    behind and every town in `recent` is at least LOCATION_EMBARGO_HOURS old.
    Tessie reports a cost for Tesla Supercharger sessions; other networks come
    through with none, and anything paid there belongs in costs.json. */
-export function chargingSummary(ledger, recentCount = 12) {
+/* Charge currency. Tessie's `cost` carries no currency. Tesla bills in the
+   currency of the country charged in, so a charge in a US state is taken to be
+   US dollars and one in a province to be Canadian dollars (assumed, Dec 2026;
+   Dan to confirm against the Tesla app). US amounts are converted to CAD at the
+   Bank of Canada daily rate for the charge's date (job/fetch-snapshot.mjs keeps
+   ledger/fx-usdcad.json). */
+const CA_PROVS = new Set(['British Columbia', 'Alberta', 'Saskatchewan', 'Manitoba', 'Ontario', 'Quebec', 'New Brunswick', 'Nova Scotia', 'Prince Edward Island', 'Newfoundland and Labrador', 'Yukon', 'Northwest Territories', 'Nunavut']);
+export function chargeCurrency(c) { return !c.prov || CA_PROVS.has(c.prov) ? 'CAD' : 'USD'; }
+/* The rate for a day: that day's, else the closest earlier business day, else the earliest known. */
+function fxFor(fx, day) {
+  if (!fx || !day) return null;
+  if (fx[day]) return fx[day];
+  const days = Object.keys(fx).sort();
+  if (!days.length) return null;
+  let best = null;
+  for (const d of days) { if (d <= day) best = d; else break; }
+  return fx[best || days[0]] || null;
+}
+export function usdDaysNeeded(ledger) {
+  return [...new Set(((ledger && ledger.charges) || []).filter((c) => c.cost > 0 && chargeCurrency(c) === 'USD').map((c) => dayKey(c.s)).filter(Boolean))].sort();
+}
+
+export function chargingSummary(ledger, recentCount = 12, fx = null) {
   const charges = ((ledger && ledger.charges) || []).slice().sort((a, b) => a.s - b.s);
   const km = ((ledger && ledger.drives) || []).reduce((t, d) => t + (d.km || 0), 0);
-  let cost = 0, priced = 0, kwh = 0, pricedKwh = 0, sc = 0;
+  let cost = 0, priced = 0, kwh = 0, pricedKwh = 0, sc = 0, usd = 0, usdUnconverted = 0;
+  /* A charge's cost in CAD, or null when it is US dollars with no rate known. */
+  const toCad = (c) => {
+    if (!(c.cost > 0)) return 0;
+    if (chargeCurrency(c) === 'CAD') return c.cost;
+    const r = fxFor(fx, dayKey(c.s));
+    return r ? c.cost * r : null;
+  };
   const months = new Map();
   for (const c of charges) {
     const add = c.kwh > 0 ? c.kwh : 0;
-    const money = c.cost > 0 ? c.cost : 0;
+    const cad = toCad(c);
+    if (c.cost > 0 && chargeCurrency(c) === 'USD') { usd += c.cost; if (cad === null) usdUnconverted += c.cost; }
+    const money = cad || 0;
     kwh += add;
     if (c.sc) sc += 1;
     if (money) { cost += money; priced += 1; pricedKwh += add; }
@@ -1050,11 +1081,15 @@ export function chargingSummary(ledger, recentCount = 12) {
     km: Math.round(km),
     perKm: km > 0 ? Number((cost / km).toFixed(3)) : 0,
     currency: 'CAD',
+    usd: r2(usd),
+    usdUnconverted: r2(usdUnconverted),
     byMonth: [...months.values()].map((m) => ({ ...m, kwh: Math.round(m.kwh), cost: r2(m.cost) })),
     recent: charges.slice(-recentCount).reverse().map((c) => ({
       date: dayKey(c.s), town: c.town || null, prov: c.prov || null,
       kwh: c.kwh > 0 ? Number(c.kwh.toFixed(1)) : null,
       cost: c.cost > 0 ? r2(c.cost) : null,
+      currency: chargeCurrency(c),
+      costCad: c.cost > 0 && toCad(c) !== null ? r2(toCad(c)) : null,
       network: c.sc ? 'Supercharger' : 'Other',
     })),
   };

@@ -458,7 +458,7 @@ function RecentCharges({ data, head, headRight }) {
     { label: 'Where', wrap: true, dim: true, get: (r) => [r.town, r.prov].filter(Boolean).join(', ') || '—' },
     { label: 'Network', dim: true, get: (r) => r.network },
     { label: 'kWh', num: true, get: (r) => r.kwh === null ? '—' : r.kwh.toLocaleString() },
-    { label: 'Cost', num: true, get: (r) => money(r.cost) },
+    { label: 'Cost', num: true, get: (r) => r.cost === null ? '—' : (r.currency === 'USD' ? 'US' : '') + money(r.cost) },
   ]} />;
 }
 
