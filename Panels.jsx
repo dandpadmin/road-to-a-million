@@ -79,6 +79,7 @@ function BandButton({ active, onClick, href, children }) {
   st.textContent = [
     '.rtam-counters{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:clamp(28px,3.5vw,56px)}',
     '@media (max-width:860px){.rtam-daymap-frame{margin:0 -18px}}',
+    '.rtam-recordband{margin-bottom:-90px;padding-bottom:90px}@media (max-width:860px){.rtam-recordband{margin-bottom:-64px;padding-bottom:64px}}',
     '@media (max-width:860px){.rtam-counters{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:18px;gap:28px;margin:0 -18px;padding:0 18px 6px;scrollbar-width:none}.rtam-counters::-webkit-scrollbar{display:none}.rtam-counters>*{flex:0 0 72%;scroll-snap-align:start}}',
   ].join('');
   document.head.appendChild(st);
@@ -557,7 +558,7 @@ function DayList({ rows, activeKey, onSelect, onLatest, following }) {
     '.rtam-dd>summary::-webkit-details-marker{display:none}',
     '.rtam-dd-title{font-family:' + HEAD_FONT + ';font-weight:600;font-size:clamp(18px,1.9vw,22px);line-height:1.2;letter-spacing:-.03em;color:' + INK + ';transition:color .2s}',
     '.rtam-dd-meta{font-family:' + HEAD_FONT + ';font-weight:600;font-size:14px;letter-spacing:-.01em;color:' + INK_3 + ';text-align:right}',
-    '.rtam-dd-icon{flex:0 0 auto;width:14px;height:14px;color:' + BRONZE_D + ';transition:transform .3s ease}',
+    '.rtam-dd-icon{flex:0 0 auto;width:14px;height:14px;color:' + INK + ';transition:transform .3s ease}',
     '.rtam-dd[data-open="true"] .rtam-dd-icon{transform:rotate(45deg)}',
     '.rtam-dd>summary:hover .rtam-dd-title,.rtam-dd>summary:focus-visible .rtam-dd-title{color:' + CYAN + '}',
     '.rtam-dd>summary:focus-visible{box-shadow:0 0 0 2px ' + CYAN + ';border-radius:4px}',

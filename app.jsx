@@ -147,19 +147,18 @@ function App() {
             <BandButton href="archive.html">Archive</BandButton>
           </React.Fragment>} />
 
-        {/* Colour change, not a box: a full-bleed copper band behind Every Road
-            So Far, easing back to the page navy before The Full Record. */}
         {RouteMap && (
-          <div className="rtam-copperband" style={{ marginInline: 'calc(50% - 50vw)', paddingInline: 'calc(50vw - 50%)', paddingBlock: '56px 64px', background: 'linear-gradient(180deg, #B08A5C 0%, #A47D51 55%, #94703F 100%)' }}>
-            <RouteMap onCopper data={route} base={base} head="Every Road So Far" headRight={<span style={{ ...bandNote, color: 'rgba(28,36,44,.75)' }}>Since Day 1 · a glow means driven more than once</span>} />
-          </div>
+          <RouteMap data={route} base={base} head="Every Road So Far" headRight={<span style={bandNote}>Since Day 1 · a glow means driven more than once</span>} />
         )}
 
         {/* Everything below the big map sits in dropdowns, closed on arrival,
             so the page stays short and new sections can be added without
             making it longer to scroll. Same look and motion as the theme's
             accordions (Dropdown in Panels.jsx). */}
-        <div style={{ display: 'grid', gap: 18 }}>
+        {/* Colour change, not a box: a full-bleed band from The Full Record to
+            the foot of the page, navy at the top deepening to copper. The copper
+            stays deep enough for cream text and the charts to read on it. */}
+        <div className="rtam-recordband" style={{ display: 'grid', gap: 18, marginInline: 'calc(50% - 50vw)', paddingInline: 'calc(50vw - 50%)', paddingTop: 8, background: 'linear-gradient(180deg, rgba(28,36,44,0) 0%, #1C242C 4%, #3A3630 38%, #6B5034 78%, #7E5D38 100%)' }}>
           <span style={{ fontFamily: '"Montserrat", "Arial", sans-serif', fontWeight: 600, fontSize: 28, lineHeight: 1.1, letterSpacing: '-.03em', color: '#00B4D9' }}>The Full Record</span>
           <Dropdowns>
             {N && (
