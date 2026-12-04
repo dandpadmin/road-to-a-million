@@ -140,12 +140,14 @@ function App() {
           <DayMap map={shownMap} />
         </div>
 
-        <DistanceBars days={barDays} activeKey={shownKey} onSelect={setSelected} head="Distance Per Day" headRight={
-          <React.Fragment>
-            {['8 days', '30 days'].map(r => <BandButton key={r} active={range === r} onClick={() => setRange(r)}>{r}</BandButton>)}
-            <span style={{ width: 1, height: 16, background: 'rgba(28,36,44,.35)', margin: '0 2px' }}></span>
-            <BandButton href="archive.html">Archive</BandButton>
-          </React.Fragment>} />
+        {/* Colour change, not a box: Distance Per Day on a full-bleed bone band. */}
+        <div className="rtam-boneband" style={{ marginInline: 'calc(50% - 50vw)', paddingInline: 'calc(50vw - 50%)', paddingBlock: 44, background: '#F6F0E3' }}>
+          <DistanceBars tone="light" days={barDays} activeKey={shownKey} onSelect={setSelected} head="Distance Per Day" headRight={
+            <React.Fragment>
+              {['8 days', '30 days'].map(r => <BandButton tone="light" key={r} active={range === r} onClick={() => setRange(r)}>{r}</BandButton>)}
+              <BandButton tone="light" href="archive.html">Archive</BandButton>
+            </React.Fragment>} />
+        </div>
 
         {RouteMap && (
           <RouteMap data={route} base={base} head="Every Road So Far" headRight={<span style={bandNote}>Since Day 1 · a glow means driven more than once</span>} />

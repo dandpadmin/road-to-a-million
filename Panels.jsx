@@ -60,10 +60,11 @@ function BandHead({ children, right, pad = 26, inset, size = 18, rule = true, co
 }
 /* Caption and control styles for use in a header row. */
 const bandNote = { fontFamily: HEAD_FONT, fontWeight: 600, fontSize: 14, letterSpacing: '-.01em', color: 'rgba(246,240,227,.6)' };
-function BandButton({ active, onClick, href, children }) {
+function BandButton({ active, onClick, href, children, tone }) {
+  const L = tone === 'light';
   /* Round pill, as the driveprotected.com theme's tab and secondary buttons:
      filled Bone when selected, a 2px outline otherwise, sentence case. */
-  const st = { display: 'inline-flex', alignItems: 'center', padding: '8px 16px', cursor: 'pointer', borderRadius: 999, background: active ? INK : 'transparent', color: active ? NAVY : INK, border: '2px solid ' + (active ? INK : 'rgba(246,240,227,.28)'), fontFamily: HEAD_FONT, fontWeight: 600, fontSize: 14, letterSpacing: '-.01em', textDecoration: 'none', lineHeight: 1.2, whiteSpace: 'nowrap' };
+  const st = { display: 'inline-flex', alignItems: 'center', padding: '8px 16px', cursor: 'pointer', borderRadius: 999, background: active ? (L ? NAVY : INK) : 'transparent', color: active ? (L ? INK : NAVY) : (L ? NAVY : INK), border: '2px solid ' + (active ? (L ? NAVY : INK) : (L ? 'rgba(28,36,44,.22)' : 'rgba(246,240,227,.28)')), ['--pill-hover']: L ? NAVY : undefined, fontFamily: HEAD_FONT, fontWeight: 600, fontSize: 14, letterSpacing: '-.01em', textDecoration: 'none', lineHeight: 1.2, whiteSpace: 'nowrap' };
   return href ? <a href={href} className="rtam-pill" style={st}>{children}</a> : <button type="button" onClick={onClick} className="rtam-pill" aria-pressed={active ? 'true' : 'false'} style={st}>{children}</button>;
 }
 
@@ -166,24 +167,26 @@ function SplitMetric({ label, a, b }) {
 
 /* Sparkline of the last N days' distance, on bone. Bars are selectable when the
    day has a route to show. */
-function DistanceBars({ days, activeKey, onSelect, head, headRight }) {
+function DistanceBars({ days, activeKey, onSelect, head, headRight, tone }) {
   const max = Math.max(...days.map(d => d.km));
+  /* tone="light" for a bone band: navy rules and labels, bronze peak, navy bars. */
+  const L = tone === 'light';
   return (
     <Plate tone="raised" pad={24} style={{ gap: 12, borderRadius: RR }}>
-      {head && <BandHead pad={0} inset={0} right={headRight} rule={false}>{head}</BandHead>}
-      <div style={{ display: 'flex', alignItems: 'flex-end', gap: 6, height: 96, marginTop: head ? 12 : 0, borderBottom: '1px solid ' + HAIR }}>
+      {head && <BandHead pad={0} inset={0} right={headRight} rule={false} color={L ? NAVY : undefined}>{head}</BandHead>}
+      <div style={{ display: 'flex', alignItems: 'flex-end', gap: 6, height: 96, marginTop: head ? 12 : 0, borderBottom: '1px solid ' + (L ? 'rgba(28,36,44,.2)' : HAIR) }}>
         {days.map((d, i) => {
           const selectable = !!(onSelect && d.key);
           const active = !!(d.key && d.key === activeKey);
           return (
             <div key={i} title={d.label + ' · ' + d.km + ' km'}
               onClick={selectable ? () => onSelect(d.key) : undefined}
-              style={{ flex: 1, height: Math.max(3, Math.round((d.km / max) * 96)) + 'px', cursor: selectable ? 'pointer' : 'default', borderRadius: '3px 3px 0 0', background: active ? CYAN_LINE : i === days.length - 1 ? 'rgba(0,180,217,.5)' : 'rgba(246,240,227,.28)' }}></div>
+              style={{ flex: 1, height: Math.max(3, Math.round((d.km / max) * 96)) + 'px', cursor: selectable ? 'pointer' : 'default', borderRadius: '3px 3px 0 0', background: active ? CYAN_LINE : i === days.length - 1 ? 'rgba(0,180,217,.5)' : (L ? 'rgba(28,36,44,.22)' : 'rgba(246,240,227,.28)') }}></div>
           );
         })}
       </div>
-      <div style={{ fontFamily: HEAD_FONT, fontWeight: 600, display: 'flex', justifyContent: 'space-between', fontSize: 13, letterSpacing: '-.01em', color: INK_3 }}>
-        <span>{days[0].label}</span><span style={{ color: BRONZE_D }}>peak {max.toLocaleString()} km</span><span>{days[days.length - 1].label}</span>
+      <div style={{ fontFamily: HEAD_FONT, fontWeight: 600, display: 'flex', justifyContent: 'space-between', fontSize: 13, letterSpacing: '-.01em', color: L ? 'rgba(28,36,44,.64)' : INK_3 }}>
+        <span>{days[0].label}</span><span style={{ color: L ? NAVY : BRONZE_D }}>peak {max.toLocaleString()} km</span><span>{days[days.length - 1].label}</span>
       </div>
     </Plate>
   );
