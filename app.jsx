@@ -17,9 +17,6 @@ const ROUTE_FEEDS = ['./routemap.json', RAW + 'routemap.json'];
 const BASE_FEEDS = ['./basemap.json', RAW + 'basemap.json'];
 /* Costs entered by hand (maintenance, repairs, tires). Edited in the repo, not by the job. */
 const COST_FEEDS = ['./costs.json', RAW + 'costs.json'];
-/* Trial switch for the Daily Log band: ?bg=b in the page address shows copper
-   at the top fading to navy; anything else shows navy fading to copper. */
-const BG_B = (() => { try { return new URLSearchParams(window.location.search).get('bg') === 'b'; } catch (e) { return false; } })();
 
 async function firstJson(urls) {
   for (const url of urls) {
@@ -133,21 +130,19 @@ function App() {
           <SplitMetric label="On the latest day" a={{ value: D.chargeSupercharger, label: 'Supercharger sessions' }} b={{ value: D.chargeOther, label: 'Other network sessions' }} />
         </div>
 
-        {/* Daily route on a full-bleed gradient band, down to Distance Per Day.
-            Two versions to compare: ?bg=a navy at the top to copper at the
-            bottom (default), ?bg=b copper at the top to navy at the bottom.
-            Text on the copper end turns navy. */}
-        <div style={{ display: 'grid', gap: 18, marginInline: 'calc(50% - 50vw)', paddingInline: 'calc(50vw - 50%)', paddingBlock: 28, background: BG_B ? 'linear-gradient(180deg, #A47D51 0%, #1C242C 100%)' : 'linear-gradient(180deg, #1C242C 0%, #A47D51 100%)' }}>
-          {/* Heading, route line and cards sit tight together; the map keeps its gap. */}
-          <div style={{ display: 'grid', gap: 2 }}>
-          <window.BandHead pad={0} inset={0} rule={false} color={BG_B ? '#1C242C' : undefined} weight={BG_B ? 700 : 600} right={/* The note and the button share one fixed-height slot, so swapping
+        {/* Daily Log: a full-bleed band, navy at the heading fading to copper,
+            ending just above the day's route title. The map and its info sit on
+            the page navy below it. */}
+        <div style={{ display: 'grid', gap: 18 }}>
+          <div style={{ display: 'grid', gap: 2, marginInline: 'calc(50% - 50vw)', paddingInline: 'calc(50vw - 50%)', paddingTop: 28, paddingBottom: 26, background: 'linear-gradient(180deg, #1C242C 0%, #A47D51 100%)' }}>
+          <window.BandHead pad={0} inset={0} rule={false} right={/* The note and the button share one fixed-height slot, so swapping
               them doesn't shift the page. */
             <span style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'flex-end', minHeight: 40 }}>{selected
-            ? <BandButton tone={BG_B ? 'light' : undefined} onClick={() => setSelected(null)}>Back to latest day</BandButton>
-            : <span style={{ ...bandNote, color: BG_B ? 'rgba(28,36,44,.75)' : bandNote.color }}>Showing the latest day</span>}</span>}>Daily Log</window.BandHead>
-          <DayStrip tone={BG_B ? 'copper' : undefined} rows={D.log || []} activeKey={shownKey} onSelect={setSelected} />
+            ? <BandButton onClick={() => setSelected(null)}>Back to latest day</BandButton>
+            : <span style={bandNote}>Showing the latest day</span>}</span>}>Daily Log</window.BandHead>
+          <DayStrip rows={D.log || []} activeKey={shownKey} onSelect={setSelected} />
           </div>
-          <DayMap map={shownMap} titleTone="cream" tone={BG_B ? undefined : 'light'} />
+          <DayMap map={shownMap} titleTone="cream" />
         </div>
 
         {/* Colour change, not a box: Distance Per Day on a full-bleed bone band. */}
