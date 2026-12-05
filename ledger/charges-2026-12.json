@@ -8,5 +8,7 @@
 {"id":"110690761","s":1796222059,"e":1796222806,"kwh":0.98,"cost":null,"sc":false,"soc0":98,"soc1":100,"kw":null,"prov":"Ontario","town":"New Hamburg"},
 {"id":"110697079","s":1796231356,"e":1796232585,"kwh":23.25,"cost":6.79,"sc":true,"soc0":62,"soc1":100,"kw":null,"prov":"Ontario","town":"Niagara Falls"},
 {"id":"110700177","s":1796236642,"e":1796237790,"kwh":1.36,"cost":null,"sc":false,"soc0":98,"soc1":100,"kw":null,"prov":"Ontario","town":"Niagara Falls"},
-{"id":"110758388","s":1796312837,"e":1796313634,"kwh":14.41,"cost":4.41,"sc":true,"soc0":76,"soc1":99,"kw":null,"prov":"Ontario","town":"Beamsville"}
+{"id":"110758388","s":1796312837,"e":1796313634,"kwh":14.41,"cost":4.41,"sc":true,"soc0":76,"soc1":99,"kw":null,"prov":"Ontario","town":"Beamsville"},
+{"id":"110771803","s":1796333040,"e":1796334014,"kwh":36.59,"cost":11.52,"sc":true,"soc0":8,"soc1":68,"kw":null,"prov":"Ontario","town":"Perth"},
+{"id":"110780163","s":1796344294,"e":1796344778,"kwh":20.33,"cost":6.86,"sc":true,"soc0":10,"soc1":43,"kw":null,"prov":"Quebec","town":"Mont-Tremblant"}
 ]
