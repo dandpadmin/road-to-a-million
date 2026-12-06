@@ -1,7 +1,7 @@
 {
   "odometer": 61422,
   "goal": 1000000,
-  "day": 95,
+  "day": 96,
   "province": "Quebec",
   "route": "Montréal, Quebec",
   "today": 2,
@@ -12509,7 +12509,7 @@
     }
   ],
   "asOf": "2026-12-05",
-  "updatedAt": "2026-12-05T21:54:29.584Z",
+  "updatedAt": "2026-12-06T03:15:39.601Z",
   "embargoHours": 0,
   "locationEmbargoHours": 24,
   "liveKm": true,
@@ -21022,11 +21022,22 @@
               "town": "New Hamburg",
               "day": 91,
               "date": "Dec 1"
+            },
+            {
+              "min": 344,
+              "kwh": 35.2,
+              "soc0": 43,
+              "soc1": 100,
+              "prov": "Quebec",
+              "ctry": "CA",
+              "town": "Montréal",
+              "day": 94,
+              "date": "Dec 4"
             }
           ],
-          "n": 23,
+          "n": 24,
           "median": 496,
-          "mean": 600,
+          "mean": 589,
           "shortest": {
             "min": 279,
             "kwh": 34.6,
@@ -21471,11 +21482,11 @@
   ],
   "charging": {
     "through": "2026-12-04",
-    "sessions": 387,
+    "sessions": 388,
     "supercharger": 283,
-    "other": 104,
+    "other": 105,
     "priced": 282,
-    "kwh": 10111,
+    "kwh": 10146,
     "cost": 4176.91,
     "perKwh": 0.537,
     "km": 61067,
@@ -21510,12 +21521,22 @@
       },
       {
         "month": "2026-12",
-        "sessions": 13,
-        "kwh": 241,
+        "sessions": 14,
+        "kwh": 276,
         "cost": 91.98
       }
     ],
     "recent": [
+      {
+        "date": "2026-12-04",
+        "town": "Montréal",
+        "prov": "Quebec",
+        "kwh": 35.2,
+        "cost": null,
+        "currency": "CAD",
+        "costCad": null,
+        "network": "Other"
+      },
       {
         "date": "2026-12-04",
         "town": "Mont-Tremblant",
@@ -21624,16 +21645,6 @@
         "cost": 21.65,
         "currency": "USD",
         "costCad": 30.88,
-        "network": "Supercharger"
-      },
-      {
-        "date": "2026-12-01",
-        "town": "Grand Rapids",
-        "prov": "Michigan",
-        "kwh": 27.8,
-        "cost": 15.58,
-        "currency": "USD",
-        "costCad": 22.22,
         "network": "Supercharger"
       }
     ]
