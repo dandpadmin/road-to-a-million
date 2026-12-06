@@ -12,5 +12,6 @@
 {"id":"110771803","s":1796333040,"e":1796334014,"kwh":36.59,"cost":11.52,"sc":true,"soc0":8,"soc1":68,"kw":null,"prov":"Ontario","town":"Perth"},
 {"id":"110780163","s":1796344294,"e":1796344778,"kwh":20.33,"cost":6.86,"sc":true,"soc0":10,"soc1":43,"kw":null,"prov":"Quebec","town":"Mont-Tremblant"},
 {"id":"110824738","s":1796402071,"e":1796403648,"kwh":29.76,"cost":9.29,"sc":true,"soc0":27,"soc1":75,"kw":null,"prov":"Quebec","town":"Mont-Tremblant"},
-{"id":"110848396","s":1796415006,"e":1796435671,"kwh":35.18,"cost":null,"sc":false,"soc0":43,"soc1":100,"kw":null,"prov":"Quebec","town":"Montréal"}
+{"id":"110848396","s":1796415006,"e":1796435671,"kwh":35.18,"cost":null,"sc":false,"soc0":43,"soc1":100,"kw":null,"prov":"Quebec","town":"Montréal"},
+{"id":"110887115","s":1796486660,"e":1796486769,"kwh":1,"cost":0.23,"sc":true,"soc0":96,"soc1":98,"kw":null,"prov":"Quebec","town":"Montréal"}
 ]

@@ -1364,5 +1364,22 @@
     "kmPerPx": 0.1881,
     "plotted": true,
     "track": 3
+  },
+  {
+    "key": "2026-12-05",
+    "day": 95,
+    "date": "Dec 5",
+    "label": "Day 95 · Dec 5",
+    "km": 2,
+    "from": "Montréal, Quebec",
+    "to": "Montréal, Quebec",
+    "corridor": "Montréal, Quebec",
+    "province": "Quebec",
+    "chargeStops": 1,
+    "chargeMinutes": 2,
+    "note": "Town level · delayed 24h",
+    "path": [],
+    "stops": [],
+    "kmPerPx": 0
   }
 ]
