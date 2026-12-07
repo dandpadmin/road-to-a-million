@@ -1381,5 +1381,79 @@
     "path": [],
     "stops": [],
     "kmPerPx": 0
+  },
+  {
+    "key": "2026-12-06",
+    "day": 96,
+    "date": "Dec 6",
+    "label": "Day 96 · Dec 6",
+    "km": 13,
+    "from": "Montréal, Quebec",
+    "to": "Brossard, Quebec",
+    "corridor": "Brossard, Quebec",
+    "province": "Quebec",
+    "chargeStops": 1,
+    "chargeMinutes": 8,
+    "note": "Town level · delayed 24h",
+    "path": [
+      [
+        0.0968,
+        0.05
+      ],
+      [
+        0.1895,
+        0.284
+      ],
+      [
+        0.1855,
+        0.383
+      ],
+      [
+        0.1613,
+        0.509
+      ],
+      [
+        0.1371,
+        0.59
+      ],
+      [
+        0.2581,
+        0.59
+      ],
+      [
+        0.4073,
+        0.608
+      ],
+      [
+        0.9032,
+        0.95
+      ]
+    ],
+    "stops": [
+      {
+        "x": 0.0968,
+        "y": 0.05,
+        "town": "Montréal, Quebec",
+        "kind": "start",
+        "sessions": []
+      },
+      {
+        "x": 0.9032,
+        "y": 0.95,
+        "town": "Brossard, Quebec",
+        "kind": "end",
+        "sessions": [
+          {
+            "network": "Supercharger",
+            "minutes": 8,
+            "socStart": 86,
+            "socEnd": 98
+          }
+        ]
+      }
+    ],
+    "kmPerPx": 0.0134,
+    "plotted": true,
+    "track": 3
   }
 ]
