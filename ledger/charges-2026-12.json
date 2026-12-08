@@ -14,5 +14,6 @@
 {"id":"110824738","s":1796402071,"e":1796403648,"kwh":29.76,"cost":9.29,"sc":true,"soc0":27,"soc1":75,"kw":null,"prov":"Quebec","town":"Mont-Tremblant"},
 {"id":"110848396","s":1796415006,"e":1796435671,"kwh":35.18,"cost":null,"sc":false,"soc0":43,"soc1":100,"kw":null,"prov":"Quebec","town":"Montréal"},
 {"id":"110887115","s":1796486660,"e":1796486769,"kwh":1,"cost":0.23,"sc":true,"soc0":96,"soc1":98,"kw":null,"prov":"Quebec","town":"Montréal"},
-{"id":"110946628","s":1796569633,"e":1796570104,"kwh":7.63,"cost":3.06,"sc":true,"soc0":86,"soc1":98,"kw":null,"prov":"Quebec","town":"Brossard"}
+{"id":"110946628","s":1796569633,"e":1796570104,"kwh":7.63,"cost":3.06,"sc":true,"soc0":86,"soc1":98,"kw":null,"prov":"Quebec","town":"Brossard"},
+{"id":"110955385","s":1796581558,"e":1796582625,"kwh":37.63,"cost":8.45,"sc":true,"soc0":18,"soc1":79,"kw":null,"prov":"Quebec","town":"Québec"}
 ]
