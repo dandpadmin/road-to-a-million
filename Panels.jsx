@@ -427,7 +427,11 @@ function DayMap({ map, right, tone, titleTone }) {
      with the end of the strip, so the tab's edge runs straight into the map's. */
   const [flush, setFlush] = React.useState({ l: false, r: false });
   React.useEffect(() => {
-    const strip = typeof document !== 'undefined' && document.querySelector('.rtam-daystrip[data-daytabs]');
+    /* This map's own day tabs: the strip beside it, not the first one on the page
+       (a Shopify page can hold both the Daily Log and the Archive). */
+    const sec = boxRef.current && boxRef.current.closest('section');
+    const strip = (sec && sec.parentElement && sec.parentElement.querySelector('.rtam-daystrip[data-daytabs]'))
+      || (typeof document !== 'undefined' && document.querySelector('.rtam-daystrip[data-daytabs]'));
     if (!strip) return;
     const measure = () => {
       const card = strip.querySelector('[data-open="true"]');
