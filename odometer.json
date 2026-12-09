@@ -1,18 +1,18 @@
 {
-  "odometer": 61988,
+  "odometer": 62075,
   "goal": 1000000,
-  "day": 98,
+  "day": 99,
   "province": "Quebec",
   "route": "Québec, Quebec",
-  "today": 134,
+  "today": 282,
   "best": 1715,
   "bestDay": 81,
-  "avgPerDay": 627,
-  "chargeSessions": 1,
-  "chargeSupercharger": 1,
+  "avgPerDay": 628,
+  "chargeSessions": 2,
+  "chargeSupercharger": 2,
   "chargeOther": 0,
-  "chargeLifetime": 394,
-  "chargeLifetimeSupercharger": 289,
+  "chargeLifetime": 395,
+  "chargeLifetimeSupercharger": 290,
   "chargeLifetimeOther": 105,
   "dayMap": {
     "key": "2026-12-07",
@@ -11214,7 +11214,7 @@
     }
   ],
   "asOf": "2026-12-08",
-  "updatedAt": "2026-12-08T18:29:39.810Z",
+  "updatedAt": "2026-12-09T04:47:52.459Z",
   "embargoHours": 0,
   "locationEmbargoHours": 24,
   "liveKm": true,
@@ -19845,24 +19845,24 @@
       "nightMin": 240
     },
     "autopilot": {
-      "km": 55846,
-      "pct": 91.8
+      "km": 55992,
+      "pct": 91.9
     },
     "energy": {
-      "used": 9388,
-      "added": 10096,
-      "overhead": 7,
+      "used": 9412,
+      "added": 10140,
+      "overhead": 7.2,
       "whPerKm": 154,
       "kmPerKwh": 6.5,
       "packKwh": 62,
       "rangeEst": 401
     },
     "cost": {
-      "total": 3189.99,
-      "supercharger": 3189.99,
+      "total": 3201.37,
+      "supercharger": 3201.37,
       "other": 0,
-      "perKm": 0.052,
-      "sessions": 287,
+      "perKm": 0.053,
+      "sessions": 288,
       "currency": "CAD"
     },
     "chargeCurve": {
@@ -19889,8 +19889,8 @@
         },
         {
           "soc": 45,
-          "kw": 106,
-          "n": 46
+          "kw": 107,
+          "n": 47
         },
         {
           "soc": 50,
@@ -19948,7 +19948,7 @@
           "n": 6
         }
       ],
-      "sessions": 386,
+      "sessions": 387,
       "note": "Average power per session, pooled by state of charge"
     },
     "battery": null,
@@ -20136,7 +20136,7 @@
     {
       "key": "2026-12-08",
       "label": "D 98",
-      "km": 134
+      "km": 282
     }
   ],
   "log": [
@@ -20147,8 +20147,8 @@
       "province": "—",
       "from": "—",
       "to": "—",
-      "km": "134",
-      "chargeMinutes": 11,
+      "km": "282",
+      "chargeMinutes": 34,
       "note": ""
     },
     {
