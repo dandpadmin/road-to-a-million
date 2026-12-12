@@ -21,5 +21,6 @@
 {"id":"111078057","s":1796746819,"e":1796747493,"kwh":11.82,"cost":2.55,"sc":true,"soc0":61,"soc1":80,"kw":null,"prov":"Quebec","town":"Québec"},
 {"id":"111085049","s":1796756510,"e":1796757893,"kwh":43.86,"cost":11.38,"sc":true,"soc0":11,"soc1":82,"kw":null,"prov":"Quebec","town":"Terrebonne"},
 {"id":"111149846","s":1796839141,"e":1796839872,"kwh":10.15,"cost":3.02,"sc":true,"soc0":59,"soc1":75,"kw":null,"prov":"Quebec","town":"Saint-Laurent"},
-{"id":"111210953","s":1796919306,"e":1796920096,"kwh":18.05,"cost":6.93,"sc":true,"soc0":49,"soc1":78,"kw":null,"prov":"Quebec","town":"Brossard"}
+{"id":"111210953","s":1796919306,"e":1796920096,"kwh":18.05,"cost":6.93,"sc":true,"soc0":49,"soc1":78,"kw":null,"prov":"Quebec","town":"Brossard"},
+{"id":"111273061","s":1796999145,"e":1796999499,"kwh":10.22,"cost":3.44,"sc":true,"soc0":57,"soc1":73,"kw":null,"prov":"Quebec","town":"Pointe-Claire"}
 ]
