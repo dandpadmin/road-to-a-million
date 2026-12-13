@@ -1,163 +1,378 @@
 {
-  "odometer": 63184,
+  "odometer": 63533,
   "goal": 1000000,
-  "day": 102,
-  "province": "Quebec",
-  "route": "Pointe-Claire, Quebec",
-  "today": 976,
+  "day": 103,
+  "province": "Michigan",
+  "route": "Detroit, Michigan",
+  "today": 349,
   "best": 1715,
   "bestDay": 81,
-  "avgPerDay": 621,
-  "chargeSessions": 7,
-  "chargeSupercharger": 6,
+  "avgPerDay": 618,
+  "chargeSessions": 2,
+  "chargeSupercharger": 1,
   "chargeOther": 1,
-  "chargeLifetime": 404,
-  "chargeLifetimeSupercharger": 298,
-  "chargeLifetimeOther": 106,
+  "chargeLifetime": 406,
+  "chargeLifetimeSupercharger": 299,
+  "chargeLifetimeOther": 107,
   "dayMap": {
     "key": "2026-12-11",
     "day": 101,
     "date": "Dec 11",
     "label": "Day 101 · Dec 11",
-    "km": 29,
+    "km": 976,
     "from": "Montréal, Quebec",
-    "to": "Pointe-Claire, Quebec",
-    "corridor": "Pointe-Claire, Quebec",
-    "province": "Quebec",
-    "chargeStops": 1,
-    "chargeMinutes": 6,
+    "to": "Detroit, Michigan",
+    "corridor": "Detroit, Michigan",
+    "province": "Michigan",
+    "chargeStops": 7,
+    "chargeMinutes": 98,
     "note": "Town level · delayed 24h",
     "path": [
       [
         0.95,
-        0.3058
+        0.1667
       ],
       [
-        0.833,
-        0.4297
+        0.9406,
+        0.1786
       ],
       [
-        0.8165,
-        0.4565
+        0.9362,
+        0.1772
       ],
       [
-        0.809,
-        0.4933
+        0.9326,
+        0.1687
       ],
       [
-        0.7925,
-        0.5301
+        0.9296,
+        0.1688
       ],
       [
-        0.7385,
-        0.5804
+        0.9145,
+        0.1827
       ],
       [
-        0.692,
-        0.6473
+        0.9044,
+        0.1846
       ],
       [
-        0.668,
-        0.6774
+        0.9019,
+        0.1875
       ],
       [
-        0.6515,
-        0.6942
+        0.9025,
+        0.1965
       ],
       [
-        0.632,
-        0.6908
+        0.8887,
+        0.2077
       ],
       [
-        0.617,
-        0.6841
+        0.8861,
+        0.215
       ],
       [
-        0.5975,
-        0.6674
+        0.8517,
+        0.2506
       ],
       [
-        0.5735,
-        0.6574
+        0.8385,
+        0.2582
       ],
       [
-        0.5495,
-        0.6574
+        0.8277,
+        0.2555
       ],
       [
-        0.5285,
-        0.654
+        0.8065,
+        0.2729
       ],
       [
-        0.5105,
-        0.6473
+        0.8046,
+        0.2772
       ],
       [
-        0.509,
-        0.6105
+        0.7821,
+        0.2984
       ],
       [
-        0.512,
-        0.5636
+        0.7703,
+        0.3144
       ],
       [
-        0.503,
-        0.5201
+        0.7414,
+        0.3607
       ],
       [
-        0.482,
-        0.4933
+        0.7407,
+        0.3658
       ],
       [
-        0.4565,
-        0.4498
+        0.7352,
+        0.3684
       ],
       [
-        0.434,
-        0.4297
+        0.729,
+        0.3852
       ],
       [
-        0.4145,
-        0.4063
+        0.7218,
+        0.3949
       ],
       [
-        0.407,
-        0.3795
+        0.7149,
+        0.3968
       ],
       [
-        0.3965,
-        0.3694
+        0.7064,
+        0.4034
       ],
       [
-        0.368,
-        0.3661
+        0.6831,
+        0.4091
       ],
       [
-        0.3005,
-        0.3728
+        0.6719,
+        0.4185
       ],
       [
-        0.2675,
-        0.3895
+        0.6626,
+        0.4123
       ],
       [
-        0.05,
-        0.6406
+        0.639,
+        0.4123
+      ],
+      [
+        0.6243,
+        0.422
+      ],
+      [
+        0.5973,
+        0.4283
+      ],
+      [
+        0.5761,
+        0.4405
+      ],
+      [
+        0.5409,
+        0.4682
+      ],
+      [
+        0.5248,
+        0.4741
+      ],
+      [
+        0.5196,
+        0.4727
+      ],
+      [
+        0.5122,
+        0.4777
+      ],
+      [
+        0.5087,
+        0.4771
+      ],
+      [
+        0.5024,
+        0.4839
+      ],
+      [
+        0.4976,
+        0.4839
+      ],
+      [
+        0.4741,
+        0.4941
+      ],
+      [
+        0.467,
+        0.4943
+      ],
+      [
+        0.461,
+        0.4977
+      ],
+      [
+        0.4577,
+        0.48
+      ],
+      [
+        0.4535,
+        0.4809
+      ],
+      [
+        0.4483,
+        0.4774
+      ],
+      [
+        0.4412,
+        0.4841
+      ],
+      [
+        0.4309,
+        0.4857
+      ],
+      [
+        0.4106,
+        0.5027
+      ],
+      [
+        0.3923,
+        0.5097
+      ],
+      [
+        0.3901,
+        0.5157
+      ],
+      [
+        0.3759,
+        0.5247
+      ],
+      [
+        0.3729,
+        0.5294
+      ],
+      [
+        0.3704,
+        0.5453
+      ],
+      [
+        0.3658,
+        0.5546
+      ],
+      [
+        0.3614,
+        0.5557
+      ],
+      [
+        0.3552,
+        0.5673
+      ],
+      [
+        0.3487,
+        0.5711
+      ],
+      [
+        0.3415,
+        0.5797
+      ],
+      [
+        0.3065,
+        0.5956
+      ],
+      [
+        0.2989,
+        0.5888
+      ],
+      [
+        0.2917,
+        0.5941
+      ],
+      [
+        0.2779,
+        0.5992
+      ],
+      [
+        0.2762,
+        0.5964
+      ],
+      [
+        0.2727,
+        0.6028
+      ],
+      [
+        0.2714,
+        0.626
+      ],
+      [
+        0.2777,
+        0.6499
+      ],
+      [
+        0.2767,
+        0.653
+      ],
+      [
+        0.2716,
+        0.6572
+      ],
+      [
+        0.2558,
+        0.6816
+      ],
+      [
+        0.2284,
+        0.6932
+      ],
+      [
+        0.1961,
+        0.7499
+      ],
+      [
+        0.1621,
+        0.7842
+      ],
+      [
+        0.15,
+        0.8019
+      ],
+      [
+        0.1258,
+        0.8183
+      ],
+      [
+        0.1193,
+        0.8256
+      ],
+      [
+        0.1019,
+        0.8333
+      ],
+      [
+        0.0641,
+        0.8317
+      ],
+      [
+        0.061,
+        0.8249
+      ],
+      [
+        0.0549,
+        0.8271
+      ],
+      [
+        0.0518,
+        0.817
+      ],
+      [
+        0.0547,
+        0.8215
       ]
     ],
     "stops": [
       {
         "x": 0.95,
-        "y": 0.3058,
+        "y": 0.1667,
         "town": "Montréal, Quebec",
         "kind": "start",
         "sessions": []
       },
       {
-        "x": 0.05,
-        "y": 0.6406,
-        "town": "Pointe-Claire, Quebec",
+        "x": 0.0547,
+        "y": 0.8215,
+        "town": "Detroit, Michigan",
         "kind": "end",
+        "sessions": []
+      },
+      {
+        "x": 0.9217,
+        "y": 0.177,
+        "town": "Pointe-Claire, Quebec",
+        "kind": "charge",
         "sessions": [
           {
             "network": "Supercharger",
@@ -166,9 +381,93 @@
             "socEnd": 73
           }
         ]
+      },
+      {
+        "x": 0.7474,
+        "y": 0.3509,
+        "town": "Brockville, Ontario",
+        "kind": "charge",
+        "sessions": [
+          {
+            "network": "Supercharger",
+            "minutes": 24,
+            "socStart": 17,
+            "socEnd": 86
+          }
+        ]
+      },
+      {
+        "x": 0.5024,
+        "y": 0.4839,
+        "town": "Port Hope, Ontario",
+        "kind": "charge",
+        "sessions": [
+          {
+            "network": "Supercharger",
+            "minutes": 15,
+            "socStart": 20,
+            "socEnd": 71
+          }
+        ]
+      },
+      {
+        "x": 0.3704,
+        "y": 0.5453,
+        "town": "Mississauga, Ontario",
+        "kind": "charge",
+        "sessions": [
+          {
+            "network": "Supercharger",
+            "minutes": 14,
+            "socStart": 26,
+            "socEnd": 74
+          }
+        ]
+      },
+      {
+        "x": 0.2762,
+        "y": 0.5964,
+        "town": "New Hamburg, Ontario",
+        "kind": "charge",
+        "sessions": [
+          {
+            "network": "AC / destination",
+            "minutes": 11,
+            "socStart": 49,
+            "socEnd": 51
+          }
+        ]
+      },
+      {
+        "x": 0.2573,
+        "y": 0.6783,
+        "town": "Ingersoll, Ontario",
+        "kind": "charge",
+        "sessions": [
+          {
+            "network": "Supercharger",
+            "minutes": 15,
+            "socStart": 32,
+            "socEnd": 79
+          }
+        ]
+      },
+      {
+        "x": 0.0641,
+        "y": 0.8317,
+        "town": "Windsor, Ontario",
+        "kind": "charge",
+        "sessions": [
+          {
+            "network": "Supercharger",
+            "minutes": 13,
+            "socStart": 15,
+            "socEnd": 63
+          }
+        ]
       }
     ],
-    "kmPerPx": 0.036,
+    "kmPerPx": 1.1793,
     "plotted": true,
     "track": 3
   },
@@ -10208,145 +10507,360 @@
       "day": 101,
       "date": "Dec 11",
       "label": "Day 101 · Dec 11",
-      "km": 29,
+      "km": 976,
       "from": "Montréal, Quebec",
-      "to": "Pointe-Claire, Quebec",
-      "corridor": "Pointe-Claire, Quebec",
-      "province": "Quebec",
-      "chargeStops": 1,
-      "chargeMinutes": 6,
+      "to": "Detroit, Michigan",
+      "corridor": "Detroit, Michigan",
+      "province": "Michigan",
+      "chargeStops": 7,
+      "chargeMinutes": 98,
       "note": "Town level · delayed 24h",
       "path": [
         [
           0.95,
-          0.3058
+          0.1667
         ],
         [
-          0.833,
-          0.4297
+          0.9406,
+          0.1786
         ],
         [
-          0.8165,
-          0.4565
+          0.9362,
+          0.1772
         ],
         [
-          0.809,
-          0.4933
+          0.9326,
+          0.1687
         ],
         [
-          0.7925,
-          0.5301
+          0.9296,
+          0.1688
         ],
         [
-          0.7385,
-          0.5804
+          0.9145,
+          0.1827
         ],
         [
-          0.692,
-          0.6473
+          0.9044,
+          0.1846
         ],
         [
-          0.668,
-          0.6774
+          0.9019,
+          0.1875
         ],
         [
-          0.6515,
-          0.6942
+          0.9025,
+          0.1965
         ],
         [
-          0.632,
-          0.6908
+          0.8887,
+          0.2077
         ],
         [
-          0.617,
-          0.6841
+          0.8861,
+          0.215
         ],
         [
-          0.5975,
-          0.6674
+          0.8517,
+          0.2506
         ],
         [
-          0.5735,
-          0.6574
+          0.8385,
+          0.2582
         ],
         [
-          0.5495,
-          0.6574
+          0.8277,
+          0.2555
         ],
         [
-          0.5285,
-          0.654
+          0.8065,
+          0.2729
         ],
         [
-          0.5105,
-          0.6473
+          0.8046,
+          0.2772
         ],
         [
-          0.509,
-          0.6105
+          0.7821,
+          0.2984
         ],
         [
-          0.512,
-          0.5636
+          0.7703,
+          0.3144
         ],
         [
-          0.503,
-          0.5201
+          0.7414,
+          0.3607
         ],
         [
-          0.482,
-          0.4933
+          0.7407,
+          0.3658
         ],
         [
-          0.4565,
-          0.4498
+          0.7352,
+          0.3684
         ],
         [
-          0.434,
-          0.4297
+          0.729,
+          0.3852
         ],
         [
-          0.4145,
-          0.4063
+          0.7218,
+          0.3949
         ],
         [
-          0.407,
-          0.3795
+          0.7149,
+          0.3968
         ],
         [
-          0.3965,
-          0.3694
+          0.7064,
+          0.4034
         ],
         [
-          0.368,
-          0.3661
+          0.6831,
+          0.4091
         ],
         [
-          0.3005,
-          0.3728
+          0.6719,
+          0.4185
         ],
         [
-          0.2675,
-          0.3895
+          0.6626,
+          0.4123
         ],
         [
-          0.05,
-          0.6406
+          0.639,
+          0.4123
+        ],
+        [
+          0.6243,
+          0.422
+        ],
+        [
+          0.5973,
+          0.4283
+        ],
+        [
+          0.5761,
+          0.4405
+        ],
+        [
+          0.5409,
+          0.4682
+        ],
+        [
+          0.5248,
+          0.4741
+        ],
+        [
+          0.5196,
+          0.4727
+        ],
+        [
+          0.5122,
+          0.4777
+        ],
+        [
+          0.5087,
+          0.4771
+        ],
+        [
+          0.5024,
+          0.4839
+        ],
+        [
+          0.4976,
+          0.4839
+        ],
+        [
+          0.4741,
+          0.4941
+        ],
+        [
+          0.467,
+          0.4943
+        ],
+        [
+          0.461,
+          0.4977
+        ],
+        [
+          0.4577,
+          0.48
+        ],
+        [
+          0.4535,
+          0.4809
+        ],
+        [
+          0.4483,
+          0.4774
+        ],
+        [
+          0.4412,
+          0.4841
+        ],
+        [
+          0.4309,
+          0.4857
+        ],
+        [
+          0.4106,
+          0.5027
+        ],
+        [
+          0.3923,
+          0.5097
+        ],
+        [
+          0.3901,
+          0.5157
+        ],
+        [
+          0.3759,
+          0.5247
+        ],
+        [
+          0.3729,
+          0.5294
+        ],
+        [
+          0.3704,
+          0.5453
+        ],
+        [
+          0.3658,
+          0.5546
+        ],
+        [
+          0.3614,
+          0.5557
+        ],
+        [
+          0.3552,
+          0.5673
+        ],
+        [
+          0.3487,
+          0.5711
+        ],
+        [
+          0.3415,
+          0.5797
+        ],
+        [
+          0.3065,
+          0.5956
+        ],
+        [
+          0.2989,
+          0.5888
+        ],
+        [
+          0.2917,
+          0.5941
+        ],
+        [
+          0.2779,
+          0.5992
+        ],
+        [
+          0.2762,
+          0.5964
+        ],
+        [
+          0.2727,
+          0.6028
+        ],
+        [
+          0.2714,
+          0.626
+        ],
+        [
+          0.2777,
+          0.6499
+        ],
+        [
+          0.2767,
+          0.653
+        ],
+        [
+          0.2716,
+          0.6572
+        ],
+        [
+          0.2558,
+          0.6816
+        ],
+        [
+          0.2284,
+          0.6932
+        ],
+        [
+          0.1961,
+          0.7499
+        ],
+        [
+          0.1621,
+          0.7842
+        ],
+        [
+          0.15,
+          0.8019
+        ],
+        [
+          0.1258,
+          0.8183
+        ],
+        [
+          0.1193,
+          0.8256
+        ],
+        [
+          0.1019,
+          0.8333
+        ],
+        [
+          0.0641,
+          0.8317
+        ],
+        [
+          0.061,
+          0.8249
+        ],
+        [
+          0.0549,
+          0.8271
+        ],
+        [
+          0.0518,
+          0.817
+        ],
+        [
+          0.0547,
+          0.8215
         ]
       ],
       "stops": [
         {
           "x": 0.95,
-          "y": 0.3058,
+          "y": 0.1667,
           "town": "Montréal, Quebec",
           "kind": "start",
           "sessions": []
         },
         {
-          "x": 0.05,
-          "y": 0.6406,
-          "town": "Pointe-Claire, Quebec",
+          "x": 0.0547,
+          "y": 0.8215,
+          "town": "Detroit, Michigan",
           "kind": "end",
+          "sessions": []
+        },
+        {
+          "x": 0.9217,
+          "y": 0.177,
+          "town": "Pointe-Claire, Quebec",
+          "kind": "charge",
           "sessions": [
             {
               "network": "Supercharger",
@@ -10355,15 +10869,99 @@
               "socEnd": 73
             }
           ]
+        },
+        {
+          "x": 0.7474,
+          "y": 0.3509,
+          "town": "Brockville, Ontario",
+          "kind": "charge",
+          "sessions": [
+            {
+              "network": "Supercharger",
+              "minutes": 24,
+              "socStart": 17,
+              "socEnd": 86
+            }
+          ]
+        },
+        {
+          "x": 0.5024,
+          "y": 0.4839,
+          "town": "Port Hope, Ontario",
+          "kind": "charge",
+          "sessions": [
+            {
+              "network": "Supercharger",
+              "minutes": 15,
+              "socStart": 20,
+              "socEnd": 71
+            }
+          ]
+        },
+        {
+          "x": 0.3704,
+          "y": 0.5453,
+          "town": "Mississauga, Ontario",
+          "kind": "charge",
+          "sessions": [
+            {
+              "network": "Supercharger",
+              "minutes": 14,
+              "socStart": 26,
+              "socEnd": 74
+            }
+          ]
+        },
+        {
+          "x": 0.2762,
+          "y": 0.5964,
+          "town": "New Hamburg, Ontario",
+          "kind": "charge",
+          "sessions": [
+            {
+              "network": "AC / destination",
+              "minutes": 11,
+              "socStart": 49,
+              "socEnd": 51
+            }
+          ]
+        },
+        {
+          "x": 0.2573,
+          "y": 0.6783,
+          "town": "Ingersoll, Ontario",
+          "kind": "charge",
+          "sessions": [
+            {
+              "network": "Supercharger",
+              "minutes": 15,
+              "socStart": 32,
+              "socEnd": 79
+            }
+          ]
+        },
+        {
+          "x": 0.0641,
+          "y": 0.8317,
+          "town": "Windsor, Ontario",
+          "kind": "charge",
+          "sessions": [
+            {
+              "network": "Supercharger",
+              "minutes": 13,
+              "socStart": 15,
+              "socEnd": 63
+            }
+          ]
         }
       ],
-      "kmPerPx": 0.036,
+      "kmPerPx": 1.1793,
       "plotted": true,
       "track": 3
     }
   ],
-  "asOf": "2026-12-11",
-  "updatedAt": "2026-12-12T14:49:40.745Z",
+  "asOf": "2026-12-12",
+  "updatedAt": "2026-12-13T06:26:28.676Z",
   "embargoHours": 0,
   "locationEmbargoHours": 24,
   "liveKm": true,
@@ -14579,6 +15177,76 @@
           "town": "Pointe-Claire",
           "day": 101,
           "date": "Dec 11"
+        },
+        {
+          "t": 0,
+          "wh": 112,
+          "km": 38,
+          "prov": "Quebec",
+          "ctry": "CA",
+          "town": "Coteau-du-Lac",
+          "day": 101,
+          "date": "Dec 11"
+        },
+        {
+          "t": 0.9,
+          "wh": 185,
+          "km": 150,
+          "prov": "Ontario",
+          "ctry": "CA",
+          "town": "Brockville",
+          "day": 101,
+          "date": "Dec 11"
+        },
+        {
+          "t": 5.3,
+          "wh": 164,
+          "km": 234,
+          "prov": "Ontario",
+          "ctry": "CA",
+          "town": "Port Hope",
+          "day": 101,
+          "date": "Dec 11"
+        },
+        {
+          "t": 5.4,
+          "wh": 179,
+          "km": 147,
+          "prov": "Ontario",
+          "ctry": "CA",
+          "town": "Mississauga",
+          "day": 101,
+          "date": "Dec 11"
+        },
+        {
+          "t": 4.5,
+          "wh": 150,
+          "km": 97,
+          "prov": "Ontario",
+          "ctry": "CA",
+          "town": "New Hamburg",
+          "day": 101,
+          "date": "Dec 11"
+        },
+        {
+          "t": 1.7,
+          "wh": 204,
+          "km": 55,
+          "prov": "Ontario",
+          "ctry": "CA",
+          "town": "Ingersoll",
+          "day": 101,
+          "date": "Dec 11"
+        },
+        {
+          "t": 2.1,
+          "wh": 185,
+          "km": 206,
+          "prov": "Ontario",
+          "ctry": "CA",
+          "town": "Windsor",
+          "day": 101,
+          "date": "Dec 11"
         }
       ],
       "median": 152,
@@ -14639,18 +15307,18 @@
         },
         {
           "t": 1,
-          "wh": 171,
-          "n": 17
+          "wh": 179,
+          "n": 20
         },
         {
           "t": 3,
           "wh": 185,
-          "n": 14
+          "n": 15
         },
         {
           "t": 5,
           "wh": 176,
-          "n": 9
+          "n": 12
         },
         {
           "t": 7,
@@ -17937,9 +18605,64 @@
               "town": "Pointe-Claire",
               "day": 101,
               "date": "Dec 11"
+            },
+            {
+              "min": 24,
+              "kwh": 42.1,
+              "soc0": 17,
+              "soc1": 86,
+              "prov": "Ontario",
+              "ctry": "CA",
+              "town": "Brockville",
+              "day": 101,
+              "date": "Dec 11"
+            },
+            {
+              "min": 15,
+              "kwh": 31.6,
+              "soc0": 20,
+              "soc1": 71,
+              "prov": "Ontario",
+              "ctry": "CA",
+              "town": "Port Hope",
+              "day": 101,
+              "date": "Dec 11"
+            },
+            {
+              "min": 14,
+              "kwh": 29.6,
+              "soc0": 26,
+              "soc1": 74,
+              "prov": "Ontario",
+              "ctry": "CA",
+              "town": "Mississauga",
+              "day": 101,
+              "date": "Dec 11"
+            },
+            {
+              "min": 15,
+              "kwh": 28.7,
+              "soc0": 32,
+              "soc1": 79,
+              "prov": "Ontario",
+              "ctry": "CA",
+              "town": "Ingersoll",
+              "day": 101,
+              "date": "Dec 11"
+            },
+            {
+              "min": 13,
+              "kwh": 29.7,
+              "soc0": 15,
+              "soc1": 63,
+              "prov": "Ontario",
+              "ctry": "CA",
+              "town": "Windsor",
+              "day": 101,
+              "date": "Dec 11"
             }
           ],
-          "n": 292,
+          "n": 297,
           "median": 16,
           "mean": 17,
           "shortest": {
@@ -18782,10 +19505,21 @@
               "town": "Niagara Falls",
               "day": 92,
               "date": "Dec 2"
+            },
+            {
+              "min": 11,
+              "kwh": 1.2,
+              "soc0": 49,
+              "soc1": 51,
+              "prov": "Ontario",
+              "ctry": "CA",
+              "town": "New Hamburg",
+              "day": 101,
+              "date": "Dec 11"
             }
           ],
-          "n": 74,
-          "median": 33,
+          "n": 75,
+          "median": 32,
           "mean": 49,
           "shortest": {
             "min": 1,
@@ -19109,24 +19843,24 @@
       "nightMin": 240
     },
     "autopilot": {
-      "km": 57072,
+      "km": 57393,
       "pct": 92
     },
     "energy": {
-      "used": 9606,
-      "added": 10341,
-      "overhead": 7.1,
+      "used": 9664,
+      "added": 10431,
+      "overhead": 7.4,
       "whPerKm": 155,
       "kmPerKwh": 6.5,
       "packKwh": 62,
       "rangeEst": 400
     },
     "cost": {
-      "total": 3266.54,
-      "supercharger": 3266.54,
+      "total": 3285.16,
+      "supercharger": 3285.16,
       "other": 0,
       "perKm": 0.053,
-      "sessions": 296,
+      "sessions": 297,
       "currency": "CAD"
     },
     "chargeCurve": {
@@ -19159,12 +19893,12 @@
         {
           "soc": 50,
           "kw": 101,
-          "n": 46
+          "n": 47
         },
         {
           "soc": 55,
-          "kw": 90,
-          "n": 61
+          "kw": 89,
+          "n": 62
         },
         {
           "soc": 60,
@@ -19212,7 +19946,7 @@
           "n": 6
         }
       ],
-      "sessions": 396,
+      "sessions": 398,
       "note": "Average power per session, pooled by state of charge"
     },
     "battery": null,
@@ -19252,11 +19986,6 @@
     ]
   },
   "days": [
-    {
-      "key": "2026-11-12",
-      "label": "D 72",
-      "km": 1106
-    },
     {
       "key": "2026-11-13",
       "label": "D 73",
@@ -19401,16 +20130,32 @@
       "key": "2026-12-11",
       "label": "D 101",
       "km": 976
+    },
+    {
+      "key": "2026-12-12",
+      "label": "D 102",
+      "km": 349
     }
   ],
   "log": [
     {
+      "key": "2026-12-12",
+      "day": "Day 102",
+      "date": "Dec 12",
+      "province": "—",
+      "from": "—",
+      "to": "—",
+      "km": "349",
+      "chargeMinutes": 481,
+      "note": ""
+    },
+    {
       "key": "2026-12-11",
       "day": "Day 101",
       "date": "Dec 11",
-      "province": "Quebec",
+      "province": "Michigan",
       "from": "Montréal, Quebec",
-      "to": "Pointe-Claire, Quebec",
+      "to": "Detroit, Michigan",
       "plotted": true,
       "km": "976",
       "chargeMinutes": 98,
@@ -19510,30 +20255,18 @@
       "km": "698",
       "chargeMinutes": 37,
       "note": ""
-    },
-    {
-      "key": "2026-12-02",
-      "day": "Day 92",
-      "date": "Dec 2",
-      "province": "Ontario",
-      "from": "New Hamburg, Ontario",
-      "to": "Niagara-on-the-Lake, Ontario",
-      "plotted": true,
-      "km": "192",
-      "chargeMinutes": 51,
-      "note": ""
     }
   ],
   "charging": {
     "through": "2026-12-11",
-    "sessions": 398,
-    "supercharger": 293,
-    "other": 105,
-    "priced": 292,
-    "kwh": 10306,
-    "cost": 4220.83,
-    "perKwh": 0.532,
-    "km": 61883,
+    "sessions": 404,
+    "supercharger": 298,
+    "other": 106,
+    "priced": 297,
+    "kwh": 10469,
+    "cost": 4272.61,
+    "perKwh": 0.528,
+    "km": 62831,
     "perKm": 0.068,
     "currency": "CAD",
     "usd": 2371.19,
@@ -19565,12 +20298,72 @@
       },
       {
         "month": "2026-12",
-        "sessions": 24,
-        "kwh": 436,
-        "cost": 135.9
+        "sessions": 30,
+        "kwh": 599,
+        "cost": 187.68
       }
     ],
     "recent": [
+      {
+        "date": "2026-12-11",
+        "town": "Windsor",
+        "prov": "Ontario",
+        "kwh": 29.7,
+        "cost": 11,
+        "currency": "CAD",
+        "costCad": 11,
+        "network": "Supercharger"
+      },
+      {
+        "date": "2026-12-11",
+        "town": "Ingersoll",
+        "prov": "Ontario",
+        "kwh": 28.7,
+        "cost": 8.4,
+        "currency": "CAD",
+        "costCad": 8.4,
+        "network": "Supercharger"
+      },
+      {
+        "date": "2026-12-11",
+        "town": "New Hamburg",
+        "prov": "Ontario",
+        "kwh": 1.2,
+        "cost": null,
+        "currency": "CAD",
+        "costCad": null,
+        "network": "Other"
+      },
+      {
+        "date": "2026-12-11",
+        "town": "Mississauga",
+        "prov": "Ontario",
+        "kwh": 29.6,
+        "cost": 9.55,
+        "currency": "CAD",
+        "costCad": 9.55,
+        "network": "Supercharger"
+      },
+      {
+        "date": "2026-12-11",
+        "town": "Port Hope",
+        "prov": "Ontario",
+        "kwh": 31.6,
+        "cost": 9.95,
+        "currency": "CAD",
+        "costCad": 9.95,
+        "network": "Supercharger"
+      },
+      {
+        "date": "2026-12-11",
+        "town": "Brockville",
+        "prov": "Ontario",
+        "kwh": 42.1,
+        "cost": 12.88,
+        "currency": "CAD",
+        "costCad": 12.88,
+        "network": "Supercharger"
+      },
       {
         "date": "2026-12-11",
         "town": "Pointe-Claire",
@@ -19629,66 +20422,6 @@
         "cost": 2.46,
         "currency": "CAD",
         "costCad": 2.46,
-        "network": "Supercharger"
-      },
-      {
-        "date": "2026-12-07",
-        "town": "Québec",
-        "prov": "Quebec",
-        "kwh": 7.3,
-        "cost": 2.4,
-        "currency": "CAD",
-        "costCad": 2.4,
-        "network": "Supercharger"
-      },
-      {
-        "date": "2026-12-06",
-        "town": "Québec",
-        "prov": "Quebec",
-        "kwh": 37.6,
-        "cost": 8.45,
-        "currency": "CAD",
-        "costCad": 8.45,
-        "network": "Supercharger"
-      },
-      {
-        "date": "2026-12-06",
-        "town": "Brossard",
-        "prov": "Quebec",
-        "kwh": 7.6,
-        "cost": 3.06,
-        "currency": "CAD",
-        "costCad": 3.06,
-        "network": "Supercharger"
-      },
-      {
-        "date": "2026-12-05",
-        "town": "Montréal",
-        "prov": "Quebec",
-        "kwh": 1,
-        "cost": 0.23,
-        "currency": "CAD",
-        "costCad": 0.23,
-        "network": "Supercharger"
-      },
-      {
-        "date": "2026-12-04",
-        "town": "Montréal",
-        "prov": "Quebec",
-        "kwh": 35.2,
-        "cost": null,
-        "currency": "CAD",
-        "costCad": null,
-        "network": "Other"
-      },
-      {
-        "date": "2026-12-04",
-        "town": "Mont-Tremblant",
-        "prov": "Quebec",
-        "kwh": 29.8,
-        "cost": 9.29,
-        "currency": "CAD",
-        "costCad": 9.29,
         "network": "Supercharger"
       }
     ]
