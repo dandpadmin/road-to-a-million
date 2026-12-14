@@ -29,5 +29,7 @@
 {"id":"111293263","s":1797027243,"e":1797027927,"kwh":1.24,"cost":null,"sc":false,"soc0":49,"soc1":51,"kw":null,"prov":"Ontario","town":"New Hamburg"},
 {"id":"111296705","s":1797030422,"e":1797031346,"kwh":28.72,"cost":8.4,"sc":true,"soc0":32,"soc1":79,"kw":null,"prov":"Ontario","town":"Ingersoll"},
 {"id":"111302549","s":1797037651,"e":1797038459,"kwh":29.72,"cost":11,"sc":true,"soc0":15,"soc1":63,"kw":null,"prov":"Ontario","town":"Windsor"},
-{"id":"111348650","s":1797095409,"e":1797096414,"kwh":33.42,"cost":18.62,"sc":true,"soc0":21,"soc1":75,"kw":null,"prov":"Michigan","town":"Brighton"}
+{"id":"111348650","s":1797095409,"e":1797096414,"kwh":33.42,"cost":18.62,"sc":true,"soc0":21,"soc1":75,"kw":null,"prov":"Michigan","town":"Brighton"},
+{"id":"111384090","s":1797112034,"e":1797139888,"kwh":56.72,"cost":null,"sc":false,"soc0":8,"soc1":100,"kw":null,"prov":"Michigan","town":"Newaygo"},
+{"id":"111402023","s":1797164071,"e":1797164840,"kwh":0.94,"cost":null,"sc":false,"soc0":98,"soc1":100,"kw":null,"prov":"Michigan","town":"Newaygo"}
 ]

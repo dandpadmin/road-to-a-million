@@ -3579,5 +3579,64 @@
     "kmPerPx": 0.349,
     "plotted": true,
     "track": 3
+  },
+  {
+    "key": "2026-12-13",
+    "day": 103,
+    "date": "Dec 13",
+    "label": "Day 103 · Dec 13",
+    "km": 12,
+    "from": "Newaygo, Michigan",
+    "to": "Newaygo, Michigan",
+    "corridor": "Newaygo, Michigan",
+    "province": "Michigan",
+    "chargeStops": 1,
+    "chargeMinutes": 13,
+    "note": "Town level · delayed 24h",
+    "path": [
+      [
+        0.0825,
+        0.3695
+      ],
+      [
+        0.2286,
+        0.6305
+      ],
+      [
+        0.2787,
+        0.6035
+      ],
+      [
+        0.3539,
+        0.5675
+      ],
+      [
+        0.7338,
+        0.5675
+      ],
+      [
+        0.9175,
+        0.3695
+      ]
+    ],
+    "stops": [
+      {
+        "x": 0.0825,
+        "y": 0.3695,
+        "town": "Newaygo, Michigan",
+        "kind": "start",
+        "sessions": [
+          {
+            "network": "AC / destination",
+            "minutes": 13,
+            "socStart": 98,
+            "socEnd": 100
+          }
+        ]
+      }
+    ],
+    "kmPerPx": 0.0134,
+    "plotted": true,
+    "track": 3
   }
 ]
