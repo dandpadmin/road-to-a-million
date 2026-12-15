@@ -504,7 +504,7 @@ function DayMap({ map, right, tone, titleTone }) {
             so the two figures share an edge and read as a pair. */}
         <div style={{ flex: '0 0 auto', display: 'grid', gap: 5, justifyItems: 'end', textAlign: 'right' }}>
           <span style={{ color: T1, whiteSpace: 'nowrap' }}>{map.km.toLocaleString()} km</span>
-          {map.chargeMinutes > 0 && <span style={{ color: TC, whiteSpace: 'nowrap' }}>{plugged(map.chargeMinutes)}</span>}
+          {map.chargeMinutes > 0 && <span style={{ color: TC, whiteSpace: 'nowrap' }}>{plugged(map.chargeMinutes)} charging</span>}
           <span style={{ whiteSpace: 'nowrap' }}>{(map.chargeStops ?? stops.filter(s => s.kind === 'charge').length).toLocaleString()} stops</span>
         </div>
       </div>
@@ -584,6 +584,10 @@ function DayStrip({ rows, activeKey, onSelect }) {
               <span style={{ fontFamily: 'var(--font-mono)', fontWeight: 600, fontSize: 15, fontVariantNumeric: 'tabular-nums', color: on ? NAVY : INK }}>{r.km} <span style={{ fontFamily: HEAD_FONT, fontSize: 12, color: on ? dim : BRONZE_D }}>km</span></span>
               {/* Always drawn, so every tab is the same height; a day without charging shows a dash. */}
               <span style={{ fontFamily: HEAD_FONT, fontWeight: 600, fontSize: 13, letterSpacing: '-.01em', color: on ? NAVY : (r.chargeMinutes > 0 ? CYAN_D : INK_3) }}>{r.chargeMinutes > 0 ? plugged(r.chargeMinutes) : r.chargeMinutes === 0 ? 'No charging' : '—'}</span>
+              {/* Says what the time is: without it, it reads as driving time. Its own
+                  line because the tab is too narrow for "10h 02m charging". Always drawn
+                  (blank when there's no time) so every tab stays the same height. */}
+              <span style={{ fontFamily: HEAD_FONT, fontWeight: 600, fontSize: 11, lineHeight: 1, marginTop: -2, letterSpacing: '-.01em', color: on ? dim : BRONZE_D }}>{r.chargeMinutes > 0 ? 'charging' : '\u00a0'}</span>
               {on && (
                 /* The neck: fills the space down to the map's outline and flares
                    out into it. Fillets are page-coloured quarter circles. */
@@ -656,7 +660,7 @@ function DayList({ rows, activeKey, onSelect, onLatest, following }) {
               </div>
               <div className="rtam-dl-date" style={{ fontFamily: HEAD_FONT, fontSize: 13, fontWeight: 600, letterSpacing: '-.01em', color: INK_3 }}>{r.date}</div>
               <div className="rtam-dl-km" style={{ fontSize: 14, fontWeight: 600, fontVariantNumeric: 'tabular-nums', textAlign: 'right', color: INK }}>{r.km} <span style={{ color: BRONZE_D, fontSize: 9, letterSpacing: '.16em' }}>KM</span>
-                {r.chargeMinutes > 0 && <div className="rtam-dl-charge" style={{ marginTop: 3, fontSize: 12, fontWeight: 600, letterSpacing: '0', color: CYAN_D }}>{plugged(r.chargeMinutes)} <span style={{ color: BRONZE_D, fontSize: 9, letterSpacing: '.16em' }}>CHG</span></div>}
+                {r.chargeMinutes > 0 && <div className="rtam-dl-charge" style={{ marginTop: 3, fontSize: 12, fontWeight: 600, letterSpacing: '0', color: CYAN_D }}>{plugged(r.chargeMinutes)} <span style={{ color: BRONZE_D, fontSize: 9, letterSpacing: '.16em' }}>CHARGING</span></div>}
               </div>
               {r.plotted
                 ? <div className="rtam-dl-loc" style={{ fontFamily: HEAD_FONT, fontWeight: 600, gridColumn: '2 / -1', fontSize: 14, lineHeight: 1.5, letterSpacing: '-.01em', color: active ? INK : INK_2 }}>{routeLabel(r.from, r.to, r.province)}</div>
