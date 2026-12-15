@@ -31,5 +31,12 @@
 {"id":"111302549","s":1797037651,"e":1797038459,"kwh":29.72,"cost":11,"sc":true,"soc0":15,"soc1":63,"kw":null,"prov":"Ontario","town":"Windsor"},
 {"id":"111348650","s":1797095409,"e":1797096414,"kwh":33.42,"cost":18.62,"sc":true,"soc0":21,"soc1":75,"kw":null,"prov":"Michigan","town":"Brighton"},
 {"id":"111384090","s":1797112034,"e":1797139888,"kwh":56.72,"cost":null,"sc":false,"soc0":8,"soc1":100,"kw":null,"prov":"Michigan","town":"Newaygo"},
-{"id":"111402023","s":1797164071,"e":1797164840,"kwh":0.94,"cost":null,"sc":false,"soc0":98,"soc1":100,"kw":null,"prov":"Michigan","town":"Newaygo"}
+{"id":"111402023","s":1797164071,"e":1797164840,"kwh":0.94,"cost":null,"sc":false,"soc0":98,"soc1":100,"kw":null,"prov":"Michigan","town":"Newaygo"},
+{"id":"111411997","s":1797178153,"e":1797178593,"kwh":11.92,"cost":6.18,"sc":true,"soc0":25,"soc1":44,"kw":null,"prov":"Michigan","town":"Gaylord"},
+{"id":"111415201","s":1797181545,"e":1797183068,"kwh":44.35,"cost":22.43,"sc":true,"soc0":16,"soc1":88,"kw":null,"prov":"Michigan","town":"Mackinaw City"},
+{"id":"111422105","s":1797190955,"e":1797192556,"kwh":47.7,"cost":18.6,"sc":true,"soc0":9,"soc1":87,"kw":null,"prov":"Michigan","town":"Escanaba"},
+{"id":"111430487","s":1797201545,"e":1797203705,"kwh":51.74,"cost":22.25,"sc":true,"soc0":11,"soc1":95,"kw":null,"prov":"Wisconsin","town":"Minocqua"},
+{"id":"111439231","s":1797213726,"e":1797215459,"kwh":45.19,"cost":15.75,"sc":true,"soc0":16,"soc1":89,"kw":null,"prov":"Minnesota","town":"Duluth"},
+{"id":"111448922","s":1797224906,"e":1797226635,"kwh":51.4,"cost":22.88,"sc":true,"soc0":3,"soc1":86,"kw":null,"prov":"Minnesota","town":"Bemidji"},
+{"id":"111455035","s":1797232958,"e":1797234761,"kwh":46.48,"cost":20.49,"sc":true,"soc0":16,"soc1":92,"kw":null,"prov":"North Dakota","town":"Grand Forks"}
 ]

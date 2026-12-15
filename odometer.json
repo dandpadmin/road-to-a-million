@@ -1,260 +1,275 @@
 {
   "odometer": 65245,
   "goal": 1000000,
-  "day": 104,
-  "province": "Michigan",
-  "route": "Newaygo, Michigan",
+  "day": 105,
+  "province": "Manitoba",
+  "route": "Winkler, Manitoba",
   "today": 392,
   "best": 1715,
   "bestDay": 81,
   "avgPerDay": 623,
-  "chargeSessions": 2,
+  "chargeSessions": 3,
   "chargeSupercharger": 2,
-  "chargeOther": 0,
-  "chargeLifetime": 414,
+  "chargeOther": 1,
+  "chargeLifetime": 415,
   "chargeLifetimeSupercharger": 306,
-  "chargeLifetimeOther": 108,
+  "chargeLifetimeOther": 109,
   "dayMap": {
-    "key": "2026-12-13",
-    "day": 103,
-    "date": "Dec 13",
-    "label": "Day 103 · Dec 13",
-    "km": 12,
-    "from": "Newaygo, Michigan",
-    "to": "Newaygo, Michigan",
-    "corridor": "Newaygo, Michigan",
-    "province": "Michigan",
-    "chargeStops": 1,
-    "chargeMinutes": 13,
+    "key": "2026-12-14",
+    "day": 104,
+    "date": "Dec 14",
+    "label": "Day 104 · Dec 14",
+    "km": 392,
+    "from": "Bemidji, Minnesota",
+    "to": "Winkler, Manitoba",
+    "corridor": "Winkler, Manitoba",
+    "province": "Manitoba",
+    "chargeStops": 2,
+    "chargeMinutes": 59,
     "note": "Town level · delayed 24h",
     "path": [
       [
-        0.0825,
-        0.3695
+        0.8428,
+        0.95
       ],
       [
-        0.2286,
-        0.6305
+        0.8253,
+        0.9431
       ],
       [
-        0.2787,
-        0.6035
+        0.8062,
+        0.9429
       ],
       [
-        0.3539,
-        0.5675
+        0.8006,
+        0.9402
       ],
       [
-        0.7338,
-        0.5675
+        0.7892,
+        0.9397
       ],
       [
-        0.9175,
-        0.3695
+        0.7719,
+        0.9328
+      ],
+      [
+        0.7607,
+        0.9346
+      ],
+      [
+        0.737,
+        0.9328
+      ],
+      [
+        0.7306,
+        0.9384
+      ],
+      [
+        0.7157,
+        0.9346
+      ],
+      [
+        0.6708,
+        0.9336
+      ],
+      [
+        0.6617,
+        0.9211
+      ],
+      [
+        0.6253,
+        0.8825
+      ],
+      [
+        0.5968,
+        0.8632
+      ],
+      [
+        0.5858,
+        0.8531
+      ],
+      [
+        0.5654,
+        0.8446
+      ],
+      [
+        0.5356,
+        0.8131
+      ],
+      [
+        0.4754,
+        0.8121
+      ],
+      [
+        0.4607,
+        0.8176
+      ],
+      [
+        0.382,
+        0.8176
+      ],
+      [
+        0.3559,
+        0.8129
+      ],
+      [
+        0.3557,
+        0.8065
+      ],
+      [
+        0.3534,
+        0.8044
+      ],
+      [
+        0.3533,
+        0.7737
+      ],
+      [
+        0.3483,
+        0.7382
+      ],
+      [
+        0.3501,
+        0.6906
+      ],
+      [
+        0.3343,
+        0.6525
+      ],
+      [
+        0.3326,
+        0.6376
+      ],
+      [
+        0.3277,
+        0.6249
+      ],
+      [
+        0.3273,
+        0.4471
+      ],
+      [
+        0.3296,
+        0.3338
+      ],
+      [
+        0.3266,
+        0.2922
+      ],
+      [
+        0.3189,
+        0.2631
+      ],
+      [
+        0.3184,
+        0.2165
+      ],
+      [
+        0.3129,
+        0.1919
+      ],
+      [
+        0.3123,
+        0.1763
+      ],
+      [
+        0.3175,
+        0.1532
+      ],
+      [
+        0.3141,
+        0.1313
+      ],
+      [
+        0.3006,
+        0.0834
+      ],
+      [
+        0.2987,
+        0.055
+      ],
+      [
+        0.2128,
+        0.054
+      ],
+      [
+        0.2013,
+        0.0577
+      ],
+      [
+        0.1963,
+        0.054
+      ],
+      [
+        0.1597,
+        0.054
+      ],
+      [
+        0.1583,
+        0.0558
+      ],
+      [
+        0.1577,
+        0.0542
+      ],
+      [
+        0.1583,
+        0.0561
+      ],
+      [
+        0.1684,
+        0.05
       ]
     ],
     "stops": [
       {
-        "x": 0.0825,
-        "y": 0.3695,
-        "town": "Newaygo, Michigan",
+        "x": 0.8428,
+        "y": 0.95,
+        "town": "Bemidji, Minnesota",
         "kind": "start",
         "sessions": [
           {
+            "network": "Supercharger",
+            "minutes": 29,
+            "socStart": 3,
+            "socEnd": 86
+          }
+        ]
+      },
+      {
+        "x": 0.1684,
+        "y": 0.05,
+        "town": "Winkler, Manitoba",
+        "kind": "end",
+        "sessions": [
+          {
             "network": "AC / destination",
-            "minutes": 13,
-            "socStart": 98,
+            "minutes": 543,
+            "socStart": 13,
             "socEnd": 100
+          }
+        ]
+      },
+      {
+        "x": 0.3483,
+        "y": 0.7382,
+        "town": "Grand Forks, North Dakota",
+        "kind": "charge",
+        "sessions": [
+          {
+            "network": "Supercharger",
+            "minutes": 30,
+            "socStart": 16,
+            "socEnd": 92
           }
         ]
       }
     ],
-    "kmPerPx": 0.0134,
+    "kmPerPx": 0.4558,
     "plotted": true,
     "track": 3
   },
   "dayMaps": [
-    {
-      "key": "2026-11-14",
-      "day": 74,
-      "date": "Nov 14",
-      "label": "Day 74 · Nov 14",
-      "km": 131,
-      "from": "San Antonio, Texas",
-      "to": "Austin, Texas",
-      "corridor": "Austin, Texas",
-      "province": "Texas",
-      "chargeStops": 2,
-      "chargeMinutes": 34,
-      "note": "Town level · delayed 24h",
-      "path": [
-        [
-          0.2656,
-          0.95
-        ],
-        [
-          0.2781,
-          0.9382
-        ],
-        [
-          0.2818,
-          0.9303
-        ],
-        [
-          0.2771,
-          0.9163
-        ],
-        [
-          0.2756,
-          0.8982
-        ],
-        [
-          0.2803,
-          0.8825
-        ],
-        [
-          0.2793,
-          0.8746
-        ],
-        [
-          0.2821,
-          0.8724
-        ],
-        [
-          0.3027,
-          0.8763
-        ],
-        [
-          0.3273,
-          0.8741
-        ],
-        [
-          0.3314,
-          0.8696
-        ],
-        [
-          0.3342,
-          0.8572
-        ],
-        [
-          0.3379,
-          0.8521
-        ],
-        [
-          0.3619,
-          0.8296
-        ],
-        [
-          0.3775,
-          0.8066
-        ],
-        [
-          0.4028,
-          0.7835
-        ],
-        [
-          0.4152,
-          0.7644
-        ],
-        [
-          0.4729,
-          0.7087
-        ],
-        [
-          0.4872,
-          0.6901
-        ],
-        [
-          0.5159,
-          0.6727
-        ],
-        [
-          0.5203,
-          0.6654
-        ],
-        [
-          0.5231,
-          0.6468
-        ],
-        [
-          0.5402,
-          0.6181
-        ],
-        [
-          0.5592,
-          0.5709
-        ],
-        [
-          0.6272,
-          0.4612
-        ],
-        [
-          0.6387,
-          0.4376
-        ],
-        [
-          0.6518,
-          0.392
-        ],
-        [
-          0.6587,
-          0.3346
-        ],
-        [
-          0.6736,
-          0.2913
-        ],
-        [
-          0.6936,
-          0.2204
-        ],
-        [
-          0.7091,
-          0.1484
-        ],
-        [
-          0.7331,
-          0.1063
-        ],
-        [
-          0.7331,
-          0.05
-        ]
-      ],
-      "stops": [
-        {
-          "x": 0.2656,
-          "y": 0.95,
-          "town": "San Antonio, Texas",
-          "kind": "start",
-          "sessions": [
-            {
-              "network": "Supercharger",
-              "minutes": 25,
-              "socStart": 20,
-              "socEnd": 90
-            }
-          ]
-        },
-        {
-          "x": 0.7331,
-          "y": 0.05,
-          "town": "Austin, Texas",
-          "kind": "end",
-          "sessions": [
-            {
-              "network": "Supercharger",
-              "minutes": 9,
-              "socStart": 62,
-              "socEnd": 88
-            }
-          ]
-        }
-      ],
-      "kmPerPx": 0.2145,
-      "plotted": true,
-      "track": 3
-    },
     {
       "key": "2026-11-15",
       "day": 75,
@@ -10115,44 +10130,476 @@
       "day": 103,
       "date": "Dec 13",
       "label": "Day 103 · Dec 13",
-      "km": 12,
+      "km": 1319,
       "from": "Newaygo, Michigan",
-      "to": "Newaygo, Michigan",
-      "corridor": "Newaygo, Michigan",
-      "province": "Michigan",
-      "chargeStops": 1,
-      "chargeMinutes": 13,
+      "to": "Bemidji, Minnesota",
+      "corridor": "Bemidji, Minnesota",
+      "province": "Minnesota",
+      "chargeStops": 6,
+      "chargeMinutes": 137,
       "note": "Town level · delayed 24h",
       "path": [
         [
-          0.0825,
-          0.3695
+          0.8483,
+          0.8923
         ],
         [
-          0.2286,
-          0.6305
+          0.8498,
+          0.8951
         ],
         [
-          0.2787,
-          0.6035
+          0.856,
+          0.8952
         ],
         [
-          0.3539,
-          0.5675
+          0.857,
+          0.8925
         ],
         [
-          0.7338,
-          0.5675
+          0.8643,
+          0.8916
         ],
         [
-          0.9175,
-          0.3695
+          0.8654,
+          0.8845
+        ],
+        [
+          0.8718,
+          0.8845
+        ],
+        [
+          0.8673,
+          0.8386
+        ],
+        [
+          0.8672,
+          0.8112
+        ],
+        [
+          0.873,
+          0.7573
+        ],
+        [
+          0.8816,
+          0.738
+        ],
+        [
+          0.8783,
+          0.7207
+        ],
+        [
+          0.8804,
+          0.7063
+        ],
+        [
+          0.8782,
+          0.6928
+        ],
+        [
+          0.8824,
+          0.6719
+        ],
+        [
+          0.8963,
+          0.6482
+        ],
+        [
+          0.9049,
+          0.6201
+        ],
+        [
+          0.9162,
+          0.5958
+        ],
+        [
+          0.9233,
+          0.5959
+        ],
+        [
+          0.9236,
+          0.5932
+        ],
+        [
+          0.9264,
+          0.5931
+        ],
+        [
+          0.927,
+          0.5852
+        ],
+        [
+          0.9409,
+          0.5856
+        ],
+        [
+          0.9425,
+          0.561
+        ],
+        [
+          0.95,
+          0.5445
+        ],
+        [
+          0.9454,
+          0.4632
+        ],
+        [
+          0.9385,
+          0.4555
+        ],
+        [
+          0.9354,
+          0.4451
+        ],
+        [
+          0.9375,
+          0.4248
+        ],
+        [
+          0.9334,
+          0.4249
+        ],
+        [
+          0.9287,
+          0.4211
+        ],
+        [
+          0.9279,
+          0.4162
+        ],
+        [
+          0.9213,
+          0.4102
+        ],
+        [
+          0.9133,
+          0.3949
+        ],
+        [
+          0.8988,
+          0.3845
+        ],
+        [
+          0.8914,
+          0.3838
+        ],
+        [
+          0.8846,
+          0.3783
+        ],
+        [
+          0.8767,
+          0.3761
+        ],
+        [
+          0.8309,
+          0.377
+        ],
+        [
+          0.8253,
+          0.3978
+        ],
+        [
+          0.8095,
+          0.4025
+        ],
+        [
+          0.8062,
+          0.4068
+        ],
+        [
+          0.8024,
+          0.4072
+        ],
+        [
+          0.797,
+          0.4152
+        ],
+        [
+          0.7856,
+          0.4139
+        ],
+        [
+          0.7808,
+          0.4178
+        ],
+        [
+          0.7758,
+          0.4153
+        ],
+        [
+          0.7704,
+          0.4181
+        ],
+        [
+          0.747,
+          0.4164
+        ],
+        [
+          0.7448,
+          0.4114
+        ],
+        [
+          0.7407,
+          0.4109
+        ],
+        [
+          0.7307,
+          0.4451
+        ],
+        [
+          0.7113,
+          0.454
+        ],
+        [
+          0.6993,
+          0.4539
+        ],
+        [
+          0.6946,
+          0.4561
+        ],
+        [
+          0.6754,
+          0.4424
+        ],
+        [
+          0.6537,
+          0.4341
+        ],
+        [
+          0.6511,
+          0.4277
+        ],
+        [
+          0.6479,
+          0.4276
+        ],
+        [
+          0.6469,
+          0.4231
+        ],
+        [
+          0.6311,
+          0.4114
+        ],
+        [
+          0.6261,
+          0.4159
+        ],
+        [
+          0.6,
+          0.4062
+        ],
+        [
+          0.5651,
+          0.4062
+        ],
+        [
+          0.5537,
+          0.4089
+        ],
+        [
+          0.5469,
+          0.4137
+        ],
+        [
+          0.5413,
+          0.413
+        ],
+        [
+          0.5389,
+          0.4152
+        ],
+        [
+          0.5334,
+          0.4133
+        ],
+        [
+          0.5232,
+          0.4162
+        ],
+        [
+          0.5192,
+          0.4213
+        ],
+        [
+          0.5042,
+          0.4159
+        ],
+        [
+          0.4924,
+          0.4188
+        ],
+        [
+          0.4882,
+          0.4143
+        ],
+        [
+          0.4778,
+          0.412
+        ],
+        [
+          0.4721,
+          0.4193
+        ],
+        [
+          0.4693,
+          0.4159
+        ],
+        [
+          0.4432,
+          0.4159
+        ],
+        [
+          0.4389,
+          0.4133
+        ],
+        [
+          0.4297,
+          0.3731
+        ],
+        [
+          0.4241,
+          0.3661
+        ],
+        [
+          0.4234,
+          0.3569
+        ],
+        [
+          0.4197,
+          0.352
+        ],
+        [
+          0.4193,
+          0.3262
+        ],
+        [
+          0.4146,
+          0.3211
+        ],
+        [
+          0.4096,
+          0.3198
+        ],
+        [
+          0.4061,
+          0.311
+        ],
+        [
+          0.399,
+          0.3102
+        ],
+        [
+          0.3984,
+          0.2989
+        ],
+        [
+          0.3867,
+          0.2988
+        ],
+        [
+          0.3863,
+          0.2921
+        ],
+        [
+          0.3719,
+          0.2931
+        ],
+        [
+          0.3602,
+          0.2866
+        ],
+        [
+          0.3486,
+          0.286
+        ],
+        [
+          0.3398,
+          0.2894
+        ],
+        [
+          0.3305,
+          0.282
+        ],
+        [
+          0.3216,
+          0.2832
+        ],
+        [
+          0.3177,
+          0.2795
+        ],
+        [
+          0.3121,
+          0.2789
+        ],
+        [
+          0.2955,
+          0.2537
+        ],
+        [
+          0.2951,
+          0.2409
+        ],
+        [
+          0.2898,
+          0.2396
+        ],
+        [
+          0.2812,
+          0.2324
+        ],
+        [
+          0.2312,
+          0.2302
+        ],
+        [
+          0.2219,
+          0.213
+        ],
+        [
+          0.1941,
+          0.1773
+        ],
+        [
+          0.1512,
+          0.139
+        ],
+        [
+          0.1459,
+          0.136
+        ],
+        [
+          0.1396,
+          0.1371
+        ],
+        [
+          0.1339,
+          0.1437
+        ],
+        [
+          0.1121,
+          0.134
+        ],
+        [
+          0.0614,
+          0.1249
+        ],
+        [
+          0.0507,
+          0.1134
+        ],
+        [
+          0.0511,
+          0.1048
         ]
       ],
       "stops": [
         {
-          "x": 0.0825,
-          "y": 0.3695,
+          "x": 0.8483,
+          "y": 0.8923,
           "town": "Newaygo, Michigan",
           "kind": "start",
           "sessions": [
@@ -10163,15 +10610,347 @@
               "socEnd": 100
             }
           ]
+        },
+        {
+          "x": 0.0511,
+          "y": 0.1048,
+          "town": "Bemidji, Minnesota",
+          "kind": "end",
+          "sessions": []
+        },
+        {
+          "x": 0.9398,
+          "y": 0.5812,
+          "town": "Gaylord, Michigan",
+          "kind": "charge",
+          "sessions": [
+            {
+              "network": "Supercharger",
+              "minutes": 7,
+              "socStart": 25,
+              "socEnd": 44
+            }
+          ]
+        },
+        {
+          "x": 0.9354,
+          "y": 0.4451,
+          "town": "Mackinaw City, Michigan",
+          "kind": "charge",
+          "sessions": [
+            {
+              "network": "Supercharger",
+              "minutes": 25,
+              "socStart": 16,
+              "socEnd": 88
+            }
+          ]
+        },
+        {
+          "x": 0.7307,
+          "y": 0.4451,
+          "town": "Escanaba, Michigan",
+          "kind": "charge",
+          "sessions": [
+            {
+              "network": "Supercharger",
+              "minutes": 27,
+              "socStart": 9,
+              "socEnd": 87
+            }
+          ]
+        },
+        {
+          "x": 0.5042,
+          "y": 0.4159,
+          "town": "Minocqua, Wisconsin",
+          "kind": "charge",
+          "sessions": [
+            {
+              "network": "Supercharger",
+              "minutes": 36,
+              "socStart": 11,
+              "socEnd": 95
+            }
+          ]
+        },
+        {
+          "x": 0.2951,
+          "y": 0.2409,
+          "town": "Duluth, Minnesota",
+          "kind": "charge",
+          "sessions": [
+            {
+              "network": "Supercharger",
+              "minutes": 29,
+              "socStart": 16,
+              "socEnd": 89
+            }
+          ]
         }
       ],
-      "kmPerPx": 0.0134,
+      "kmPerPx": 1.241,
+      "plotted": true,
+      "track": 3
+    },
+    {
+      "key": "2026-12-14",
+      "day": 104,
+      "date": "Dec 14",
+      "label": "Day 104 · Dec 14",
+      "km": 392,
+      "from": "Bemidji, Minnesota",
+      "to": "Winkler, Manitoba",
+      "corridor": "Winkler, Manitoba",
+      "province": "Manitoba",
+      "chargeStops": 2,
+      "chargeMinutes": 59,
+      "note": "Town level · delayed 24h",
+      "path": [
+        [
+          0.8428,
+          0.95
+        ],
+        [
+          0.8253,
+          0.9431
+        ],
+        [
+          0.8062,
+          0.9429
+        ],
+        [
+          0.8006,
+          0.9402
+        ],
+        [
+          0.7892,
+          0.9397
+        ],
+        [
+          0.7719,
+          0.9328
+        ],
+        [
+          0.7607,
+          0.9346
+        ],
+        [
+          0.737,
+          0.9328
+        ],
+        [
+          0.7306,
+          0.9384
+        ],
+        [
+          0.7157,
+          0.9346
+        ],
+        [
+          0.6708,
+          0.9336
+        ],
+        [
+          0.6617,
+          0.9211
+        ],
+        [
+          0.6253,
+          0.8825
+        ],
+        [
+          0.5968,
+          0.8632
+        ],
+        [
+          0.5858,
+          0.8531
+        ],
+        [
+          0.5654,
+          0.8446
+        ],
+        [
+          0.5356,
+          0.8131
+        ],
+        [
+          0.4754,
+          0.8121
+        ],
+        [
+          0.4607,
+          0.8176
+        ],
+        [
+          0.382,
+          0.8176
+        ],
+        [
+          0.3559,
+          0.8129
+        ],
+        [
+          0.3557,
+          0.8065
+        ],
+        [
+          0.3534,
+          0.8044
+        ],
+        [
+          0.3533,
+          0.7737
+        ],
+        [
+          0.3483,
+          0.7382
+        ],
+        [
+          0.3501,
+          0.6906
+        ],
+        [
+          0.3343,
+          0.6525
+        ],
+        [
+          0.3326,
+          0.6376
+        ],
+        [
+          0.3277,
+          0.6249
+        ],
+        [
+          0.3273,
+          0.4471
+        ],
+        [
+          0.3296,
+          0.3338
+        ],
+        [
+          0.3266,
+          0.2922
+        ],
+        [
+          0.3189,
+          0.2631
+        ],
+        [
+          0.3184,
+          0.2165
+        ],
+        [
+          0.3129,
+          0.1919
+        ],
+        [
+          0.3123,
+          0.1763
+        ],
+        [
+          0.3175,
+          0.1532
+        ],
+        [
+          0.3141,
+          0.1313
+        ],
+        [
+          0.3006,
+          0.0834
+        ],
+        [
+          0.2987,
+          0.055
+        ],
+        [
+          0.2128,
+          0.054
+        ],
+        [
+          0.2013,
+          0.0577
+        ],
+        [
+          0.1963,
+          0.054
+        ],
+        [
+          0.1597,
+          0.054
+        ],
+        [
+          0.1583,
+          0.0558
+        ],
+        [
+          0.1577,
+          0.0542
+        ],
+        [
+          0.1583,
+          0.0561
+        ],
+        [
+          0.1684,
+          0.05
+        ]
+      ],
+      "stops": [
+        {
+          "x": 0.8428,
+          "y": 0.95,
+          "town": "Bemidji, Minnesota",
+          "kind": "start",
+          "sessions": [
+            {
+              "network": "Supercharger",
+              "minutes": 29,
+              "socStart": 3,
+              "socEnd": 86
+            }
+          ]
+        },
+        {
+          "x": 0.1684,
+          "y": 0.05,
+          "town": "Winkler, Manitoba",
+          "kind": "end",
+          "sessions": [
+            {
+              "network": "AC / destination",
+              "minutes": 543,
+              "socStart": 13,
+              "socEnd": 100
+            }
+          ]
+        },
+        {
+          "x": 0.3483,
+          "y": 0.7382,
+          "town": "Grand Forks, North Dakota",
+          "kind": "charge",
+          "sessions": [
+            {
+              "network": "Supercharger",
+              "minutes": 30,
+              "socStart": 16,
+              "socEnd": 92
+            }
+          ]
+        }
+      ],
+      "kmPerPx": 0.4558,
       "plotted": true,
       "track": 3
     }
   ],
   "asOf": "2026-12-14",
-  "updatedAt": "2026-12-14T14:08:57.448Z",
+  "updatedAt": "2026-12-15T11:28:27.330Z",
   "embargoHours": 0,
   "locationEmbargoHours": 24,
   "liveKm": true,
@@ -14497,9 +15276,99 @@
           "town": "Newaygo",
           "day": 102,
           "date": "Dec 12"
+        },
+        {
+          "t": 1.9,
+          "wh": 182,
+          "km": 229,
+          "prov": "Michigan",
+          "ctry": "US",
+          "town": "Gaylord",
+          "day": 103,
+          "date": "Dec 13"
+        },
+        {
+          "t": 3.1,
+          "wh": 162,
+          "km": 95,
+          "prov": "Michigan",
+          "ctry": "US",
+          "town": "Mackinaw City",
+          "day": 103,
+          "date": "Dec 13"
+        },
+        {
+          "t": 2.5,
+          "wh": 196,
+          "km": 238,
+          "prov": "Michigan",
+          "ctry": "US",
+          "town": "Escanaba",
+          "day": 103,
+          "date": "Dec 13"
+        },
+        {
+          "t": -3.4,
+          "wh": 189,
+          "km": 232,
+          "prov": "Wisconsin",
+          "ctry": "US",
+          "town": "Minocqua",
+          "day": 103,
+          "date": "Dec 13"
+        },
+        {
+          "t": -6.5,
+          "wh": 177,
+          "km": 265,
+          "prov": "Minnesota",
+          "ctry": "US",
+          "town": "Duluth",
+          "day": 103,
+          "date": "Dec 13"
+        },
+        {
+          "t": -9.9,
+          "wh": 202,
+          "km": 244,
+          "prov": "Minnesota",
+          "ctry": "US",
+          "town": "Bemidji",
+          "day": 103,
+          "date": "Dec 13"
+        },
+        {
+          "t": -11.1,
+          "wh": 219,
+          "km": 189,
+          "prov": "North Dakota",
+          "ctry": "US",
+          "town": "Grand Forks",
+          "day": 104,
+          "date": "Dec 14"
+        },
+        {
+          "t": -11.7,
+          "wh": 222,
+          "km": 129,
+          "prov": "Manitoba",
+          "ctry": "CA",
+          "town": "Emerson",
+          "day": 104,
+          "date": "Dec 14"
+        },
+        {
+          "t": -11.1,
+          "wh": 231,
+          "km": 70,
+          "prov": "Manitoba",
+          "ctry": "CA",
+          "town": "Winkler",
+          "day": 104,
+          "date": "Dec 14"
         }
       ],
-      "median": 152,
+      "median": 153,
       "best": 49,
       "worst": 311,
       "provinces": [
@@ -14547,9 +15416,22 @@
         "Ohio",
         "Pennsylvania",
         "New Hampshire",
-        "Michigan"
+        "Michigan",
+        "Wisconsin",
+        "Minnesota",
+        "North Dakota"
       ],
       "trend": [
+        {
+          "t": -11,
+          "wh": 222,
+          "n": 3
+        },
+        {
+          "t": -3,
+          "wh": 164,
+          "n": 3
+        },
         {
           "t": -1,
           "wh": 178,
@@ -14558,12 +15440,12 @@
         {
           "t": 1,
           "wh": 179,
-          "n": 20
+          "n": 21
         },
         {
           "t": 3,
           "wh": 185,
-          "n": 15
+          "n": 17
         },
         {
           "t": 5,
@@ -17921,9 +18803,86 @@
               "town": "Brighton",
               "day": 102,
               "date": "Dec 12"
+            },
+            {
+              "min": 7,
+              "kwh": 11.9,
+              "soc0": 25,
+              "soc1": 44,
+              "prov": "Michigan",
+              "ctry": "US",
+              "town": "Gaylord",
+              "day": 103,
+              "date": "Dec 13"
+            },
+            {
+              "min": 25,
+              "kwh": 44.4,
+              "soc0": 16,
+              "soc1": 88,
+              "prov": "Michigan",
+              "ctry": "US",
+              "town": "Mackinaw City",
+              "day": 103,
+              "date": "Dec 13"
+            },
+            {
+              "min": 27,
+              "kwh": 47.7,
+              "soc0": 9,
+              "soc1": 87,
+              "prov": "Michigan",
+              "ctry": "US",
+              "town": "Escanaba",
+              "day": 103,
+              "date": "Dec 13"
+            },
+            {
+              "min": 36,
+              "kwh": 51.7,
+              "soc0": 11,
+              "soc1": 95,
+              "prov": "Wisconsin",
+              "ctry": "US",
+              "town": "Minocqua",
+              "day": 103,
+              "date": "Dec 13"
+            },
+            {
+              "min": 29,
+              "kwh": 45.2,
+              "soc0": 16,
+              "soc1": 89,
+              "prov": "Minnesota",
+              "ctry": "US",
+              "town": "Duluth",
+              "day": 103,
+              "date": "Dec 13"
+            },
+            {
+              "min": 29,
+              "kwh": 51.4,
+              "soc0": 3,
+              "soc1": 86,
+              "prov": "Minnesota",
+              "ctry": "US",
+              "town": "Bemidji",
+              "day": 104,
+              "date": "Dec 14"
+            },
+            {
+              "min": 30,
+              "kwh": 46.5,
+              "soc0": 16,
+              "soc1": 92,
+              "prov": "North Dakota",
+              "ctry": "US",
+              "town": "Grand Forks",
+              "day": 104,
+              "date": "Dec 14"
             }
           ],
-          "n": 298,
+          "n": 305,
           "median": 16,
           "mean": 17,
           "shortest": {
@@ -19131,8 +20090,8 @@
     },
     "energy": {
       "used": 9998,
-      "added": 10731,
-      "overhead": 6.8,
+      "added": 10785,
+      "overhead": 7.3,
       "whPerKm": 156,
       "kmPerKwh": 6.4,
       "packKwh": 62,
@@ -19180,8 +20139,8 @@
         },
         {
           "soc": 55,
-          "kw": 89,
-          "n": 65
+          "kw": 87,
+          "n": 66
         },
         {
           "soc": 60,
@@ -19229,7 +20188,7 @@
           "n": 7
         }
       ],
-      "sessions": 406,
+      "sessions": 407,
       "note": "Average power per session, pooled by state of charge"
     },
     "battery": null,
@@ -19425,20 +20384,21 @@
       "key": "2026-12-14",
       "day": "Day 104",
       "date": "Dec 14",
-      "province": "—",
-      "from": "—",
-      "to": "—",
+      "province": "Manitoba",
+      "from": "Bemidji, Minnesota",
+      "to": "Winkler, Manitoba",
+      "plotted": true,
       "km": "392",
-      "chargeMinutes": 59,
+      "chargeMinutes": 602,
       "note": ""
     },
     {
       "key": "2026-12-13",
       "day": "Day 103",
       "date": "Dec 13",
-      "province": "Michigan",
+      "province": "Minnesota",
       "from": "Newaygo, Michigan",
-      "to": "Newaygo, Michigan",
+      "to": "Bemidji, Minnesota",
       "plotted": true,
       "km": "1,319",
       "chargeMinutes": 137,
@@ -19541,18 +20501,18 @@
     }
   ],
   "charging": {
-    "through": "2026-12-13",
-    "sessions": 407,
-    "supercharger": 299,
+    "through": "2026-12-14",
+    "sessions": 414,
+    "supercharger": 306,
     "other": 108,
-    "priced": 298,
-    "kwh": 10560,
-    "cost": 4299.37,
-    "perKwh": 0.529,
-    "km": 63191,
-    "perKm": 0.068,
+    "priced": 305,
+    "kwh": 10859,
+    "cost": 4484.4,
+    "perKwh": 0.532,
+    "km": 64891,
+    "perKm": 0.069,
     "currency": "CAD",
-    "usd": 2389.81,
+    "usd": 2518.39,
     "usdUnconverted": 0,
     "byMonth": [
       {
@@ -19581,12 +20541,82 @@
       },
       {
         "month": "2026-12",
-        "sessions": 33,
-        "kwh": 690,
-        "cost": 214.44
+        "sessions": 40,
+        "kwh": 989,
+        "cost": 399.47
       }
     ],
     "recent": [
+      {
+        "date": "2026-12-14",
+        "town": "Grand Forks",
+        "prov": "North Dakota",
+        "kwh": 46.5,
+        "cost": 20.49,
+        "currency": "USD",
+        "costCad": 29.56,
+        "network": "Supercharger"
+      },
+      {
+        "date": "2026-12-14",
+        "town": "Bemidji",
+        "prov": "Minnesota",
+        "kwh": 51.4,
+        "cost": 22.88,
+        "currency": "USD",
+        "costCad": 33.01,
+        "network": "Supercharger"
+      },
+      {
+        "date": "2026-12-13",
+        "town": "Duluth",
+        "prov": "Minnesota",
+        "kwh": 45.2,
+        "cost": 15.75,
+        "currency": "USD",
+        "costCad": 22.63,
+        "network": "Supercharger"
+      },
+      {
+        "date": "2026-12-13",
+        "town": "Minocqua",
+        "prov": "Wisconsin",
+        "kwh": 51.7,
+        "cost": 22.25,
+        "currency": "USD",
+        "costCad": 31.98,
+        "network": "Supercharger"
+      },
+      {
+        "date": "2026-12-13",
+        "town": "Escanaba",
+        "prov": "Michigan",
+        "kwh": 47.7,
+        "cost": 18.6,
+        "currency": "USD",
+        "costCad": 26.73,
+        "network": "Supercharger"
+      },
+      {
+        "date": "2026-12-13",
+        "town": "Mackinaw City",
+        "prov": "Michigan",
+        "kwh": 44.4,
+        "cost": 22.43,
+        "currency": "USD",
+        "costCad": 32.23,
+        "network": "Supercharger"
+      },
+      {
+        "date": "2026-12-13",
+        "town": "Gaylord",
+        "prov": "Michigan",
+        "kwh": 11.9,
+        "cost": 6.18,
+        "currency": "USD",
+        "costCad": 8.88,
+        "network": "Supercharger"
+      },
       {
         "date": "2026-12-13",
         "town": "Newaygo",
@@ -19635,76 +20665,6 @@
         "cost": 8.4,
         "currency": "CAD",
         "costCad": 8.4,
-        "network": "Supercharger"
-      },
-      {
-        "date": "2026-12-11",
-        "town": "New Hamburg",
-        "prov": "Ontario",
-        "kwh": 1.2,
-        "cost": null,
-        "currency": "CAD",
-        "costCad": null,
-        "network": "Other"
-      },
-      {
-        "date": "2026-12-11",
-        "town": "Mississauga",
-        "prov": "Ontario",
-        "kwh": 29.6,
-        "cost": 9.55,
-        "currency": "CAD",
-        "costCad": 9.55,
-        "network": "Supercharger"
-      },
-      {
-        "date": "2026-12-11",
-        "town": "Port Hope",
-        "prov": "Ontario",
-        "kwh": 31.6,
-        "cost": 9.95,
-        "currency": "CAD",
-        "costCad": 9.95,
-        "network": "Supercharger"
-      },
-      {
-        "date": "2026-12-11",
-        "town": "Brockville",
-        "prov": "Ontario",
-        "kwh": 42.1,
-        "cost": 12.88,
-        "currency": "CAD",
-        "costCad": 12.88,
-        "network": "Supercharger"
-      },
-      {
-        "date": "2026-12-11",
-        "town": "Pointe-Claire",
-        "prov": "Quebec",
-        "kwh": 10.2,
-        "cost": 3.44,
-        "currency": "CAD",
-        "costCad": 3.44,
-        "network": "Supercharger"
-      },
-      {
-        "date": "2026-12-10",
-        "town": "Brossard",
-        "prov": "Quebec",
-        "kwh": 18.1,
-        "cost": 6.93,
-        "currency": "CAD",
-        "costCad": 6.93,
-        "network": "Supercharger"
-      },
-      {
-        "date": "2026-12-09",
-        "town": "Saint-Laurent",
-        "prov": "Quebec",
-        "kwh": 10.2,
-        "cost": 3.02,
-        "currency": "CAD",
-        "costCad": 3.02,
         "network": "Supercharger"
       }
     ]
