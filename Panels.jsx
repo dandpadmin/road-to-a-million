@@ -587,7 +587,7 @@ function DayStrip({ rows, activeKey, onSelect }) {
               {/* Says what the time is: without it, it reads as driving time. Its own
                   line because the tab is too narrow for "10h 02m charging". Always drawn
                   (blank when there's no time) so every tab stays the same height. */}
-              <span style={{ fontFamily: HEAD_FONT, fontWeight: 600, fontSize: 11, lineHeight: 1, marginTop: -2, letterSpacing: '-.01em', color: on ? dim : BRONZE_D }}>{r.chargeMinutes > 0 ? 'charging' : '\u00a0'}</span>
+              <span style={{ fontFamily: HEAD_FONT, fontWeight: 600, fontSize: 11, lineHeight: 1, marginTop: -2, letterSpacing: '-.01em', color: on ? NAVY : CYAN_D }}>{r.chargeMinutes > 0 ? 'charging' : '\u00a0'}</span>
               {on && (
                 /* The neck: fills the space down to the map's outline and flares
                    out into it. Fillets are page-coloured quarter circles. */
