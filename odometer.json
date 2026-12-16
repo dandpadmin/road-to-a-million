@@ -1,16 +1,16 @@
 {
-  "odometer": 65245,
+  "odometer": 65248,
   "goal": 1000000,
-  "day": 105,
+  "day": 106,
   "province": "Manitoba",
   "route": "Winkler, Manitoba",
-  "today": 392,
+  "today": 4,
   "best": 1715,
   "bestDay": 81,
-  "avgPerDay": 623,
-  "chargeSessions": 3,
-  "chargeSupercharger": 2,
-  "chargeOther": 1,
+  "avgPerDay": 617,
+  "chargeSessions": 0,
+  "chargeSupercharger": 0,
+  "chargeOther": 0,
   "chargeLifetime": 415,
   "chargeLifetimeSupercharger": 306,
   "chargeLifetimeOther": 109,
@@ -24,8 +24,8 @@
     "to": "Winkler, Manitoba",
     "corridor": "Winkler, Manitoba",
     "province": "Manitoba",
-    "chargeStops": 2,
-    "chargeMinutes": 59,
+    "chargeStops": 3,
+    "chargeMinutes": 602,
     "note": "Town level · delayed 24h",
     "path": [
       [
@@ -10703,8 +10703,8 @@
       "to": "Winkler, Manitoba",
       "corridor": "Winkler, Manitoba",
       "province": "Manitoba",
-      "chargeStops": 2,
-      "chargeMinutes": 59,
+      "chargeStops": 3,
+      "chargeMinutes": 602,
       "note": "Town level · delayed 24h",
       "path": [
         [
@@ -10949,8 +10949,8 @@
       "track": 3
     }
   ],
-  "asOf": "2026-12-14",
-  "updatedAt": "2026-12-15T11:28:27.330Z",
+  "asOf": "2026-12-15",
+  "updatedAt": "2026-12-16T05:57:42.111Z",
   "embargoHours": 0,
   "locationEmbargoHours": 24,
   "liveKm": true,
@@ -20053,11 +20053,22 @@
               "town": "Newaygo",
               "day": 102,
               "date": "Dec 12"
+            },
+            {
+              "min": 543,
+              "kwh": 54.3,
+              "soc0": 13,
+              "soc1": 100,
+              "prov": "Manitoba",
+              "ctry": "CA",
+              "town": "Winkler",
+              "day": 104,
+              "date": "Dec 14"
             }
           ],
-          "n": 25,
-          "median": 495,
-          "mean": 584,
+          "n": 26,
+          "median": 496,
+          "mean": 583,
           "shortest": {
             "min": 279,
             "kwh": 34.6,
@@ -20085,11 +20096,11 @@
       "nightMin": 240
     },
     "autopilot": {
-      "km": 59071,
+      "km": 59075,
       "pct": 92.1
     },
     "energy": {
-      "used": 9998,
+      "used": 9999,
       "added": 10785,
       "overhead": 7.3,
       "whPerKm": 156,
@@ -20228,11 +20239,6 @@
     ]
   },
   "days": [
-    {
-      "key": "2026-11-15",
-      "label": "D 75",
-      "km": 7
-    },
     {
       "key": "2026-11-16",
       "label": "D 76",
@@ -20377,9 +20383,25 @@
       "key": "2026-12-14",
       "label": "D 104",
       "km": 392
+    },
+    {
+      "key": "2026-12-15",
+      "label": "D 105",
+      "km": 4
     }
   ],
   "log": [
+    {
+      "key": "2026-12-15",
+      "day": "Day 105",
+      "date": "Dec 15",
+      "province": "—",
+      "from": "—",
+      "to": "—",
+      "km": "4",
+      "chargeMinutes": 0,
+      "note": ""
+    },
     {
       "key": "2026-12-14",
       "day": "Day 104",
@@ -20487,26 +20509,15 @@
       "km": "319",
       "chargeMinutes": 26,
       "note": ""
-    },
-    {
-      "key": "2026-12-05",
-      "day": "Day 95",
-      "date": "Dec 5",
-      "province": "Quebec",
-      "from": "Montréal, Quebec",
-      "to": "Montréal, Quebec",
-      "km": "2",
-      "chargeMinutes": 2,
-      "note": ""
     }
   ],
   "charging": {
     "through": "2026-12-14",
-    "sessions": 414,
+    "sessions": 415,
     "supercharger": 306,
-    "other": 108,
+    "other": 109,
     "priced": 305,
-    "kwh": 10859,
+    "kwh": 10913,
     "cost": 4484.4,
     "perKwh": 0.532,
     "km": 64891,
@@ -20541,12 +20552,22 @@
       },
       {
         "month": "2026-12",
-        "sessions": 40,
-        "kwh": 989,
+        "sessions": 41,
+        "kwh": 1043,
         "cost": 399.47
       }
     ],
     "recent": [
+      {
+        "date": "2026-12-14",
+        "town": "Winkler",
+        "prov": "Manitoba",
+        "kwh": 54.3,
+        "cost": null,
+        "currency": "CAD",
+        "costCad": null,
+        "network": "Other"
+      },
       {
         "date": "2026-12-14",
         "town": "Grand Forks",
@@ -20655,16 +20676,6 @@
         "cost": 11,
         "currency": "CAD",
         "costCad": 11,
-        "network": "Supercharger"
-      },
-      {
-        "date": "2026-12-11",
-        "town": "Ingersoll",
-        "prov": "Ontario",
-        "kwh": 28.7,
-        "cost": 8.4,
-        "currency": "CAD",
-        "costCad": 8.4,
         "network": "Supercharger"
       }
     ]
