@@ -551,6 +551,11 @@ function DayStrip({ rows, activeKey, onSelect }) {
   }, [activeKey]);
   const open = rows.find((r) => r.key && r.key === activeKey) || null;
   const FILL = DAY_HL, PAGE = NAVY, R = 10;
+  /* A row may carry a tag (the Shopify Break notice block sets "Holiday break" on
+     the days of a break): its number takes the tag colour, its outline turns cyan
+     and the tag gets a line of its own. The line is only drawn while some row has
+     a tag, so the dashboard's tabs are unchanged. */
+  const tagged = rows.some((r) => r.tag);
   return (
     <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: 10, minWidth: 0 }}>
       {/* One line, fixed height, so changing day never shifts the page; a
@@ -569,16 +574,17 @@ function DayStrip({ rows, activeKey, onSelect }) {
           const on = !!(r.key && r.key === activeKey);
           const dayNo = String(r.day || '').replace(/^\s*day\s*/i, '');
           const dim = on ? 'rgba(28,36,44,.72)' : INK_3;
+          const tagColor = r.tagColor || BRONZE_D;
           return (
             <button key={r.key || i} type="button" disabled={!can} data-open={on ? 'true' : 'false'} onClick={can ? () => onSelect(r.key) : undefined}
               title={can ? 'Show this day on the map' : 'No route yet for this day'}
               style={{ position: 'relative', flex: '0 0 112px', display: 'grid', gap: 3, alignContent: 'start', textAlign: 'left', cursor: can ? 'pointer' : 'default', opacity: can || on ? 1 : 0.55, fontFamily: 'inherit', padding: '10px 12px 9px', marginBottom: R, color: on ? NAVY : INK,
                 ...(on
                   ? { background: FILL, border: '2px solid ' + FILL, borderBottom: 0, borderRadius: R + 'px ' + R + 'px 0 0' }
-                  : { background: 'transparent', border: '1px solid ' + HAIR, borderRadius: 8 }) }}>
+                  : { background: 'transparent', border: '1px solid ' + (r.tag ? CYAN_D : HAIR), borderRadius: 8 }) }}>
               <span style={{ display: 'flex', alignItems: 'baseline', gap: 7 }}>
                 <span style={{ fontFamily: HEAD_FONT, fontWeight: 600, fontSize: 13, letterSpacing: '-.01em', color: dim }}>Day</span>
-                <span style={{ fontFamily: 'var(--font-mono)', fontWeight: 600, fontSize: 28, lineHeight: 1, letterSpacing: '-.03em', fontVariantNumeric: 'tabular-nums', color: on ? NAVY : CYAN_D }}>{dayNo}</span>
+                <span style={{ fontFamily: 'var(--font-mono)', fontWeight: 600, fontSize: 28, lineHeight: 1, letterSpacing: '-.03em', fontVariantNumeric: 'tabular-nums', color: on ? NAVY : (r.tag ? tagColor : CYAN_D) }}>{dayNo}</span>
               </span>
               <span style={{ fontFamily: HEAD_FONT, fontWeight: 600, fontSize: 14, letterSpacing: '-.01em', color: on ? NAVY : INK_2 }}>{r.date}</span>
               <span style={{ fontFamily: 'var(--font-mono)', fontWeight: 600, fontSize: 15, fontVariantNumeric: 'tabular-nums', color: on ? NAVY : INK }}>{r.km} <span style={{ fontFamily: HEAD_FONT, fontSize: 12, color: on ? dim : BRONZE_D }}>km</span></span>
@@ -588,6 +594,7 @@ function DayStrip({ rows, activeKey, onSelect }) {
                   line because the tab is too narrow for "10h 02m charging". Always drawn
                   (blank when there's no time) so every tab stays the same height. */}
               <span style={{ fontFamily: HEAD_FONT, fontWeight: 600, fontSize: 11, lineHeight: 1, marginTop: -2, letterSpacing: '-.01em', color: on ? NAVY : CYAN_D }}>{r.chargeMinutes > 0 ? 'charging' : '\u00a0'}</span>
+              {tagged && <span style={{ fontFamily: HEAD_FONT, fontWeight: 600, fontSize: 11, lineHeight: 1.2, letterSpacing: '-.01em', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', color: on ? NAVY : tagColor }}>{r.tag || '\u00a0'}</span>}
               {on && (
                 /* The neck: fills the space down to the map's outline and flares
                    out into it. Fillets are page-coloured quarter circles. */
