@@ -578,7 +578,7 @@ function DayStrip({ rows, activeKey, onSelect }) {
           return (
             <button key={r.key || i} type="button" disabled={!can} data-open={on ? 'true' : 'false'} onClick={can ? () => onSelect(r.key) : undefined}
               title={can ? 'Show this day on the map' : 'No route yet for this day'}
-              style={{ position: 'relative', flex: '0 0 112px', display: 'grid', gap: 3, alignContent: 'start', textAlign: 'left', cursor: can ? 'pointer' : 'default', opacity: can || on ? 1 : 0.55, fontFamily: 'inherit', padding: '10px 12px 9px', marginBottom: R, color: on ? NAVY : INK,
+              style={{ position: 'relative', flex: '0 0 112px', display: 'grid', gap: 3, alignContent: 'start', textAlign: 'left', cursor: can ? 'pointer' : 'default', opacity: can || on || r.tag ? 1 : 0.55, fontFamily: 'inherit', padding: '10px 12px 9px', marginBottom: R, color: on ? NAVY : INK,
                 ...(on
                   ? { background: FILL, border: '2px solid ' + FILL, borderBottom: 0, borderRadius: R + 'px ' + R + 'px 0 0' }
                   : { background: 'transparent', border: '1px solid ' + (r.tag ? CYAN_D : HAIR), borderRadius: 8 }) }}>
