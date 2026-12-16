@@ -1227,6 +1227,10 @@ export function shape({ state, drives, charges, health, history, ledger, dayPath
     /* Last 30 days of distance. The page slices this to 8 or shows all 30 — it
        is one honest series either way, not a short one repeated to look long. */
     days: recent.map((d) => ({ key: d.date, label: 'D ' + dayIndex(d.date), km: km(d.km) })),
+    /* Every trip day's km as [date, km], oldest first. The Shopify blocks use it to
+       leave a break (set in the theme editor) out of the daily average and the pace
+       estimate. Distance only, already public in ledger/drives-*; no places. */
+    tripDays: trip.map((d) => [d.date, km(d.km)]),
     log: trip.slice(-LOG_DAYS).reverse().map((d) => {
       const place = placeOf.get(d.date) || null;
       return {
