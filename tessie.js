@@ -886,6 +886,119 @@ export function dayDriveSpans(rows) {
   }
   return spans;
 }
+/* --- trip days ---------------------------------------------------------------
+ * The one definition of a trip day, published as ledger/days.json for every
+ * tool that splits the trip by day (the map animations, the episode blog).
+ *
+ * Drives are grouped into driving sessions: a session ends once the car has
+ * been parked OVERNIGHT_GAP_H or longer. A session belongs to the local date,
+ * in the car's own time zone, of its first drive's start. So a drive that
+ * starts at 10:30 p.m. and runs past midnight stays on that day, as does a
+ * short hop after midnight with no long stop before it. Sessions that start
+ * on the same local date are one day (a rest day of short errands).
+ *
+ * A day's km come from the odometer, not the drive log (Tessie misses drives
+ * with no signal): the reading while parked after the day's last drive, minus
+ * the same reading for the day before. Any reading inside an overnight stop
+ * gives the same number, because the car isn't moving.
+ *
+ * Built only from drive rows that cleared the location embargo. The time zone
+ * is no finer than the province or state those rows already publish.
+ * ------------------------------------------------------------------------ */
+export const OVERNIGHT_GAP_H = 4;
+export const DAY1_START_ODO = 793;   // 1,141 at 10:51 Winnipeg on Sep 2 minus the 348 km already driven that morning
+const PROV_TZ = {
+  'Alberta': 'America/Edmonton', 'British Columbia': 'America/Vancouver', 'Manitoba': 'America/Winnipeg',
+  'New Brunswick': 'America/Moncton', 'Newfoundland and Labrador': 'America/St_Johns', 'Northwest Territories': 'America/Yellowknife',
+  'Nova Scotia': 'America/Halifax', 'Nunavut': 'America/Iqaluit', 'Ontario': 'America/Toronto', 'Prince Edward Island': 'America/Halifax',
+  'Quebec': 'America/Toronto', 'Saskatchewan': 'America/Regina', 'Yukon': 'America/Whitehorse',
+  'Alabama': 'America/Chicago', 'Alaska': 'America/Anchorage', 'Arizona': 'America/Phoenix', 'Arkansas': 'America/Chicago',
+  'California': 'America/Los_Angeles', 'Colorado': 'America/Denver', 'Connecticut': 'America/New_York', 'Delaware': 'America/New_York',
+  'District of Columbia': 'America/New_York', 'Florida': 'America/New_York', 'Georgia': 'America/New_York', 'Hawaii': 'Pacific/Honolulu',
+  'Idaho': 'America/Boise', 'Illinois': 'America/Chicago', 'Indiana': 'America/Indiana/Indianapolis', 'Iowa': 'America/Chicago',
+  'Kansas': 'America/Chicago', 'Kentucky': 'America/New_York', 'Louisiana': 'America/Chicago', 'Maine': 'America/New_York',
+  'Maryland': 'America/New_York', 'Massachusetts': 'America/New_York', 'Michigan': 'America/Detroit', 'Minnesota': 'America/Chicago',
+  'Mississippi': 'America/Chicago', 'Missouri': 'America/Chicago', 'Montana': 'America/Denver', 'Nebraska': 'America/Chicago',
+  'Nevada': 'America/Los_Angeles', 'New Hampshire': 'America/New_York', 'New Jersey': 'America/New_York', 'New Mexico': 'America/Denver',
+  'New York': 'America/New_York', 'North Carolina': 'America/New_York', 'North Dakota': 'America/Chicago', 'Ohio': 'America/New_York',
+  'Oklahoma': 'America/Chicago', 'Oregon': 'America/Los_Angeles', 'Pennsylvania': 'America/New_York', 'Rhode Island': 'America/New_York',
+  'South Carolina': 'America/New_York', 'South Dakota': 'America/Chicago', 'Tennessee': 'America/Chicago', 'Texas': 'America/Chicago',
+  'Utah': 'America/Denver', 'Vermont': 'America/New_York', 'Virginia': 'America/New_York', 'Washington': 'America/Los_Angeles',
+  'West Virginia': 'America/New_York', 'Wisconsin': 'America/Chicago', 'Wyoming': 'America/Denver',
+};
+/* Towns on the other side of a time-zone line inside their province or state.
+   Add one here when the trip reaches a new split area. */
+const TOWN_TZ = {
+  'British Columbia|Dawson Creek': 'America/Dawson_Creek', 'British Columbia|Tomslake': 'America/Dawson_Creek',
+  'British Columbia|Buick': 'America/Fort_Nelson', 'British Columbia|Fort Nelson': 'America/Fort_Nelson',
+  'British Columbia|Golden': 'America/Edmonton', 'British Columbia|Cranbrook': 'America/Edmonton', 'British Columbia|Fernie': 'America/Edmonton',
+  'Ontario|Kenora': 'America/Winnipeg', 'Ontario|Clearwater Bay': 'America/Winnipeg', 'Ontario|Dryden': 'America/Winnipeg',
+  'Arizona|Kayenta': 'America/Denver',   // Navajo Nation keeps daylight time
+  'Idaho|Post Falls': 'America/Los_Angeles', 'Idaho|Kellogg': 'America/Los_Angeles', 'Idaho|Coeur d\'Alene': 'America/Los_Angeles',
+  'Indiana|Evansville': 'America/Chicago', 'Indiana|Haubstadt': 'America/Chicago', 'Indiana|Fair Oaks': 'America/Chicago',
+  'Kentucky|Smiths Grove': 'America/Chicago', 'Kentucky|Bowling Green': 'America/Chicago',
+  'South Dakota|Spearfish': 'America/Denver', 'South Dakota|Whitewood': 'America/Denver', 'South Dakota|Wall': 'America/Denver',
+  'South Dakota|Rapid City': 'America/Denver',
+  'Tennessee|Maryville': 'America/New_York', 'Tennessee|Knoxville': 'America/New_York', 'Tennessee|Chattanooga': 'America/New_York',
+  'Texas|El Paso': 'America/Denver',
+  'Oregon|Ontario': 'America/Boise',
+  'Florida|Pensacola': 'America/Chicago',
+};
+export const tzOf = (row) => (row && (TOWN_TZ[row.prov + '|' + row.town] || PROV_TZ[row.prov])) || TZ;
+const localDate = (ts, tz) => new Date(ts * 1000).toLocaleDateString('en-CA', { timeZone: tz });
+
+/* readings: [[t, km], ...] sorted by t (ledger/odometer.json). */
+export function tripDaysPublic(driveRows, readings, cutoff) {
+  const start = Math.floor(new Date(DEPARTURE + 'T00:00:00-05:00').getTime() / 1000);   // midnight Sep 2, Winnipeg (CDT)
+  const rows = (driveRows || []).filter((r) => r && r.s && r.e && r.s >= start && r.s <= cutoff).sort((a, b) => a.s - b.s);
+  /* sessions -> days keyed by local date */
+  const byDate = new Map();
+  let ses = null;
+  const close = () => {
+    if (!ses) return;
+    const first = ses[0], tz = tzOf(first), date = localDate(first.s, tz);
+    const d = byDate.get(date);
+    if (d) { d.drives.push(...ses); d.tzEnd = tzOf(ses[ses.length - 1]); }
+    else byDate.set(date, { date, tz, tzEnd: tzOf(ses[ses.length - 1]), drives: [...ses] });
+    ses = null;
+  };
+  for (const r of rows) {
+    if (ses && r.s - Math.max(...ses.map((x) => x.e)) >= OVERNIGHT_GAP_H * 3600) close();
+    (ses || (ses = [])).push(r);
+  }
+  close();
+  /* odometer at each overnight stop */
+  const R = (readings || []).filter((x) => x && x[1] > 0).sort((a, b) => a[0] - b[0]);
+  const firstAfter = (t0, t1) => { for (const [t, km] of R) { if (t > t1) break; if (t >= t0) return km; } return null; };
+  const lastBefore = (t1) => { let v = null; for (const [t, km] of R) { if (t > t1) break; v = km; } return v; };
+  const dates = [...byDate.keys()].sort();
+  const out = [];
+  let odo = DAY1_START_ODO;
+  /* every calendar day from Day 1 to the last driving day, rest days included */
+  const lastDate = dates[dates.length - 1];
+  for (let t = new Date(DEPARTURE + 'T12:00:00Z').getTime(); lastDate && new Date(t).toISOString().slice(0, 10) <= lastDate; t += 864e5) {
+    const date = new Date(t).toISOString().slice(0, 10);
+    const d = byDate.get(date);
+    const day = dayIndex(date);
+    if (!d) { out.push({ day, date, tz: null, from: null, to: null, odoStart: odo, odoEnd: odo, km: 0, driveIds: [] }); continue; }
+    const from = Math.min(...d.drives.map((x) => x.s)), to = Math.max(...d.drives.map((x) => x.e));
+    const next = dates[dates.indexOf(date) + 1];
+    const nextFrom = next ? Math.min(...byDate.get(next).drives.map((x) => x.s)) : null;
+    let end = null, est = false, open = false;
+    if (nextFrom) end = firstAfter(to + 600, nextFrom) ?? lastBefore(nextFrom);
+    else { open = true; end = lastBefore(cutoff); }
+    const logged = d.drives.reduce((s, x) => s + (x.km || 0), 0);
+    if (end === null || end < odo) { end = Math.round(odo + logged); est = true; }
+    const row = { day, date, tz: d.tz, from, to, odoStart: odo, odoEnd: end, km: end - odo, driveIds: d.drives.map((x) => x.id) };
+    if (d.tzEnd !== d.tz) row.tzEnd = d.tzEnd;
+    if (est) row.est = true;
+    if (open) row.open = true;
+    out.push(row);
+    odo = end;
+  }
+  return out;
+}
+
 export function tripDayKeys() {
   const out = [];
   const cutoff = Date.now() - LOCATION_EMBARGO_HOURS * 36e5;

@@ -12,7 +12,7 @@
 async function main() {
   const { writeFile, readFile, mkdir } = await import('node:fs/promises');
   const { readdir } = await import('node:fs/promises');
-  const { shape, chargingSummary, usdDaysNeeded, archiveByMonth, ledgerRows, ledgerMonth, ROUTE_START, ROUTE_VERSION, routeCutoff, routeFold, routePublic, routeMapPublic, dayWindow, dayDriveSpans, dayTrackCells, TRACK_GRID, DAYPATH_VERSION, dayKeyOf } = await import('../tessie.js');
+  const { shape, chargingSummary, usdDaysNeeded, archiveByMonth, ledgerRows, ledgerMonth, ROUTE_START, ROUTE_VERSION, routeCutoff, routeFold, routePublic, routeMapPublic, dayWindow, dayDriveSpans, dayTrackCells, TRACK_GRID, DAYPATH_VERSION, dayKeyOf, tripDaysPublic } = await import('../tessie.js');
 
   const TOKEN = process.env.TESSIE_TOKEN;
   const VIN = process.env.TESSIE_VIN;
@@ -260,6 +260,28 @@ async function main() {
 
   await writeFile(OUT, JSON.stringify(snapshot, null, 2));
   await writeFile(HIST, JSON.stringify(history, null, 2));
+
+  /* Trip days (ledger/days.json): driving sessions split at overnight stops,
+     km from the odometer at those stops. Every run adds the odometer it just
+     published to ledger/odometer.json, timed as published (EMBARGO_HOURS back),
+     so the stops always have readings. A ledger that fails to read aborts the
+     run rather than being rewritten short. */
+  const ODO_LEDGER = `${LEDGER_DIR}/odometer.json`, DAYS_OUT = `${LEDGER_DIR}/days.json`;
+  let readings = [];
+  try { readings = JSON.parse(await readFile(ODO_LEDGER, 'utf8')); }
+  catch (e) { if (e.code !== 'ENOENT') throw e; }
+  if (!Array.isArray(readings)) throw new Error(`${ODO_LEDGER} is not an array — refusing to overwrite`);
+  if (snapshot.odometer > 0) {
+    const t = Math.floor(Date.now() / 1000) - (snapshot.embargoHours || 0) * 3600;
+    const last = readings[readings.length - 1];
+    if (!last || t > last[0]) readings.push([t, snapshot.odometer]);
+  }
+  await writeFile(ODO_LEDGER, '[\n' + readings.map((r) => JSON.stringify(r)).join(',\n') + '\n]\n');
+  const tripDays = tripDaysPublic(ledger.drives, readings, locCut);
+  const daysBody = '[\n' + tripDays.map((d) => JSON.stringify(d)).join(',\n') + '\n]\n';
+  let daysPrior = null;
+  try { daysPrior = await readFile(DAYS_OUT, 'utf8'); } catch (e) { /* first run */ }
+  if (daysBody !== daysPrior) { await writeFile(DAYS_OUT, daysBody); console.log(`days: wrote ${DAYS_OUT} (${tripDays.length} days)`); }
   if (!snapshot.odometer) console.warn('WARNING: odometer read as 0 — check the /state payload shape');
   if (snapshot.day === null) console.warn('WARNING: day index null — DEPARTURE in tessie.js is not a valid date');
   if (!snapshot.nerd.efficiency.points.length) console.warn('NOTE: no efficiency points — check the drives payload carries energy and outside temperature');
