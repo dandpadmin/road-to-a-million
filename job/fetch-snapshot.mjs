@@ -12,7 +12,7 @@
 async function main() {
   const { writeFile, readFile, mkdir } = await import('node:fs/promises');
   const { readdir } = await import('node:fs/promises');
-  const { shape, chargingSummary, usdDaysNeeded, archiveByMonth, ledgerRows, ledgerMonth, ROUTE_START, ROUTE_VERSION, routeCutoff, routeFold, routePublic, routeMapPublic, dayWindow, dayDriveSpans, dayTrackCells, TRACK_GRID } = await import('../tessie.js');
+  const { shape, chargingSummary, usdDaysNeeded, archiveByMonth, ledgerRows, ledgerMonth, ROUTE_START, ROUTE_VERSION, routeCutoff, routeFold, routePublic, routeMapPublic, dayWindow, dayDriveSpans, dayTrackCells, TRACK_GRID, DAYPATH_VERSION, dayKeyOf } = await import('../tessie.js');
 
   const TOKEN = process.env.TESSIE_TOKEN;
   const VIN = process.env.TESSIE_VIN;
@@ -156,18 +156,19 @@ async function main() {
     if (dpFetches >= 40) break;
     const sp = spans[key];
     const have = dayPaths[key];
-    /* Re-fetched when the stored track predates the current precision. */
-    if (have && have.done && have.to === sp.to && have.g === TRACK_GRID) continue;
+    /* Re-fetched when the stored track predates the current precision or the
+       current way of splitting drives (DAYPATH_VERSION). */
+    if (have && have.done && have.to === sp.to && have.g === TRACK_GRID && have.v === DAYPATH_VERSION) continue;
     const to = Math.min(sp.to, locCut);
     try {
       const payload = await get(`path?from=${sp.from}&to=${to}&simplify=true&details=true`);
       dpFetches += 1;
-      const t = dayTrackCells(payload);
+      const t = dayTrackCells(payload, ledger.drives.filter((r) => dayKeyOf(r.s) === key));
       if (t.raw > 0 && t.read === 0) { console.warn(`::warning::day path ${key}: unreadable point shape — skipped`); break; }
       /* An empty answer never replaces a track already on file — a Tessie
          hiccup would otherwise erase the day (and its stretch of the route). */
       if (!t.cells.length && have && have.c && have.c.length) { console.warn(`day path ${key}: empty response, keeping stored track`); continue; }
-      dayPaths[key] = { c: t.cells, g: t.grid, to: sp.to, done: dayWindow(key).to <= locCut };
+      dayPaths[key] = { c: t.cells, g: t.grid, v: DAYPATH_VERSION, to: sp.to, done: dayWindow(key).to <= locCut };
     } catch (e) { console.warn(`day path ${key} unavailable:`, e.message); break; }
   }
   const dpOut = new Map();

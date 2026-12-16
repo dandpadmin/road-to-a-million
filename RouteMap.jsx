@@ -36,7 +36,10 @@ function glowLayers(n, w) {
    STEP km and a road counts as driven again where another day's track passes
    within SAME_KM, smoothed over SMOOTH samples either way so short wobbles
    don't break the glow. */
-const STEP = 1, SAME_KM = 2.5, SMOOTH = 3, GAP_KM = 60;
+/* GAP_KM: a straight jump longer than this is a ferry or a GPS hole, not a
+   road, and the line breaks there. 150 keeps the Newfoundland ferry (177 km)
+   broken while long simplified stretches of interstate draw through. */
+const STEP = 1, SAME_KM = 2.5, SMOOTH = 3, GAP_KM = 150;
 
 /* Turn routemap.json into drawable paths. Every day's track is drawn in cyan;
    the glow is drawn once per road, along the first day that drove it, as wide

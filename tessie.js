@@ -121,6 +121,9 @@ function fmtDayKey(key) {
   return new Date(y, m - 1, d).toLocaleDateString('en-CA', { day: 'numeric', month: 'short' });
 }
 
+/* The job splits day tracks by the ledger rows of the same day key. */
+export const dayKeyOf = (v) => dayKey(v);
+
 function dayIndex(v) {
   const d = toDate(v);
   if (!d) return null;
@@ -898,11 +901,22 @@ export function tripDayKeys() {
    drive's end snapped to the 5km GRID, exactly where the town pin sits.
    That is where a parking spot is (hotel, driveway, lunch stop), and an
    exact line would point at it far more precisely than the pin. The result
-   is a straight connector from the pin to the road ~3km out. Drives are
-   split wherever the timestamps show a stop longer than TRACK_STOP_S. */
+   is a straight connector from the pin to the road ~3km out.
+
+   Drives are split only where the car really parked: at the boundaries of
+   the drive ledger's rows (passed in as driveRows), never at a gap in the
+   points alone. Tessie's simplify=true leaves points more than 10 minutes
+   apart on a long straight interstate, and splitting there used to drop
+   3 km either side and snap both "ends" to the town grid, which broke the
+   line mid-drive (Nov 21, I-29 south of Sioux Falls: a 72 km jump). Points
+   no ledger drive covers fall back to: a gap over TRACK_STOP_S with the car
+   less than TRACK_STOP_KM from where it was. DAYPATH_VERSION marks tracks
+   built this way; older ones are re-fetched. */
 export const TRACK_GRID = 0.0005;
+export const DAYPATH_VERSION = 2;
 const TRACK_END_KM = 3;
 const TRACK_STOP_S = 600;
+const TRACK_STOP_KM = 0.5;
 const R_KM = 6371;
 const hav = (a, b) => {
   const D = Math.PI / 180, dLa = (b[0] - a[0]) * D, dLo = (b[1] - a[1]) * D;
@@ -922,16 +936,31 @@ function timedPoints(payload) {
   }
   return out;
 }
-export function dayTrackCells(payload) {
+export function dayTrackCells(payload, driveRows) {
   const pts = timedPoints(payload);
-  /* Split into drives on time gaps (needs details=true); without timestamps
-     the whole day is treated as one drive, ends coarse at the day's ends. */
+  /* Which ledger drive each point belongs to (needs details=true for the
+     timestamps). Without timestamps the whole day is one drive, ends coarse
+     at the day's ends. */
+  const rows = (driveRows || []).filter((r) => r && r.s && r.e).sort((a, b) => a.s - b.s);
+  const driveOf = (t) => {
+    if (t === null) return null;
+    for (let i = 0; i < rows.length; i++) if (t >= rows[i].s - 60 && t <= rows[i].e + 60) return i;
+    return null;
+  };
   const drives = [];
-  let cur = [];
+  let cur = [], curDrive = null;
   for (const p of pts) {
     const last = cur[cur.length - 1];
-    if (last && last.t !== null && p.t !== null && p.t - last.t > TRACK_STOP_S) { drives.push(cur); cur = []; }
+    const id = driveOf(p.t);
+    let split = false;
+    if (last) {
+      if (id !== null && curDrive !== null) split = id !== curDrive;   // a real drive boundary: the car parked
+      else if (last.t !== null && p.t !== null) split = p.t - last.t > TRACK_STOP_S && hav(last.ll, p.ll) < TRACK_STOP_KM;
+    }
+    if (split) { drives.push(cur); cur = []; }
     cur.push(p);
+    if (id !== null) curDrive = id;
+    if (split && id === null) curDrive = null;
   }
   if (cur.length) drives.push(cur);
   const F = Math.round(GRID / TRACK_GRID); // coarse cell in fine units (10)
