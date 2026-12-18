@@ -15,11 +15,11 @@
   "chargeLifetimeSupercharger": 306,
   "chargeLifetimeOther": 109,
   "dayMap": {
-    "key": "2026-12-16",
-    "day": 106,
-    "date": "Dec 16",
-    "label": "Day 106 · Dec 16",
-    "km": 4,
+    "key": "2026-12-17",
+    "day": 107,
+    "date": "Dec 17",
+    "label": "Day 107 · Dec 17",
+    "km": 0,
     "from": "Winkler, Manitoba",
     "to": "Winkler, Manitoba",
     "corridor": "Winkler, Manitoba",
@@ -27,501 +27,11 @@
     "chargeStops": 0,
     "chargeMinutes": 0,
     "note": "Town level · delayed 24h",
-    "path": [
-      [
-        0.5,
-        0.95
-      ],
-      [
-        0.5,
-        0.05
-      ]
-    ],
-    "stops": [
-      {
-        "x": 0.5,
-        "y": 0.95,
-        "town": "Winkler, Manitoba",
-        "kind": "start",
-        "sessions": []
-      }
-    ],
-    "kmPerPx": 0.0134,
-    "plotted": true,
-    "track": 3
+    "path": [],
+    "stops": [],
+    "kmPerPx": 0
   },
   "dayMaps": [
-    {
-      "key": "2026-11-17",
-      "day": 77,
-      "date": "Nov 17",
-      "label": "Day 77 · Nov 17",
-      "km": 1633,
-      "from": "Cedar Park, Texas",
-      "to": "Mesa, Arizona",
-      "corridor": "Mesa, Arizona",
-      "province": "Arizona",
-      "chargeStops": 8,
-      "chargeMinutes": 131,
-      "note": "Town level · delayed 24h",
-      "path": [
-        [
-          0.9394,
-          0.6696
-        ],
-        [
-          0.9491,
-          0.6636
-        ],
-        [
-          0.9497,
-          0.6539
-        ],
-        [
-          0.9406,
-          0.6531
-        ],
-        [
-          0.9255,
-          0.6401
-        ],
-        [
-          0.9074,
-          0.6376
-        ],
-        [
-          0.8972,
-          0.6419
-        ],
-        [
-          0.893,
-          0.636
-        ],
-        [
-          0.8877,
-          0.6398
-        ],
-        [
-          0.8807,
-          0.6374
-        ],
-        [
-          0.868,
-          0.6413
-        ],
-        [
-          0.8542,
-          0.641
-        ],
-        [
-          0.8448,
-          0.6363
-        ],
-        [
-          0.8426,
-          0.6385
-        ],
-        [
-          0.8349,
-          0.638
-        ],
-        [
-          0.8278,
-          0.6481
-        ],
-        [
-          0.8236,
-          0.6608
-        ],
-        [
-          0.8198,
-          0.6666
-        ],
-        [
-          0.8168,
-          0.6667
-        ],
-        [
-          0.8165,
-          0.6696
-        ],
-        [
-          0.81,
-          0.6663
-        ],
-        [
-          0.7867,
-          0.6763
-        ],
-        [
-          0.7668,
-          0.6621
-        ],
-        [
-          0.7464,
-          0.6552
-        ],
-        [
-          0.7254,
-          0.6445
-        ],
-        [
-          0.7144,
-          0.6484
-        ],
-        [
-          0.6908,
-          0.6401
-        ],
-        [
-          0.6842,
-          0.6441
-        ],
-        [
-          0.6605,
-          0.6229
-        ],
-        [
-          0.6474,
-          0.6224
-        ],
-        [
-          0.6336,
-          0.6265
-        ],
-        [
-          0.625,
-          0.6232
-        ],
-        [
-          0.6021,
-          0.6217
-        ],
-        [
-          0.5581,
-          0.6089
-        ],
-        [
-          0.5514,
-          0.6092
-        ],
-        [
-          0.5383,
-          0.5992
-        ],
-        [
-          0.5311,
-          0.6027
-        ],
-        [
-          0.5149,
-          0.6012
-        ],
-        [
-          0.4831,
-          0.6051
-        ],
-        [
-          0.4456,
-          0.584
-        ],
-        [
-          0.4343,
-          0.5895
-        ],
-        [
-          0.4307,
-          0.5883
-        ],
-        [
-          0.4173,
-          0.5649
-        ],
-        [
-          0.4045,
-          0.5496
-        ],
-        [
-          0.3912,
-          0.5216
-        ],
-        [
-          0.3865,
-          0.5168
-        ],
-        [
-          0.3796,
-          0.5191
-        ],
-        [
-          0.3754,
-          0.51
-        ],
-        [
-          0.3746,
-          0.4897
-        ],
-        [
-          0.3703,
-          0.4735
-        ],
-        [
-          0.3648,
-          0.4594
-        ],
-        [
-          0.3605,
-          0.4549
-        ],
-        [
-          0.335,
-          0.4619
-        ],
-        [
-          0.3222,
-          0.4625
-        ],
-        [
-          0.3063,
-          0.4564
-        ],
-        [
-          0.2583,
-          0.4693
-        ],
-        [
-          0.2421,
-          0.4518
-        ],
-        [
-          0.2368,
-          0.4498
-        ],
-        [
-          0.2369,
-          0.4448
-        ],
-        [
-          0.2137,
-          0.4119
-        ],
-        [
-          0.2097,
-          0.4022
-        ],
-        [
-          0.207,
-          0.4042
-        ],
-        [
-          0.1991,
-          0.3979
-        ],
-        [
-          0.1926,
-          0.4012
-        ],
-        [
-          0.1679,
-          0.3889
-        ],
-        [
-          0.1595,
-          0.3785
-        ],
-        [
-          0.1561,
-          0.3675
-        ],
-        [
-          0.1465,
-          0.3572
-        ],
-        [
-          0.1443,
-          0.3505
-        ],
-        [
-          0.1313,
-          0.3375
-        ],
-        [
-          0.106,
-          0.327
-        ],
-        [
-          0.1011,
-          0.3494
-        ],
-        [
-          0.1038,
-          0.358
-        ],
-        [
-          0.1072,
-          0.3608
-        ],
-        [
-          0.1032,
-          0.3728
-        ],
-        [
-          0.0969,
-          0.3678
-        ],
-        [
-          0.0829,
-          0.3435
-        ],
-        [
-          0.0818,
-          0.3371
-        ],
-        [
-          0.0674,
-          0.3409
-        ],
-        [
-          0.0564,
-          0.3253
-        ],
-        [
-          0.05,
-          0.3237
-        ]
-      ],
-      "stops": [
-        {
-          "x": 0.9394,
-          "y": 0.6696,
-          "town": "Cedar Park, Texas",
-          "kind": "start",
-          "sessions": []
-        },
-        {
-          "x": 0.05,
-          "y": 0.3237,
-          "town": "Mesa, Arizona",
-          "kind": "end",
-          "sessions": []
-        },
-        {
-          "x": 0.9491,
-          "y": 0.6636,
-          "town": "Round Rock, Texas",
-          "kind": "charge",
-          "sessions": [
-            {
-              "network": "Supercharger",
-              "minutes": 6,
-              "socStart": 72,
-              "socEnd": 86
-            }
-          ]
-        },
-        {
-          "x": 0.8877,
-          "y": 0.6398,
-          "town": "Llano, Texas",
-          "kind": "charge",
-          "sessions": [
-            {
-              "network": "Supercharger",
-              "minutes": 9,
-              "socStart": 56,
-              "socEnd": 84
-            }
-          ]
-        },
-        {
-          "x": 0.8165,
-          "y": 0.6696,
-          "town": "Junction, Texas",
-          "kind": "charge",
-          "sessions": [
-            {
-              "network": "Supercharger",
-              "minutes": 10,
-              "socStart": 44,
-              "socEnd": 75
-            }
-          ]
-        },
-        {
-          "x": 0.7227,
-          "y": 0.6457,
-          "town": "Ozona, Texas",
-          "kind": "charge",
-          "sessions": [
-            {
-              "network": "Supercharger",
-              "minutes": 13,
-              "socStart": 29,
-              "socEnd": 73
-            }
-          ]
-        },
-        {
-          "x": 0.6128,
-          "y": 0.6219,
-          "town": "Fort Stockton, Texas",
-          "kind": "charge",
-          "sessions": [
-            {
-              "network": "Supercharger",
-              "minutes": 19,
-              "socStart": 17,
-              "socEnd": 77
-            }
-          ]
-        },
-        {
-          "x": 0.4866,
-          "y": 0.604,
-          "town": "Van Horn, Texas",
-          "kind": "charge",
-          "sessions": [
-            {
-              "network": "Supercharger",
-              "minutes": 23,
-              "socStart": 14,
-              "socEnd": 82
-            }
-          ]
-        },
-        {
-          "x": 0.3605,
-          "y": 0.4549,
-          "town": "Las Cruces, New Mexico",
-          "kind": "charge",
-          "sessions": [
-            {
-              "network": "Supercharger",
-              "minutes": 28,
-              "socStart": 17,
-              "socEnd": 90
-            }
-          ]
-        },
-        {
-          "x": 0.1697,
-          "y": 0.3893,
-          "town": "Thatcher, Arizona",
-          "kind": "charge",
-          "sessions": [
-            {
-              "network": "Supercharger",
-              "minutes": 23,
-              "socStart": 12,
-              "socEnd": 82
-            }
-          ]
-        }
-      ],
-      "kmPerPx": 2.0229,
-      "plotted": true,
-      "track": 3
-    },
     {
       "key": "2026-11-18",
       "day": 78,
@@ -10006,10 +9516,27 @@
       "kmPerPx": 0.0134,
       "plotted": true,
       "track": 3
+    },
+    {
+      "key": "2026-12-17",
+      "day": 107,
+      "date": "Dec 17",
+      "label": "Day 107 · Dec 17",
+      "km": 0,
+      "from": "Winkler, Manitoba",
+      "to": "Winkler, Manitoba",
+      "corridor": "Winkler, Manitoba",
+      "province": "Manitoba",
+      "chargeStops": 0,
+      "chargeMinutes": 0,
+      "note": "Town level · delayed 24h",
+      "path": [],
+      "stops": [],
+      "kmPerPx": 0
     }
   ],
-  "asOf": "2026-12-17",
-  "updatedAt": "2026-12-18T12:48:19.898Z",
+  "asOf": "2026-12-18",
+  "updatedAt": "2026-12-18T18:56:06.367Z",
   "embargoHours": 0,
   "locationEmbargoHours": 24,
   "liveKm": true,
@@ -19303,11 +18830,6 @@
   },
   "days": [
     {
-      "key": "2026-11-18",
-      "label": "D 78",
-      "km": 1448
-    },
-    {
       "key": "2026-11-19",
       "label": "D 79",
       "km": 1385
@@ -19450,6 +18972,11 @@
     {
       "key": "2026-12-17",
       "label": "D 107",
+      "km": 0
+    },
+    {
+      "key": "2026-12-18",
+      "label": "D 108",
       "km": 0
     }
   ],
@@ -19877,16 +19404,31 @@
     [
       "2026-12-17",
       0
+    ],
+    [
+      "2026-12-18",
+      0
     ]
   ],
   "log": [
     {
-      "key": "2026-12-17",
-      "day": "Day 107",
-      "date": "Dec 17",
+      "key": "2026-12-18",
+      "day": "Day 108",
+      "date": "Dec 18",
       "province": "—",
       "from": "—",
       "to": "—",
+      "km": "0",
+      "chargeMinutes": 0,
+      "note": ""
+    },
+    {
+      "key": "2026-12-17",
+      "day": "Day 107",
+      "date": "Dec 17",
+      "province": "Manitoba",
+      "from": "Winkler, Manitoba",
+      "to": "Winkler, Manitoba",
       "km": "0",
       "chargeMinutes": 0,
       "note": ""
@@ -19985,18 +19527,6 @@
       "plotted": true,
       "km": "46",
       "chargeMinutes": 12,
-      "note": ""
-    },
-    {
-      "key": "2026-12-08",
-      "day": "Day 98",
-      "date": "Dec 8",
-      "province": "Quebec",
-      "from": "Québec, Quebec",
-      "to": "Montréal, Quebec",
-      "plotted": true,
-      "km": "282",
-      "chargeMinutes": 34,
       "note": ""
     }
   ],
