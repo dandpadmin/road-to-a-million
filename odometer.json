@@ -15,10 +15,10 @@
   "chargeLifetimeSupercharger": 306,
   "chargeLifetimeOther": 109,
   "dayMap": {
-    "key": "2026-12-17",
-    "day": 107,
-    "date": "Dec 17",
-    "label": "Day 107 · Dec 17",
+    "key": "2026-12-18",
+    "day": 108,
+    "date": "Dec 18",
+    "label": "Day 108 · Dec 18",
     "km": 0,
     "from": "Winkler, Manitoba",
     "to": "Winkler, Manitoba",
@@ -32,404 +32,6 @@
     "kmPerPx": 0
   },
   "dayMaps": [
-    {
-      "key": "2026-11-18",
-      "day": 78,
-      "date": "Nov 18",
-      "label": "Day 78 · Nov 18",
-      "km": 1448,
-      "from": "Mesa, Arizona",
-      "to": "McDermitt, Nevada",
-      "corridor": "McDermitt, Nevada",
-      "province": "Nevada",
-      "chargeStops": 7,
-      "chargeMinutes": 129,
-      "note": "Town level · delayed 24h",
-      "path": [
-        [
-          0.6636,
-          0.9485
-        ],
-        [
-          0.6483,
-          0.9499
-        ],
-        [
-          0.6482,
-          0.9235
-        ],
-        [
-          0.6436,
-          0.9196
-        ],
-        [
-          0.6442,
-          0.9074
-        ],
-        [
-          0.6414,
-          0.9163
-        ],
-        [
-          0.6424,
-          0.912
-        ],
-        [
-          0.6362,
-          0.907
-        ],
-        [
-          0.6089,
-          0.8999
-        ],
-        [
-          0.6052,
-          0.8913
-        ],
-        [
-          0.6028,
-          0.8911
-        ],
-        [
-          0.6005,
-          0.8843
-        ],
-        [
-          0.5867,
-          0.8656
-        ],
-        [
-          0.5768,
-          0.8414
-        ],
-        [
-          0.5679,
-          0.8329
-        ],
-        [
-          0.5577,
-          0.8135
-        ],
-        [
-          0.5542,
-          0.7672
-        ],
-        [
-          0.5457,
-          0.7611
-        ],
-        [
-          0.5352,
-          0.7586
-        ],
-        [
-          0.5332,
-          0.7614
-        ],
-        [
-          0.5298,
-          0.7576
-        ],
-        [
-          0.5023,
-          0.6816
-        ],
-        [
-          0.4969,
-          0.6754
-        ],
-        [
-          0.4946,
-          0.6771
-        ],
-        [
-          0.4939,
-          0.6833
-        ],
-        [
-          0.4893,
-          0.6821
-        ],
-        [
-          0.48,
-          0.6671
-        ],
-        [
-          0.4788,
-          0.6594
-        ],
-        [
-          0.4712,
-          0.6585
-        ],
-        [
-          0.4709,
-          0.65
-        ],
-        [
-          0.4669,
-          0.6415
-        ],
-        [
-          0.4602,
-          0.628
-        ],
-        [
-          0.4508,
-          0.6173
-        ],
-        [
-          0.4405,
-          0.6175
-        ],
-        [
-          0.4324,
-          0.614
-        ],
-        [
-          0.4257,
-          0.6182
-        ],
-        [
-          0.4032,
-          0.6063
-        ],
-        [
-          0.3978,
-          0.6005
-        ],
-        [
-          0.3911,
-          0.5871
-        ],
-        [
-          0.3926,
-          0.5709
-        ],
-        [
-          0.3708,
-          0.5319
-        ],
-        [
-          0.3651,
-          0.496
-        ],
-        [
-          0.3639,
-          0.4699
-        ],
-        [
-          0.3669,
-          0.463
-        ],
-        [
-          0.3651,
-          0.4627
-        ],
-        [
-          0.3715,
-          0.4605
-        ],
-        [
-          0.3744,
-          0.4443
-        ],
-        [
-          0.3672,
-          0.4177
-        ],
-        [
-          0.3723,
-          0.392
-        ],
-        [
-          0.3685,
-          0.385
-        ],
-        [
-          0.3679,
-          0.3661
-        ],
-        [
-          0.3815,
-          0.3212
-        ],
-        [
-          0.37,
-          0.3016
-        ],
-        [
-          0.3694,
-          0.2883
-        ],
-        [
-          0.373,
-          0.2774
-        ],
-        [
-          0.3681,
-          0.2557
-        ],
-        [
-          0.373,
-          0.2409
-        ],
-        [
-          0.3761,
-          0.2192
-        ],
-        [
-          0.3746,
-          0.2047
-        ],
-        [
-          0.381,
-          0.191
-        ],
-        [
-          0.3674,
-          0.1699
-        ],
-        [
-          0.3603,
-          0.1632
-        ],
-        [
-          0.3522,
-          0.1598
-        ],
-        [
-          0.3477,
-          0.1521
-        ],
-        [
-          0.3399,
-          0.1564
-        ],
-        [
-          0.3417,
-          0.1231
-        ],
-        [
-          0.3364,
-          0.1068
-        ],
-        [
-          0.3414,
-          0.05
-        ]
-      ],
-      "stops": [
-        {
-          "x": 0.6636,
-          "y": 0.9485,
-          "town": "Mesa, Arizona",
-          "kind": "start",
-          "sessions": [
-            {
-              "network": "Supercharger",
-              "minutes": 14,
-              "socStart": 18,
-              "socEnd": 67
-            }
-          ]
-        },
-        {
-          "x": 0.3414,
-          "y": 0.05,
-          "town": "McDermitt, Nevada",
-          "kind": "end",
-          "sessions": []
-        },
-        {
-          "x": 0.6028,
-          "y": 0.8911,
-          "town": "Wickenburg, Arizona",
-          "kind": "charge",
-          "sessions": [
-            {
-              "network": "Supercharger",
-              "minutes": 13,
-              "socStart": 18,
-              "socEnd": 63
-            }
-          ]
-        },
-        {
-          "x": 0.5421,
-          "y": 0.7605,
-          "town": "Kingman, Arizona",
-          "kind": "charge",
-          "sessions": [
-            {
-              "network": "Supercharger",
-              "minutes": 16,
-              "socStart": 6,
-              "socEnd": 63
-            }
-          ]
-        },
-        {
-          "x": 0.4893,
-          "y": 0.6821,
-          "town": "Henderson, Nevada",
-          "kind": "charge",
-          "sessions": [
-            {
-              "network": "Supercharger",
-              "minutes": 15,
-              "socStart": 28,
-              "socEnd": 73
-            }
-          ]
-        },
-        {
-          "x": 0.3915,
-          "y": 0.5829,
-          "town": "Beatty, Nevada",
-          "kind": "charge",
-          "sessions": [
-            {
-              "network": "Supercharger",
-              "minutes": 14,
-              "socStart": 15,
-              "socEnd": 60
-            }
-          ]
-        },
-        {
-          "x": 0.3651,
-          "y": 0.4627,
-          "town": "Tonopah, Nevada",
-          "kind": "charge",
-          "sessions": [
-            {
-              "network": "Supercharger",
-              "minutes": 39,
-              "socStart": 16,
-              "socEnd": 96
-            }
-          ]
-        },
-        {
-          "x": 0.381,
-          "y": 0.191,
-          "town": "Battle Mountain, Nevada",
-          "kind": "charge",
-          "sessions": [
-            {
-              "network": "Supercharger",
-              "minutes": 18,
-              "socStart": 11,
-              "socEnd": 75
-            }
-          ]
-        }
-      ],
-      "kmPerPx": 2.3096,
-      "plotted": true,
-      "track": 3
-    },
     {
       "key": "2026-11-19",
       "day": 79,
@@ -9533,10 +9135,27 @@
       "path": [],
       "stops": [],
       "kmPerPx": 0
+    },
+    {
+      "key": "2026-12-18",
+      "day": 108,
+      "date": "Dec 18",
+      "label": "Day 108 · Dec 18",
+      "km": 0,
+      "from": "Winkler, Manitoba",
+      "to": "Winkler, Manitoba",
+      "corridor": "Winkler, Manitoba",
+      "province": "Manitoba",
+      "chargeStops": 0,
+      "chargeMinutes": 0,
+      "note": "Town level · delayed 24h",
+      "path": [],
+      "stops": [],
+      "kmPerPx": 0
     }
   ],
   "asOf": "2026-12-18",
-  "updatedAt": "2026-12-19T17:07:09.549Z",
+  "updatedAt": "2026-12-19T21:20:09.333Z",
   "embargoHours": 0,
   "locationEmbargoHours": 24,
   "liveKm": true,
@@ -19415,9 +19034,9 @@
       "key": "2026-12-18",
       "day": "Day 108",
       "date": "Dec 18",
-      "province": "—",
-      "from": "—",
-      "to": "—",
+      "province": "Manitoba",
+      "from": "Winkler, Manitoba",
+      "to": "Winkler, Manitoba",
       "km": "0",
       "chargeMinutes": 0,
       "note": ""
