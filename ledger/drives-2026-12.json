@@ -138,5 +138,6 @@
 {"id":"464198944","s":1797515601,"e":1797515615,"km":0,"ap":0,"kwh":0,"t":18,"prov":"Manitoba","town":"Winkler"},
 {"id":"464201391","s":1797515976,"e":1797515995,"km":0,"ap":0,"kwh":0,"t":18,"prov":"Manitoba","town":"Winkler"},
 {"id":"464653369","s":1797617243,"e":1797617266,"km":0,"ap":0,"kwh":0,"t":20,"prov":"Manitoba","town":"Winkler"},
-{"id":"464654477","s":1797617401,"e":1797617423,"km":0,"ap":0,"kwh":0,"t":20,"prov":"Manitoba","town":"Winkler"}
+{"id":"464654477","s":1797617401,"e":1797617423,"km":0,"ap":0,"kwh":0,"t":20,"prov":"Manitoba","town":"Winkler"},
+{"id":"465244272","s":1797778828,"e":1797778848,"km":0,"ap":0,"kwh":0,"t":19,"prov":"Manitoba","town":"Winkler"}
 ]
