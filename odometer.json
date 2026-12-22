@@ -1,13 +1,13 @@
 {
-  "odometer": 65266,
+  "odometer": 65336,
   "goal": 1000000,
   "day": 112,
   "province": "Manitoba",
   "route": "Winkler, Manitoba",
-  "today": 10,
+  "today": 81,
   "best": 1715,
   "bestDay": 81,
-  "avgPerDay": 599,
+  "avgPerDay": 600,
   "chargeSessions": 0,
   "chargeSupercharger": 0,
   "chargeOther": 0,
@@ -19,7 +19,7 @@
     "day": 111,
     "date": "Dec 21",
     "label": "Day 111 · Dec 21",
-    "km": 1,
+    "km": 3,
     "from": "Winkler, Manitoba",
     "to": "Winkler, Manitoba",
     "corridor": "Winkler, Manitoba",
@@ -8019,7 +8019,7 @@
       "day": 111,
       "date": "Dec 21",
       "label": "Day 111 · Dec 21",
-      "km": 1,
+      "km": 3,
       "from": "Winkler, Manitoba",
       "to": "Winkler, Manitoba",
       "corridor": "Winkler, Manitoba",
@@ -8033,7 +8033,7 @@
     }
   ],
   "asOf": "2026-12-22",
-  "updatedAt": "2026-12-22T15:53:51.381Z",
+  "updatedAt": "2026-12-22T21:28:42.252Z",
   "embargoHours": 0,
   "locationEmbargoHours": 24,
   "liveKm": true,
@@ -17179,13 +17179,13 @@
       "nightMin": 240
     },
     "autopilot": {
-      "km": 59080,
-      "pct": 92.1
+      "km": 59098,
+      "pct": 92
     },
     "energy": {
-      "used": 10003,
+      "used": 10017,
       "added": 10785,
-      "overhead": 7.3,
+      "overhead": 7.1,
       "whPerKm": 156,
       "kmPerKwh": 6.4,
       "packKwh": 62,
@@ -17322,6 +17322,10 @@
       {
         "version": "2026.44.25.7",
         "since": "2026-12-17"
+      },
+      {
+        "version": "2026.44.25.8",
+        "since": "2026-12-22"
       }
     ]
   },
@@ -17474,7 +17478,7 @@
     {
       "key": "2026-12-22",
       "label": "D 112",
-      "km": 10
+      "km": 81
     }
   ],
   "tripDays": [
@@ -17916,7 +17920,7 @@
     ],
     [
       "2026-12-22",
-      10
+      81
     ]
   ],
   "log": [
@@ -17927,7 +17931,7 @@
       "province": "—",
       "from": "—",
       "to": "—",
-      "km": "10",
+      "km": "81",
       "chargeMinutes": 0,
       "note": ""
     },
@@ -18045,7 +18049,7 @@
     "kwh": 10913,
     "cost": 4484.4,
     "perKwh": 0.532,
-    "km": 64900,
+    "km": 64902,
     "perKm": 0.069,
     "currency": "CAD",
     "usd": 2518.39,
