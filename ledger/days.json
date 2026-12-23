@@ -109,5 +109,6 @@
 {"day":108,"date":"2026-12-18","tz":"America/Winnipeg","from":1797617243,"to":1797617423,"odoStart":65252,"odoEnd":65252,"km":0,"driveIds":["464653369","464654477"]},
 {"day":109,"date":"2026-12-19","tz":null,"from":null,"to":null,"odoStart":65252,"odoEnd":65252,"km":0,"driveIds":[]},
 {"day":110,"date":"2026-12-20","tz":"America/Winnipeg","from":1797778828,"to":1797816617,"odoStart":65252,"odoEnd":65252,"km":0,"driveIds":["465244272","465253763","465398299","465401851"]},
-{"day":111,"date":"2026-12-21","tz":"America/Winnipeg","from":1797862906,"to":1797885561,"odoStart":65252,"odoEnd":65255,"km":3,"driveIds":["465543803","465644388","465658855","465662004"],"open":true}
+{"day":111,"date":"2026-12-21","tz":"America/Winnipeg","from":1797862906,"to":1797885561,"odoStart":65252,"odoEnd":65255,"km":3,"driveIds":["465543803","465644388","465658855","465662004"]},
+{"day":112,"date":"2026-12-22","tz":"America/Winnipeg","from":1797953440,"to":1797962942,"odoStart":65255,"odoEnd":65266,"km":11,"driveIds":["465905539","465910279","465917328","465921155","465925615","465931569","465959035"],"open":true}
 ]

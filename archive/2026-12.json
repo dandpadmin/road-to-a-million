@@ -4546,5 +4546,104 @@
     "path": [],
     "stops": [],
     "kmPerPx": 0
+  },
+  {
+    "key": "2026-12-22",
+    "day": 112,
+    "date": "Dec 22",
+    "label": "Day 112 · Dec 22",
+    "km": 81,
+    "from": "Winkler, Manitoba",
+    "to": "Winkler, Manitoba",
+    "corridor": "Winkler, Manitoba",
+    "province": "Manitoba",
+    "chargeStops": 0,
+    "chargeMinutes": 0,
+    "note": "Town level · delayed 24h",
+    "path": [
+      [
+        0.5314,
+        0.05
+      ],
+      [
+        0.4686,
+        0.05
+      ],
+      [
+        0.5314,
+        0.05
+      ],
+      [
+        0.49,
+        0.1175
+      ],
+      [
+        0.4925,
+        0.137
+      ],
+      [
+        0.4925,
+        0.5735
+      ],
+      [
+        0.495,
+        0.599
+      ],
+      [
+        0.5314,
+        0.65
+      ],
+      [
+        0.5232,
+        0.746
+      ],
+      [
+        0.5314,
+        0.95
+      ],
+      [
+        0.5232,
+        0.7535
+      ],
+      [
+        0.5314,
+        0.65
+      ],
+      [
+        0.4925,
+        0.38
+      ],
+      [
+        0.4925,
+        0.134
+      ],
+      [
+        0.4686,
+        0.05
+      ],
+      [
+        0.5314,
+        0.05
+      ]
+    ],
+    "stops": [
+      {
+        "x": 0.5314,
+        "y": 0.05,
+        "town": "Winkler, Manitoba",
+        "kind": "start",
+        "sessions": [
+          {
+            "network": "AC / destination",
+            "minutes": 537,
+            "socStart": 0,
+            "socEnd": 100
+          }
+        ]
+      }
+    ],
+    "kmPerPx": 0.0804,
+    "plotted": true,
+    "track": 3
   }
 ]

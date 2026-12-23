@@ -11,15 +11,15 @@
   "chargeSessions": 1,
   "chargeSupercharger": 0,
   "chargeOther": 1,
-  "chargeLifetime": 416,
+  "chargeLifetime": 417,
   "chargeLifetimeSupercharger": 306,
-  "chargeLifetimeOther": 110,
+  "chargeLifetimeOther": 111,
   "dayMap": {
-    "key": "2026-12-21",
-    "day": 111,
-    "date": "Dec 21",
-    "label": "Day 111 · Dec 21",
-    "km": 3,
+    "key": "2026-12-22",
+    "day": 112,
+    "date": "Dec 22",
+    "label": "Day 112 · Dec 22",
+    "km": 81,
     "from": "Winkler, Manitoba",
     "to": "Winkler, Manitoba",
     "corridor": "Winkler, Manitoba",
@@ -27,535 +27,93 @@
     "chargeStops": 0,
     "chargeMinutes": 0,
     "note": "Town level · delayed 24h",
-    "path": [],
-    "stops": [],
-    "kmPerPx": 0
+    "path": [
+      [
+        0.5314,
+        0.05
+      ],
+      [
+        0.4686,
+        0.05
+      ],
+      [
+        0.5314,
+        0.05
+      ],
+      [
+        0.49,
+        0.1175
+      ],
+      [
+        0.4925,
+        0.137
+      ],
+      [
+        0.4925,
+        0.5735
+      ],
+      [
+        0.495,
+        0.599
+      ],
+      [
+        0.5314,
+        0.65
+      ],
+      [
+        0.5232,
+        0.746
+      ],
+      [
+        0.5314,
+        0.95
+      ],
+      [
+        0.5232,
+        0.7535
+      ],
+      [
+        0.5314,
+        0.65
+      ],
+      [
+        0.4925,
+        0.38
+      ],
+      [
+        0.4925,
+        0.134
+      ],
+      [
+        0.4686,
+        0.05
+      ],
+      [
+        0.5314,
+        0.05
+      ]
+    ],
+    "stops": [
+      {
+        "x": 0.5314,
+        "y": 0.05,
+        "town": "Winkler, Manitoba",
+        "kind": "start",
+        "sessions": [
+          {
+            "network": "AC / destination",
+            "minutes": 537,
+            "socStart": 0,
+            "socEnd": 100
+          }
+        ]
+      }
+    ],
+    "kmPerPx": 0.0804,
+    "plotted": true,
+    "track": 3
   },
   "dayMaps": [
-    {
-      "key": "2026-11-21",
-      "day": 81,
-      "date": "Nov 21",
-      "label": "Day 81 · Nov 21",
-      "km": 1715,
-      "from": "Buffalo, Wyoming",
-      "to": "Columbia, Missouri",
-      "corridor": "Columbia, Missouri",
-      "province": "Missouri",
-      "chargeStops": 10,
-      "chargeMinutes": 199,
-      "note": "Town level · delayed 24h",
-      "path": [
-        [
-          0.05,
-          0.1602
-        ],
-        [
-          0.057,
-          0.1685
-        ],
-        [
-          0.0765,
-          0.1803
-        ],
-        [
-          0.0816,
-          0.1773
-        ],
-        [
-          0.0916,
-          0.1773
-        ],
-        [
-          0.1001,
-          0.1825
-        ],
-        [
-          0.1106,
-          0.1738
-        ],
-        [
-          0.1155,
-          0.1734
-        ],
-        [
-          0.1195,
-          0.1673
-        ],
-        [
-          0.1244,
-          0.1694
-        ],
-        [
-          0.1274,
-          0.1674
-        ],
-        [
-          0.1461,
-          0.1676
-        ],
-        [
-          0.1601,
-          0.1713
-        ],
-        [
-          0.1785,
-          0.1676
-        ],
-        [
-          0.1831,
-          0.1625
-        ],
-        [
-          0.1862,
-          0.1637
-        ],
-        [
-          0.2001,
-          0.1478
-        ],
-        [
-          0.2059,
-          0.1366
-        ],
-        [
-          0.2189,
-          0.1346
-        ],
-        [
-          0.2289,
-          0.1436
-        ],
-        [
-          0.2393,
-          0.1407
-        ],
-        [
-          0.2508,
-          0.1584
-        ],
-        [
-          0.255,
-          0.1743
-        ],
-        [
-          0.2634,
-          0.1917
-        ],
-        [
-          0.27,
-          0.1928
-        ],
-        [
-          0.273,
-          0.1905
-        ],
-        [
-          0.2835,
-          0.1904
-        ],
-        [
-          0.2865,
-          0.1922
-        ],
-        [
-          0.309,
-          0.1924
-        ],
-        [
-          0.3134,
-          0.1971
-        ],
-        [
-          0.3182,
-          0.1971
-        ],
-        [
-          0.3329,
-          0.215
-        ],
-        [
-          0.3488,
-          0.2272
-        ],
-        [
-          0.3894,
-          0.2263
-        ],
-        [
-          0.3991,
-          0.2187
-        ],
-        [
-          0.4116,
-          0.2206
-        ],
-        [
-          0.4224,
-          0.2188
-        ],
-        [
-          0.4228,
-          0.221
-        ],
-        [
-          0.4264,
-          0.2177
-        ],
-        [
-          0.4537,
-          0.2172
-        ],
-        [
-          0.4896,
-          0.223
-        ],
-        [
-          0.4977,
-          0.2262
-        ],
-        [
-          0.5031,
-          0.2318
-        ],
-        [
-          0.5055,
-          0.231
-        ],
-        [
-          0.5122,
-          0.238
-        ],
-        [
-          0.5413,
-          0.24
-        ],
-        [
-          0.5483,
-          0.2437
-        ],
-        [
-          0.5624,
-          0.2456
-        ],
-        [
-          0.5974,
-          0.2456
-        ],
-        [
-          0.6036,
-          0.2495
-        ],
-        [
-          0.6438,
-          0.2492
-        ],
-        [
-          0.6505,
-          0.2567
-        ],
-        [
-          0.6662,
-          0.2564
-        ],
-        [
-          0.6645,
-          0.2644
-        ],
-        [
-          0.6647,
-          0.3624
-        ],
-        [
-          0.6713,
-          0.3776
-        ],
-        [
-          0.6822,
-          0.3937
-        ],
-        [
-          0.684,
-          0.4013
-        ],
-        [
-          0.6903,
-          0.4044
-        ],
-        [
-          0.6915,
-          0.4151
-        ],
-        [
-          0.7068,
-          0.4648
-        ],
-        [
-          0.7116,
-          0.5074
-        ],
-        [
-          0.7191,
-          0.5224
-        ],
-        [
-          0.7202,
-          0.531
-        ],
-        [
-          0.7224,
-          0.5588
-        ],
-        [
-          0.72,
-          0.5647
-        ],
-        [
-          0.7252,
-          0.579
-        ],
-        [
-          0.7266,
-          0.6011
-        ],
-        [
-          0.7255,
-          0.6316
-        ],
-        [
-          0.7358,
-          0.6507
-        ],
-        [
-          0.7473,
-          0.6912
-        ],
-        [
-          0.7543,
-          0.702
-        ],
-        [
-          0.7609,
-          0.7073
-        ],
-        [
-          0.7631,
-          0.7158
-        ],
-        [
-          0.7778,
-          0.7307
-        ],
-        [
-          0.788,
-          0.7451
-        ],
-        [
-          0.7894,
-          0.8071
-        ],
-        [
-          0.7955,
-          0.816
-        ],
-        [
-          0.7987,
-          0.8296
-        ],
-        [
-          0.8036,
-          0.8343
-        ],
-        [
-          0.8027,
-          0.8437
-        ],
-        [
-          0.8091,
-          0.8503
-        ],
-        [
-          0.8284,
-          0.8546
-        ],
-        [
-          0.8611,
-          0.8581
-        ],
-        [
-          0.8662,
-          0.8568
-        ],
-        [
-          0.9024,
-          0.8654
-        ],
-        [
-          0.9268,
-          0.8645
-        ],
-        [
-          0.9306,
-          0.8602
-        ],
-        [
-          0.95,
-          0.8633
-        ]
-      ],
-      "stops": [
-        {
-          "x": 0.05,
-          "y": 0.1602,
-          "town": "Buffalo, Wyoming",
-          "kind": "start",
-          "sessions": [
-            {
-              "network": "Supercharger",
-              "minutes": 27,
-              "socStart": 10,
-              "socEnd": 87
-            }
-          ]
-        },
-        {
-          "x": 0.95,
-          "y": 0.8633,
-          "town": "Columbia, Missouri",
-          "kind": "end",
-          "sessions": []
-        },
-        {
-          "x": 0.2238,
-          "y": 0.1407,
-          "town": "Spearfish, South Dakota",
-          "kind": "charge",
-          "sessions": [
-            {
-              "network": "Supercharger",
-              "minutes": 23,
-              "socStart": 10,
-              "socEnd": 63
-            }
-          ]
-        },
-        {
-          "x": 0.3262,
-          "y": 0.2058,
-          "town": "Wall, South Dakota",
-          "kind": "charge",
-          "sessions": [
-            {
-              "network": "Supercharger",
-              "minutes": 30,
-              "socStart": 11,
-              "socEnd": 89
-            }
-          ]
-        },
-        {
-          "x": 0.4224,
-          "y": 0.2188,
-          "town": "Murdo, South Dakota",
-          "kind": "charge",
-          "sessions": [
-            {
-              "network": "Supercharger",
-              "minutes": 4,
-              "socStart": 41,
-              "socEnd": 50
-            }
-          ]
-        },
-        {
-          "x": 0.5031,
-          "y": 0.2318,
-          "town": "Oacoma, South Dakota",
-          "kind": "charge",
-          "sessions": [
-            {
-              "network": "Supercharger",
-              "minutes": 26,
-              "socStart": 13,
-              "socEnd": 86
-            }
-          ]
-        },
-        {
-          "x": 0.5869,
-          "y": 0.2448,
-          "town": "Mitchell, South Dakota",
-          "kind": "charge",
-          "sessions": [
-            {
-              "network": "Supercharger",
-              "minutes": 19,
-              "socStart": 45,
-              "socEnd": 91
-            }
-          ]
-        },
-        {
-          "x": 0.6645,
-          "y": 0.2644,
-          "town": "Sioux Falls, South Dakota",
-          "kind": "charge",
-          "sessions": [
-            {
-              "network": "Supercharger",
-              "minutes": 19,
-              "socStart": 49,
-              "socEnd": 93
-            }
-          ]
-        },
-        {
-          "x": 0.7234,
-          "y": 0.5703,
-          "town": "Council Bluffs, Iowa",
-          "kind": "charge",
-          "sessions": [
-            {
-              "network": "Supercharger",
-              "minutes": 23,
-              "socStart": 12,
-              "socEnd": 74
-            }
-          ]
-        },
-        {
-          "x": 0.7886,
-          "y": 0.7591,
-          "town": "Saint Joseph, Missouri",
-          "kind": "charge",
-          "sessions": [
-            {
-              "network": "Supercharger",
-              "minutes": 13,
-              "socStart": 18,
-              "socEnd": 68
-            }
-          ]
-        },
-        {
-          "x": 0.8662,
-          "y": 0.8568,
-          "town": "Concordia, Missouri",
-          "kind": "charge",
-          "sessions": [
-            {
-              "network": "Supercharger",
-              "minutes": 15,
-              "socStart": 26,
-              "socEnd": 76
-            }
-          ]
-        }
-      ],
-      "kmPerPx": 1.8533,
-      "plotted": true,
-      "track": 3
-    },
     {
       "key": "2026-11-22",
       "day": 82,
@@ -8030,10 +7588,109 @@
       "path": [],
       "stops": [],
       "kmPerPx": 0
+    },
+    {
+      "key": "2026-12-22",
+      "day": 112,
+      "date": "Dec 22",
+      "label": "Day 112 · Dec 22",
+      "km": 81,
+      "from": "Winkler, Manitoba",
+      "to": "Winkler, Manitoba",
+      "corridor": "Winkler, Manitoba",
+      "province": "Manitoba",
+      "chargeStops": 0,
+      "chargeMinutes": 0,
+      "note": "Town level · delayed 24h",
+      "path": [
+        [
+          0.5314,
+          0.05
+        ],
+        [
+          0.4686,
+          0.05
+        ],
+        [
+          0.5314,
+          0.05
+        ],
+        [
+          0.49,
+          0.1175
+        ],
+        [
+          0.4925,
+          0.137
+        ],
+        [
+          0.4925,
+          0.5735
+        ],
+        [
+          0.495,
+          0.599
+        ],
+        [
+          0.5314,
+          0.65
+        ],
+        [
+          0.5232,
+          0.746
+        ],
+        [
+          0.5314,
+          0.95
+        ],
+        [
+          0.5232,
+          0.7535
+        ],
+        [
+          0.5314,
+          0.65
+        ],
+        [
+          0.4925,
+          0.38
+        ],
+        [
+          0.4925,
+          0.134
+        ],
+        [
+          0.4686,
+          0.05
+        ],
+        [
+          0.5314,
+          0.05
+        ]
+      ],
+      "stops": [
+        {
+          "x": 0.5314,
+          "y": 0.05,
+          "town": "Winkler, Manitoba",
+          "kind": "start",
+          "sessions": [
+            {
+              "network": "AC / destination",
+              "minutes": 537,
+              "socStart": 0,
+              "socEnd": 100
+            }
+          ]
+        }
+      ],
+      "kmPerPx": 0.0804,
+      "plotted": true,
+      "track": 3
     }
   ],
   "asOf": "2026-12-22",
-  "updatedAt": "2026-12-23T11:29:53.800Z",
+  "updatedAt": "2026-12-23T19:00:12.791Z",
   "embargoHours": 0,
   "locationEmbargoHours": 24,
   "liveKm": true,
@@ -12449,6 +12106,26 @@
           "town": "Winkler",
           "day": 104,
           "date": "Dec 14"
+        },
+        {
+          "t": -4.9,
+          "wh": 194,
+          "km": 25,
+          "prov": "North Dakota",
+          "ctry": "US",
+          "town": "Walhalla",
+          "day": 112,
+          "date": "Dec 22"
+        },
+        {
+          "t": -3,
+          "wh": 186,
+          "km": 24,
+          "prov": "Manitoba",
+          "ctry": "CA",
+          "town": "Winkler",
+          "day": 112,
+          "date": "Dec 22"
         }
       ],
       "median": 153,
@@ -12512,8 +12189,8 @@
         },
         {
           "t": -3,
-          "wh": 164,
-          "n": 3
+          "wh": 186,
+          "n": 4
         },
         {
           "t": -1,
@@ -17184,7 +16861,7 @@
     },
     "energy": {
       "used": 10017,
-      "added": 10847,
+      "added": 10849,
       "overhead": 7.7,
       "whPerKm": 156,
       "kmPerKwh": 6.4,
@@ -17279,10 +16956,10 @@
         {
           "soc": 100,
           "kw": 4,
-          "n": 7
+          "n": 8
         }
       ],
-      "sessions": 408,
+      "sessions": 409,
       "note": "Average power per session, pooled by state of charge"
     },
     "battery": null,
@@ -17928,9 +17605,10 @@
       "key": "2026-12-22",
       "day": "Day 112",
       "date": "Dec 22",
-      "province": "—",
-      "from": "—",
-      "to": "—",
+      "province": "Manitoba",
+      "from": "Winkler, Manitoba",
+      "to": "Winkler, Manitoba",
+      "plotted": true,
       "km": "81",
       "chargeMinutes": 537,
       "note": ""
@@ -18049,7 +17727,7 @@
     "kwh": 10913,
     "cost": 4484.4,
     "perKwh": 0.532,
-    "km": 64902,
+    "km": 64983,
     "perKm": 0.069,
     "currency": "CAD",
     "usd": 2518.39,
