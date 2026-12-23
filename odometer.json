@@ -8,12 +8,12 @@
   "best": 1715,
   "bestDay": 81,
   "avgPerDay": 600,
-  "chargeSessions": 0,
+  "chargeSessions": 1,
   "chargeSupercharger": 0,
-  "chargeOther": 0,
-  "chargeLifetime": 415,
+  "chargeOther": 1,
+  "chargeLifetime": 416,
   "chargeLifetimeSupercharger": 306,
-  "chargeLifetimeOther": 109,
+  "chargeLifetimeOther": 110,
   "dayMap": {
     "key": "2026-12-21",
     "day": 111,
@@ -8033,7 +8033,7 @@
     }
   ],
   "asOf": "2026-12-22",
-  "updatedAt": "2026-12-23T02:22:19.897Z",
+  "updatedAt": "2026-12-23T11:29:53.800Z",
   "embargoHours": 0,
   "locationEmbargoHours": 24,
   "liveKm": true,
@@ -17184,8 +17184,8 @@
     },
     "energy": {
       "used": 10017,
-      "added": 10785,
-      "overhead": 7.1,
+      "added": 10847,
+      "overhead": 7.7,
       "whPerKm": 156,
       "kmPerKwh": 6.4,
       "packKwh": 62,
@@ -17228,8 +17228,8 @@
         },
         {
           "soc": 50,
-          "kw": 101,
-          "n": 49
+          "kw": 99,
+          "n": 50
         },
         {
           "soc": 55,
@@ -17282,7 +17282,7 @@
           "n": 7
         }
       ],
-      "sessions": 407,
+      "sessions": 408,
       "note": "Average power per session, pooled by state of charge"
     },
     "battery": null,
@@ -17932,7 +17932,7 @@
       "from": "—",
       "to": "—",
       "km": "81",
-      "chargeMinutes": 0,
+      "chargeMinutes": 537,
       "note": ""
     },
     {
