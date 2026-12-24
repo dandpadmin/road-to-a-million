@@ -1,629 +1,67 @@
 {
-  "odometer": 65481,
+  "odometer": 65612,
   "goal": 1000000,
   "day": 114,
   "province": "Manitoba",
   "route": "Winkler, Manitoba",
-  "today": 132,
+  "today": 263,
   "best": 1715,
   "bestDay": 81,
-  "avgPerDay": 590,
-  "chargeSessions": 1,
-  "chargeSupercharger": 1,
-  "chargeOther": 0,
-  "chargeLifetime": 418,
-  "chargeLifetimeSupercharger": 307,
-  "chargeLifetimeOther": 111,
+  "avgPerDay": 592,
+  "chargeSessions": 3,
+  "chargeSupercharger": 2,
+  "chargeOther": 1,
+  "chargeLifetime": 420,
+  "chargeLifetimeSupercharger": 308,
+  "chargeLifetimeOther": 112,
   "dayMap": {
-    "key": "2026-12-22",
-    "day": 112,
-    "date": "Dec 22",
-    "label": "Day 112 · Dec 22",
-    "km": 81,
+    "key": "2026-12-23",
+    "day": 113,
+    "date": "Dec 23",
+    "label": "Day 113 · Dec 23",
+    "km": 10,
     "from": "Winkler, Manitoba",
     "to": "Winkler, Manitoba",
     "corridor": "Winkler, Manitoba",
     "province": "Manitoba",
     "chargeStops": 1,
-    "chargeMinutes": 537,
+    "chargeMinutes": 36,
     "note": "Town level · delayed 24h",
     "path": [
       [
-        0.5314,
+        0.688,
         0.05
       ],
       [
-        0.4686,
-        0.05
-      ],
-      [
-        0.5314,
-        0.05
-      ],
-      [
-        0.49,
-        0.1175
-      ],
-      [
-        0.4925,
-        0.137
-      ],
-      [
-        0.4925,
-        0.5735
-      ],
-      [
-        0.495,
-        0.599
-      ],
-      [
-        0.5314,
-        0.65
-      ],
-      [
-        0.5232,
-        0.746
-      ],
-      [
-        0.5314,
+        0.312,
         0.95
       ],
       [
-        0.5232,
-        0.7535
-      ],
-      [
-        0.5314,
-        0.65
-      ],
-      [
-        0.4925,
-        0.38
-      ],
-      [
-        0.4925,
-        0.134
-      ],
-      [
-        0.4686,
-        0.05
-      ],
-      [
-        0.5314,
+        0.312,
         0.05
       ]
     ],
     "stops": [
       {
-        "x": 0.5314,
+        "x": 0.688,
         "y": 0.05,
         "town": "Winkler, Manitoba",
         "kind": "start",
         "sessions": [
           {
             "network": "AC / destination",
-            "minutes": 537,
-            "socStart": 0,
-            "socEnd": 100
+            "minutes": 36,
+            "socStart": 97,
+            "socEnd": 99
           }
         ]
       }
     ],
-    "kmPerPx": 0.0804,
+    "kmPerPx": 0.0134,
     "plotted": true,
     "track": 3
   },
   "dayMaps": [
-    {
-      "key": "2026-11-22",
-      "day": 82,
-      "date": "Nov 22",
-      "label": "Day 82 · Nov 22",
-      "km": 1557,
-      "from": "Columbia, Missouri",
-      "to": "Paxtonia, Pennsylvania",
-      "corridor": "Paxtonia, Pennsylvania",
-      "province": "Pennsylvania",
-      "chargeStops": 7,
-      "chargeMinutes": 131,
-      "note": "Town level · delayed 24h",
-      "path": [
-        [
-          0.05,
-          0.5334
-        ],
-        [
-          0.0721,
-          0.5348
-        ],
-        [
-          0.0836,
-          0.54
-        ],
-        [
-          0.0929,
-          0.5391
-        ],
-        [
-          0.109,
-          0.5486
-        ],
-        [
-          0.1189,
-          0.5476
-        ],
-        [
-          0.1231,
-          0.5511
-        ],
-        [
-          0.1445,
-          0.5514
-        ],
-        [
-          0.1609,
-          0.5606
-        ],
-        [
-          0.1706,
-          0.5717
-        ],
-        [
-          0.1814,
-          0.5752
-        ],
-        [
-          0.1815,
-          0.5807
-        ],
-        [
-          0.1851,
-          0.5777
-        ],
-        [
-          0.1937,
-          0.5814
-        ],
-        [
-          0.2015,
-          0.5867
-        ],
-        [
-          0.2064,
-          0.5942
-        ],
-        [
-          0.2148,
-          0.5993
-        ],
-        [
-          0.2291,
-          0.5999
-        ],
-        [
-          0.2367,
-          0.6033
-        ],
-        [
-          0.2395,
-          0.6061
-        ],
-        [
-          0.2409,
-          0.6135
-        ],
-        [
-          0.2769,
-          0.6141
-        ],
-        [
-          0.2846,
-          0.6174
-        ],
-        [
-          0.2948,
-          0.6177
-        ],
-        [
-          0.3004,
-          0.6223
-        ],
-        [
-          0.3218,
-          0.6279
-        ],
-        [
-          0.3398,
-          0.6218
-        ],
-        [
-          0.3558,
-          0.6227
-        ],
-        [
-          0.3943,
-          0.6156
-        ],
-        [
-          0.3987,
-          0.6179
-        ],
-        [
-          0.405,
-          0.6173
-        ],
-        [
-          0.4189,
-          0.6098
-        ],
-        [
-          0.4259,
-          0.6149
-        ],
-        [
-          0.4418,
-          0.605
-        ],
-        [
-          0.4516,
-          0.5958
-        ],
-        [
-          0.4642,
-          0.5685
-        ],
-        [
-          0.4734,
-          0.5647
-        ],
-        [
-          0.4856,
-          0.5527
-        ],
-        [
-          0.4927,
-          0.5421
-        ],
-        [
-          0.4916,
-          0.527
-        ],
-        [
-          0.4971,
-          0.5216
-        ],
-        [
-          0.5016,
-          0.5242
-        ],
-        [
-          0.5003,
-          0.5121
-        ],
-        [
-          0.5071,
-          0.5045
-        ],
-        [
-          0.5084,
-          0.4962
-        ],
-        [
-          0.515,
-          0.4831
-        ],
-        [
-          0.5455,
-          0.4619
-        ],
-        [
-          0.5605,
-          0.4457
-        ],
-        [
-          0.582,
-          0.4289
-        ],
-        [
-          0.5869,
-          0.4192
-        ],
-        [
-          0.5915,
-          0.4189
-        ],
-        [
-          0.5937,
-          0.4211
-        ],
-        [
-          0.5963,
-          0.4173
-        ],
-        [
-          0.6027,
-          0.4151
-        ],
-        [
-          0.631,
-          0.417
-        ],
-        [
-          0.6349,
-          0.415
-        ],
-        [
-          0.6461,
-          0.4153
-        ],
-        [
-          0.6645,
-          0.4113
-        ],
-        [
-          0.6665,
-          0.4086
-        ],
-        [
-          0.6752,
-          0.4091
-        ],
-        [
-          0.6777,
-          0.4059
-        ],
-        [
-          0.6868,
-          0.4024
-        ],
-        [
-          0.7009,
-          0.4027
-        ],
-        [
-          0.7079,
-          0.4002
-        ],
-        [
-          0.7185,
-          0.404
-        ],
-        [
-          0.7276,
-          0.4042
-        ],
-        [
-          0.7347,
-          0.3956
-        ],
-        [
-          0.7436,
-          0.3941
-        ],
-        [
-          0.7486,
-          0.3872
-        ],
-        [
-          0.7515,
-          0.3902
-        ],
-        [
-          0.7596,
-          0.3903
-        ],
-        [
-          0.7689,
-          0.3967
-        ],
-        [
-          0.7823,
-          0.3844
-        ],
-        [
-          0.7962,
-          0.3912
-        ],
-        [
-          0.7992,
-          0.3966
-        ],
-        [
-          0.8043,
-          0.3942
-        ],
-        [
-          0.8091,
-          0.397
-        ],
-        [
-          0.8189,
-          0.4095
-        ],
-        [
-          0.8322,
-          0.4147
-        ],
-        [
-          0.8342,
-          0.411
-        ],
-        [
-          0.8361,
-          0.4121
-        ],
-        [
-          0.84,
-          0.4085
-        ],
-        [
-          0.8448,
-          0.4081
-        ],
-        [
-          0.8486,
-          0.4035
-        ],
-        [
-          0.8546,
-          0.409
-        ],
-        [
-          0.866,
-          0.4112
-        ],
-        [
-          0.8742,
-          0.4027
-        ],
-        [
-          0.8804,
-          0.4049
-        ],
-        [
-          0.89,
-          0.399
-        ],
-        [
-          0.897,
-          0.3909
-        ],
-        [
-          0.9006,
-          0.3926
-        ],
-        [
-          0.9164,
-          0.3855
-        ],
-        [
-          0.9246,
-          0.3847
-        ],
-        [
-          0.9389,
-          0.3769
-        ],
-        [
-          0.9426,
-          0.3721
-        ],
-        [
-          0.95,
-          0.374
-        ]
-      ],
-      "stops": [
-        {
-          "x": 0.05,
-          "y": 0.5334,
-          "town": "Columbia, Missouri",
-          "kind": "start",
-          "sessions": [
-            {
-              "network": "Supercharger",
-              "minutes": 10,
-              "socStart": 44,
-              "socEnd": 78
-            }
-          ]
-        },
-        {
-          "x": 0.95,
-          "y": 0.374,
-          "town": "Paxtonia, Pennsylvania",
-          "kind": "end",
-          "sessions": []
-        },
-        {
-          "x": 0.1815,
-          "y": 0.5807,
-          "town": "Shiloh, Illinois",
-          "kind": "charge",
-          "sessions": [
-            {
-              "network": "Supercharger",
-              "minutes": 17,
-              "socStart": 20,
-              "socEnd": 76
-            }
-          ]
-        },
-        {
-          "x": 0.3218,
-          "y": 0.6279,
-          "town": "Haubstadt, Indiana",
-          "kind": "charge",
-          "sessions": [
-            {
-              "network": "Supercharger",
-              "minutes": 29,
-              "socStart": 16,
-              "socEnd": 91
-            }
-          ]
-        },
-        {
-          "x": 0.4971,
-          "y": 0.5216,
-          "town": "Fort Wright, Kentucky",
-          "kind": "charge",
-          "sessions": [
-            {
-              "network": "Supercharger",
-              "minutes": 21,
-              "socStart": 13,
-              "socEnd": 77
-            }
-          ]
-        },
-        {
-          "x": 0.6461,
-          "y": 0.4153,
-          "town": "Zanesville, Ohio",
-          "kind": "charge",
-          "sessions": [
-            {
-              "network": "Supercharger",
-              "minutes": 20,
-              "socStart": 13,
-              "socEnd": 78
-            }
-          ]
-        },
-        {
-          "x": 0.7864,
-          "y": 0.3858,
-          "town": "New Stanton, Pennsylvania",
-          "kind": "charge",
-          "sessions": [
-            {
-              "network": "Supercharger",
-              "minutes": 18,
-              "socStart": 24,
-              "socEnd": 80
-            }
-          ]
-        },
-        {
-          "x": 0.9325,
-          "y": 0.3799,
-          "town": "Carlisle, Pennsylvania",
-          "kind": "charge",
-          "sessions": [
-            {
-              "network": "Supercharger",
-              "minutes": 16,
-              "socStart": 13,
-              "socEnd": 68
-            }
-          ]
-        }
-      ],
-      "kmPerPx": 2.0433,
-      "plotted": true,
-      "track": 3
-    },
     {
       "key": "2026-11-23",
       "day": 83,
@@ -7687,10 +7125,57 @@
       "kmPerPx": 0.0804,
       "plotted": true,
       "track": 3
+    },
+    {
+      "key": "2026-12-23",
+      "day": 113,
+      "date": "Dec 23",
+      "label": "Day 113 · Dec 23",
+      "km": 10,
+      "from": "Winkler, Manitoba",
+      "to": "Winkler, Manitoba",
+      "corridor": "Winkler, Manitoba",
+      "province": "Manitoba",
+      "chargeStops": 1,
+      "chargeMinutes": 36,
+      "note": "Town level · delayed 24h",
+      "path": [
+        [
+          0.688,
+          0.05
+        ],
+        [
+          0.312,
+          0.95
+        ],
+        [
+          0.312,
+          0.05
+        ]
+      ],
+      "stops": [
+        {
+          "x": 0.688,
+          "y": 0.05,
+          "town": "Winkler, Manitoba",
+          "kind": "start",
+          "sessions": [
+            {
+              "network": "AC / destination",
+              "minutes": 36,
+              "socStart": 97,
+              "socEnd": 99
+            }
+          ]
+        }
+      ],
+      "kmPerPx": 0.0134,
+      "plotted": true,
+      "track": 3
     }
   ],
   "asOf": "2026-12-24",
-  "updatedAt": "2026-12-24T17:16:21.793Z",
+  "updatedAt": "2026-12-24T22:57:02.041Z",
   "embargoHours": 0,
   "locationEmbargoHours": 24,
   "liveKm": true,
@@ -16507,9 +15992,20 @@
               "town": "Newaygo",
               "day": 103,
               "date": "Dec 13"
+            },
+            {
+              "min": 36,
+              "kwh": 1.6,
+              "soc0": 97,
+              "soc1": 99,
+              "prov": "Manitoba",
+              "ctry": "CA",
+              "town": "Winkler",
+              "day": 113,
+              "date": "Dec 23"
             }
           ],
-          "n": 76,
+          "n": 77,
           "median": 32,
           "mean": 48,
           "shortest": {
@@ -16867,24 +16363,24 @@
       "nightMin": 240
     },
     "autopilot": {
-      "km": 59218,
+      "km": 59331,
       "pct": 92
     },
     "energy": {
-      "used": 10055,
-      "added": 10871,
+      "used": 10089,
+      "added": 10902,
       "overhead": 7.5,
       "whPerKm": 156,
       "kmPerKwh": 6.4,
       "packKwh": 62,
-      "rangeEst": 396
+      "rangeEst": 395
     },
     "cost": {
-      "total": 3422.01,
-      "supercharger": 3422.01,
+      "total": 3432.9,
+      "supercharger": 3432.9,
       "other": 0,
       "perKm": 0.053,
-      "sessions": 305,
+      "sessions": 306,
       "currency": "CAD"
     },
     "chargeCurve": {
@@ -16911,13 +16407,13 @@
         },
         {
           "soc": 45,
-          "kw": 107,
-          "n": 49
+          "kw": 105,
+          "n": 50
         },
         {
           "soc": 50,
-          "kw": 99,
-          "n": 50
+          "kw": 100,
+          "n": 51
         },
         {
           "soc": 55,
@@ -16970,7 +16466,7 @@
           "n": 8
         }
       ],
-      "sessions": 410,
+      "sessions": 412,
       "note": "Average power per session, pooled by state of charge"
     },
     "battery": null,
@@ -17166,7 +16662,7 @@
     {
       "key": "2026-12-24",
       "label": "D 114",
-      "km": 132
+      "km": 263
     }
   ],
   "tripDays": [
@@ -17616,7 +17112,7 @@
     ],
     [
       "2026-12-24",
-      132
+      263
     ]
   ],
   "log": [
@@ -17627,17 +17123,18 @@
       "province": "—",
       "from": "—",
       "to": "—",
-      "km": "132",
-      "chargeMinutes": 17,
+      "km": "263",
+      "chargeMinutes": 41,
       "note": ""
     },
     {
       "key": "2026-12-23",
       "day": "Day 113",
       "date": "Dec 23",
-      "province": "—",
-      "from": "—",
-      "to": "—",
+      "province": "Manitoba",
+      "from": "Winkler, Manitoba",
+      "to": "Winkler, Manitoba",
+      "plotted": true,
       "km": "12",
       "chargeMinutes": 36,
       "note": ""
@@ -17737,14 +17234,14 @@
   ],
   "charging": {
     "through": "2026-12-23",
-    "sessions": 416,
+    "sessions": 417,
     "supercharger": 306,
-    "other": 110,
+    "other": 111,
     "priced": 305,
-    "kwh": 10975,
+    "kwh": 10976,
     "cost": 4484.4,
     "perKwh": 0.532,
-    "km": 64983,
+    "km": 64993,
     "perKm": 0.069,
     "currency": "CAD",
     "usd": 2518.39,
@@ -17776,12 +17273,22 @@
       },
       {
         "month": "2026-12",
-        "sessions": 42,
-        "kwh": 1105,
+        "sessions": 43,
+        "kwh": 1106,
         "cost": 399.47
       }
     ],
     "recent": [
+      {
+        "date": "2026-12-23",
+        "town": "Winkler",
+        "prov": "Manitoba",
+        "kwh": 1.6,
+        "cost": null,
+        "currency": "CAD",
+        "costCad": null,
+        "network": "Other"
+      },
       {
         "date": "2026-12-22",
         "town": "Winkler",
@@ -17891,16 +17398,6 @@
         "currency": "USD",
         "costCad": null,
         "network": "Other"
-      },
-      {
-        "date": "2026-12-12",
-        "town": "Brighton",
-        "prov": "Michigan",
-        "kwh": 33.4,
-        "cost": 18.62,
-        "currency": "USD",
-        "costCad": 26.76,
-        "network": "Supercharger"
       }
     ]
   }

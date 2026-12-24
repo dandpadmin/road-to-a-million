@@ -40,5 +40,6 @@
 {"id":"111448922","s":1797224906,"e":1797226635,"kwh":51.4,"cost":22.88,"sc":true,"soc0":3,"soc1":86,"kw":null,"prov":"Minnesota","town":"Bemidji"},
 {"id":"111455035","s":1797232958,"e":1797234761,"kwh":46.48,"cost":20.49,"sc":true,"soc0":16,"soc1":92,"kw":null,"prov":"North Dakota","town":"Grand Forks"},
 {"id":"111495589","s":1797262282,"e":1797294865,"kwh":54.25,"cost":null,"sc":false,"soc0":13,"soc1":100,"kw":null,"prov":"Manitoba","town":"Winkler"},
-{"id":"112078139","s":1797989128,"e":1798021360,"kwh":61.76,"cost":null,"sc":false,"soc0":0,"soc1":100,"kw":null,"prov":"Manitoba","town":"Winkler"}
+{"id":"112078139","s":1797989128,"e":1798021360,"kwh":61.76,"cost":null,"sc":false,"soc0":0,"soc1":100,"kw":null,"prov":"Manitoba","town":"Winkler"},
+{"id":"112099748","s":1798046149,"e":1798048289,"kwh":1.63,"cost":null,"sc":false,"soc0":97,"soc1":99,"kw":null,"prov":"Manitoba","town":"Winkler"}
 ]
