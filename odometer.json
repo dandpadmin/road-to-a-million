@@ -1,13 +1,13 @@
 {
-  "odometer": 65336,
+  "odometer": 65349,
   "goal": 1000000,
-  "day": 113,
+  "day": 114,
   "province": "Manitoba",
   "route": "Winkler, Manitoba",
-  "today": 81,
+  "today": 12,
   "best": 1715,
   "bestDay": 81,
-  "avgPerDay": 600,
+  "avgPerDay": 595,
   "chargeSessions": 1,
   "chargeSupercharger": 0,
   "chargeOther": 1,
@@ -7689,8 +7689,8 @@
       "track": 3
     }
   ],
-  "asOf": "2026-12-22",
-  "updatedAt": "2026-12-23T19:00:12.791Z",
+  "asOf": "2026-12-23",
+  "updatedAt": "2026-12-24T00:23:26.623Z",
   "embargoHours": 0,
   "locationEmbargoHours": 24,
   "liveKm": true,
@@ -16860,9 +16860,9 @@
       "pct": 92
     },
     "energy": {
-      "used": 10017,
+      "used": 10021,
       "added": 10849,
-      "overhead": 7.7,
+      "overhead": 7.6,
       "whPerKm": 156,
       "kmPerKwh": 6.4,
       "packKwh": 62,
@@ -17008,11 +17008,6 @@
   },
   "days": [
     {
-      "key": "2026-11-22",
-      "label": "D 82",
-      "km": 1557
-    },
-    {
       "key": "2026-11-23",
       "label": "D 83",
       "km": 894
@@ -17156,6 +17151,11 @@
       "key": "2026-12-22",
       "label": "D 112",
       "km": 81
+    },
+    {
+      "key": "2026-12-23",
+      "label": "D 113",
+      "km": 12
     }
   ],
   "tripDays": [
@@ -17598,9 +17598,24 @@
     [
       "2026-12-22",
       81
+    ],
+    [
+      "2026-12-23",
+      12
     ]
   ],
   "log": [
+    {
+      "key": "2026-12-23",
+      "day": "Day 113",
+      "date": "Dec 23",
+      "province": "—",
+      "from": "—",
+      "to": "—",
+      "km": "12",
+      "chargeMinutes": 36,
+      "note": ""
+    },
     {
       "key": "2026-12-22",
       "day": "Day 112",
@@ -17703,18 +17718,6 @@
       "plotted": true,
       "km": "1,319",
       "chargeMinutes": 137,
-      "note": ""
-    },
-    {
-      "key": "2026-12-12",
-      "day": "Day 102",
-      "date": "Dec 12",
-      "province": "Michigan",
-      "from": "Detroit, Michigan",
-      "to": "Newaygo, Michigan",
-      "plotted": true,
-      "km": "349",
-      "chargeMinutes": 481,
       "note": ""
     }
   ],
