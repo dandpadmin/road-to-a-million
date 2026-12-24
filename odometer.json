@@ -24,8 +24,8 @@
     "to": "Winkler, Manitoba",
     "corridor": "Winkler, Manitoba",
     "province": "Manitoba",
-    "chargeStops": 0,
-    "chargeMinutes": 0,
+    "chargeStops": 1,
+    "chargeMinutes": 537,
     "note": "Town level · delayed 24h",
     "path": [
       [
@@ -7599,8 +7599,8 @@
       "to": "Winkler, Manitoba",
       "corridor": "Winkler, Manitoba",
       "province": "Manitoba",
-      "chargeStops": 0,
-      "chargeMinutes": 0,
+      "chargeStops": 1,
+      "chargeMinutes": 537,
       "note": "Town level · delayed 24h",
       "path": [
         [
@@ -7690,7 +7690,7 @@
     }
   ],
   "asOf": "2026-12-23",
-  "updatedAt": "2026-12-24T00:23:26.623Z",
+  "updatedAt": "2026-12-24T08:52:58.544Z",
   "embargoHours": 0,
   "locationEmbargoHours": 24,
   "liveKm": true,
