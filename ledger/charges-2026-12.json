@@ -41,5 +41,7 @@
 {"id":"111455035","s":1797232958,"e":1797234761,"kwh":46.48,"cost":20.49,"sc":true,"soc0":16,"soc1":92,"kw":null,"prov":"North Dakota","town":"Grand Forks"},
 {"id":"111495589","s":1797262282,"e":1797294865,"kwh":54.25,"cost":null,"sc":false,"soc0":13,"soc1":100,"kw":null,"prov":"Manitoba","town":"Winkler"},
 {"id":"112078139","s":1797989128,"e":1798021360,"kwh":61.76,"cost":null,"sc":false,"soc0":0,"soc1":100,"kw":null,"prov":"Manitoba","town":"Winkler"},
-{"id":"112099748","s":1798046149,"e":1798048289,"kwh":1.63,"cost":null,"sc":false,"soc0":97,"soc1":99,"kw":null,"prov":"Manitoba","town":"Winkler"}
+{"id":"112099748","s":1798046149,"e":1798048289,"kwh":1.63,"cost":null,"sc":false,"soc0":97,"soc1":99,"kw":null,"prov":"Manitoba","town":"Winkler"},
+{"id":"112165926","s":1798125723,"e":1798126717,"kwh":22.85,"cost":8.27,"sc":true,"soc0":46,"soc1":84,"kw":null,"prov":"Manitoba","town":"Morris"},
+{"id":"112175206","s":1798138481,"e":1798139316,"kwh":30.61,"cost":10.89,"sc":true,"soc0":24,"soc1":74,"kw":null,"prov":"Manitoba","town":"Morris"}
 ]
