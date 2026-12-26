@@ -4703,8 +4703,8 @@
     "to": "Winkler, Manitoba",
     "corridor": "Winkler, Manitoba",
     "province": "Manitoba",
-    "chargeStops": 4,
-    "chargeMinutes": 507,
+    "chargeStops": 6,
+    "chargeMinutes": 517,
     "note": "Town level · delayed 24h",
     "path": [
       [
@@ -4972,6 +4972,12 @@
             "minutes": 10,
             "socStart": 59,
             "socEnd": 60
+          },
+          {
+            "network": "AC / destination",
+            "minutes": null,
+            "socStart": 60,
+            "socEnd": 100
           }
         ]
       },
