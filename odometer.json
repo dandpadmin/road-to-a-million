@@ -1,7 +1,7 @@
 {
   "odometer": 65612,
   "goal": 1000000,
-  "day": 115,
+  "day": 116,
   "province": "Manitoba",
   "route": "Winkler, Manitoba",
   "today": 263,
@@ -24,8 +24,8 @@
     "to": "Winkler, Manitoba",
     "corridor": "Winkler, Manitoba",
     "province": "Manitoba",
-    "chargeStops": 3,
-    "chargeMinutes": 41,
+    "chargeStops": 4,
+    "chargeMinutes": 507,
     "note": "Town level · delayed 24h",
     "path": [
       [
@@ -6998,8 +6998,8 @@
       "to": "Winkler, Manitoba",
       "corridor": "Winkler, Manitoba",
       "province": "Manitoba",
-      "chargeStops": 3,
-      "chargeMinutes": 41,
+      "chargeStops": 4,
+      "chargeMinutes": 507,
       "note": "Town level · delayed 24h",
       "path": [
         [
@@ -7297,7 +7297,7 @@
     }
   ],
   "asOf": "2026-12-24",
-  "updatedAt": "2026-12-25T19:50:46.459Z",
+  "updatedAt": "2026-12-26T00:00:24.601Z",
   "embargoHours": 0,
   "locationEmbargoHours": 24,
   "liveKm": true,
@@ -16187,9 +16187,20 @@
               "town": "Winkler",
               "day": 113,
               "date": "Dec 23"
+            },
+            {
+              "min": 10,
+              "kwh": 0.1,
+              "soc0": 47,
+              "soc1": 47,
+              "prov": "Manitoba",
+              "ctry": "CA",
+              "town": "Winkler",
+              "day": 114,
+              "date": "Dec 24"
             }
           ],
-          "n": 77,
+          "n": 78,
           "median": 32,
           "mean": 48,
           "shortest": {
@@ -17419,9 +17430,9 @@
   ],
   "charging": {
     "through": "2026-12-24",
-    "sessions": 419,
+    "sessions": 420,
     "supercharger": 308,
-    "other": 111,
+    "other": 112,
     "priced": 307,
     "kwh": 11030,
     "cost": 4503.56,
@@ -17458,12 +17469,22 @@
       },
       {
         "month": "2026-12",
-        "sessions": 45,
+        "sessions": 46,
         "kwh": 1160,
         "cost": 418.63
       }
     ],
     "recent": [
+      {
+        "date": "2026-12-24",
+        "town": "Winkler",
+        "prov": "Manitoba",
+        "kwh": 0.1,
+        "cost": null,
+        "currency": "CAD",
+        "costCad": null,
+        "network": "Other"
+      },
       {
         "date": "2026-12-24",
         "town": "Morris",
@@ -17572,16 +17593,6 @@
         "cost": 22.43,
         "currency": "USD",
         "costCad": 32.23,
-        "network": "Supercharger"
-      },
-      {
-        "date": "2026-12-13",
-        "town": "Gaylord",
-        "prov": "Michigan",
-        "kwh": 11.9,
-        "cost": 6.18,
-        "currency": "USD",
-        "costCad": 8.88,
         "network": "Supercharger"
       }
     ]
