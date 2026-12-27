@@ -1,7 +1,7 @@
 {
   "odometer": 65612,
   "goal": 1000000,
-  "day": 116,
+  "day": 117,
   "province": "Manitoba",
   "route": "Winkler, Manitoba",
   "today": 263,
@@ -11,9 +11,9 @@
   "chargeSessions": 6,
   "chargeSupercharger": 2,
   "chargeOther": 4,
-  "chargeLifetime": 426,
+  "chargeLifetime": 427,
   "chargeLifetimeSupercharger": 308,
-  "chargeLifetimeOther": 118,
+  "chargeLifetimeOther": 119,
   "dayMap": {
     "key": "2026-12-24",
     "day": 114,
@@ -7309,7 +7309,7 @@
     }
   ],
   "asOf": "2026-12-24",
-  "updatedAt": "2026-12-26T23:41:06.000Z",
+  "updatedAt": "2026-12-27T05:47:52.547Z",
   "embargoHours": 0,
   "locationEmbargoHours": 24,
   "liveKm": true,
@@ -16560,11 +16560,22 @@
               "town": "Winkler",
               "day": 114,
               "date": "Dec 24"
+            },
+            {
+              "min": 1490,
+              "kwh": 24.7,
+              "soc0": 60,
+              "soc1": 100,
+              "prov": "Manitoba",
+              "ctry": "CA",
+              "town": "Winkler",
+              "day": 114,
+              "date": "Dec 24"
             }
           ],
-          "n": 28,
+          "n": 29,
           "median": 496,
-          "mean": 577,
+          "mean": 608,
           "shortest": {
             "min": 279,
             "kwh": 34.6,
@@ -16577,15 +16588,15 @@
             "date": "Dec 1"
           },
           "longest": {
-            "min": 1151,
-            "kwh": 21.3,
-            "soc0": 14,
-            "soc1": 48,
+            "min": 1490,
+            "kwh": 24.7,
+            "soc0": 60,
+            "soc1": 100,
             "prov": "Manitoba",
             "ctry": "CA",
             "town": "Winkler",
-            "day": 18,
-            "date": "Sep 19"
+            "day": 114,
+            "date": "Dec 24"
           }
         }
       ],
@@ -16597,7 +16608,7 @@
     },
     "energy": {
       "used": 10089,
-      "added": 10937,
+      "added": 10938,
       "overhead": 7.8,
       "whPerKm": 156,
       "kmPerKwh": 6.4,
@@ -16692,10 +16703,10 @@
         {
           "soc": 100,
           "kw": 3,
-          "n": 11
+          "n": 12
         }
       ],
-      "sessions": 418,
+      "sessions": 419,
       "note": "Average power per session, pooled by state of charge"
     },
     "battery": null,
@@ -17467,12 +17478,12 @@
     }
   ],
   "charging": {
-    "through": "2026-12-24",
-    "sessions": 422,
+    "through": "2026-12-25",
+    "sessions": 423,
     "supercharger": 308,
-    "other": 114,
+    "other": 115,
     "priced": 307,
-    "kwh": 11038,
+    "kwh": 11062,
     "cost": 4503.56,
     "perKwh": 0.531,
     "km": 65258,
@@ -17507,12 +17518,22 @@
       },
       {
         "month": "2026-12",
-        "sessions": 48,
-        "kwh": 1168,
+        "sessions": 49,
+        "kwh": 1192,
         "cost": 418.63
       }
     ],
     "recent": [
+      {
+        "date": "2026-12-24",
+        "town": "Winkler",
+        "prov": "Manitoba",
+        "kwh": 24.7,
+        "cost": null,
+        "currency": "CAD",
+        "costCad": null,
+        "network": "Other"
+      },
       {
         "date": "2026-12-24",
         "town": "Winkler",
@@ -17621,16 +17642,6 @@
         "cost": 15.75,
         "currency": "USD",
         "costCad": 22.63,
-        "network": "Supercharger"
-      },
-      {
-        "date": "2026-12-13",
-        "town": "Minocqua",
-        "prov": "Wisconsin",
-        "kwh": 51.7,
-        "cost": 22.25,
-        "currency": "USD",
-        "costCad": 31.98,
         "network": "Supercharger"
       }
     ]
