@@ -11,9 +11,9 @@
   "chargeSessions": 6,
   "chargeSupercharger": 2,
   "chargeOther": 4,
-  "chargeLifetime": 427,
+  "chargeLifetime": 428,
   "chargeLifetimeSupercharger": 308,
-  "chargeLifetimeOther": 119,
+  "chargeLifetimeOther": 120,
   "dayMap": {
     "key": "2026-12-24",
     "day": 114,
@@ -7309,7 +7309,7 @@
     }
   ],
   "asOf": "2026-12-24",
-  "updatedAt": "2026-12-27T05:47:52.547Z",
+  "updatedAt": "2026-12-27T13:20:30.128Z",
   "embargoHours": 0,
   "locationEmbargoHours": 24,
   "liveKm": true,
@@ -16706,7 +16706,7 @@
           "n": 12
         }
       ],
-      "sessions": 419,
+      "sessions": 420,
       "note": "Average power per session, pooled by state of charge"
     },
     "battery": null,
