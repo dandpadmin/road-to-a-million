@@ -12,7 +12,7 @@
 async function main() {
   const { writeFile, readFile, mkdir } = await import('node:fs/promises');
   const { readdir } = await import('node:fs/promises');
-  const { shape, chargingSummary, usdDaysNeeded, archiveByMonth, ledgerRows, ledgerMonth, ROUTE_START, ROUTE_VERSION, routeCutoff, routeFold, routePublic, routeMapPublic, dayWindow, dayDriveSpans, dayTrackCells, TRACK_GRID, DAYPATH_VERSION, dayKeyOf, tripDaysPublic } = await import('../tessie.js');
+  const { shape, chargingSummary, usdDaysNeeded, archiveByMonth, ledgerRows, ledgerMonth, ROUTE_START, ROUTE_VERSION, routeCutoff, routeFold, routePublic, routeMapPublic, dayWindow, dayDriveSpans, dayTrackCells, TRACK_GRID, DAYPATH_VERSION, tripKey, tripDaysPublic, setTripDays, calendarSpans, DAY_RULE } = await import('../tessie.js');
 
   const TOKEN = process.env.TESSIE_TOKEN;
   const VIN = process.env.TESSIE_VIN;
@@ -55,6 +55,16 @@ async function main() {
   /* Optional endpoints must never take the odometer down with them. */
   const soft = (path) => get(path).catch((e) => { console.warn(`${path} unavailable:`, e.message); return null; });
 
+  /* Archived days counted the old way (split at midnight) are rebuilt once, which
+     needs the whole trip's drives rather than the recent window. */
+  let recount = false;
+  try {
+    for (const f of (await readdir(ARCHIVE_DIR)).filter((f) => /^\d{4}-\d{2}\.json$/.test(f))) {
+      if (JSON.parse(await readFile(`${ARCHIVE_DIR}/${f}`, 'utf8')).some((d) => d.dr !== DAY_RULE)) recount = true;
+    }
+  } catch (e) { /* no archive yet */ }
+  if (recount) console.log('archive: recounting days, asking for the whole trip');
+
   const [state, drives, charges, health] = await Promise.all([
     /* use_cache=true is Tessie's default; it is spelled out so the job never
        depends on that default. Stored state only — never a live read. */
@@ -62,8 +72,8 @@ async function main() {
     /* A fixed recent window, NOT the whole trip — the request is the same size
        on day 900 as on day 9. ~6 weeks of drives covers the 30 plotted days in
        dayMaps with room to spare; anything older is read from the ledger. */
-    get(`drives?${q}&limit=800`),
-    soft(`charges?${q}&limit=600`),
+    get(`drives?${q}&limit=${recount ? 3000 : 800}`),
+    soft(`charges?${q}&limit=${recount ? 2000 : 600}`),
     soft('battery_health'),
   ]);
 
@@ -150,7 +160,10 @@ async function main() {
      when a drive runs past midnight. A day is done once the whole calendar
      day has cleared the embargo; until then it is topped up each run. */
   const locCut = routeCutoff();
-  const spans = dayDriveSpans(ledger.drives);
+  setTripDays(ledger.drives, driveList);
+  const spans = dayDriveSpans(ledger.drives), oldSpans = calendarSpans(ledger.drives);
+  /* A day whose only drives now count toward the night before has no track. */
+  for (const key of Object.keys(dayPaths)) if (!spans[key] && ledger.drives.length) { delete dayPaths[key]; console.log(`day path ${key}: no drives that day any more, dropped`); }
   let dpFetches = 0;
   for (const key of Object.keys(spans).sort()) {
     if (dpFetches >= 40) break;
@@ -158,19 +171,26 @@ async function main() {
     const have = dayPaths[key];
     /* Re-fetched when the stored track predates the current precision or the
        current way of splitting drives (DAYPATH_VERSION). */
-    if (have && have.done && have.to === sp.to && have.g === TRACK_GRID && have.v === DAYPATH_VERSION) continue;
+    if (have && have.done && have.to === sp.to && have.g === TRACK_GRID && have.v === DAYPATH_VERSION
+      && (have.from ?? (oldSpans[key] && oldSpans[key].from)) === sp.from) continue;
     const to = Math.min(sp.to, locCut);
     try {
       const payload = await get(`path?from=${sp.from}&to=${to}&simplify=true&details=true`);
       dpFetches += 1;
-      const t = dayTrackCells(payload, ledger.drives.filter((r) => dayKeyOf(r.s) === key));
+      const t = dayTrackCells(payload, ledger.drives.filter((r) => tripKey(r.s) === key));
       if (t.raw > 0 && t.read === 0) { console.warn(`::warning::day path ${key}: unreadable point shape — skipped`); break; }
       /* An empty answer never replaces a track already on file — a Tessie
          hiccup would otherwise erase the day (and its stretch of the route). */
       if (!t.cells.length && have && have.c && have.c.length) { console.warn(`day path ${key}: empty response, keeping stored track`); continue; }
-      dayPaths[key] = { c: t.cells, g: t.grid, v: DAYPATH_VERSION, to: sp.to, done: dayWindow(key).to <= locCut };
+      dayPaths[key] = { c: t.cells, g: t.grid, v: DAYPATH_VERSION, from: sp.from, to: sp.to, done: dayWindow(key).to <= locCut };
     } catch (e) { console.warn(`day path ${key} unavailable:`, e.message); break; }
   }
+  /* Whether a day's stored track covers the drives that day now holds. */
+  const trackMatches = (key) => {
+    const sp = spans[key], old = oldSpans[key], have = dayPaths[key];
+    if (!sp || (old && old.from === sp.from && old.to === sp.to)) return true;
+    return !!have && have.from === sp.from && have.to === sp.to;
+  };
   const dpOut = new Map();
   for (const key of Object.keys(dayPaths).sort()) {
     const f = `daypaths-${key.slice(0, 7)}.json`;
@@ -220,6 +240,14 @@ async function main() {
     console.log(`routemap: wrote ${ROUTEMAP_OUT} (${Math.round(routeMapBody.length / 1024)} KB)`);
   }
 
+  /* Trip days from the readings on file, so the page and ledger/days.json give
+     every closed day the same km. */
+  const ODO_LEDGER = `${LEDGER_DIR}/odometer.json`, DAYS_OUT = `${LEDGER_DIR}/days.json`;
+  let readings = [];
+  try { readings = JSON.parse(await readFile(ODO_LEDGER, 'utf8')); }
+  catch (e) { if (e.code !== 'ENOENT') throw e; }
+  if (!Array.isArray(readings)) throw new Error(`${ODO_LEDGER} is not an array — refusing to overwrite`);
+
   const snapshot = shape({
     state,
     drives: driveList,
@@ -228,6 +256,7 @@ async function main() {
     history,
     ledger,
     dayPaths,
+    tripDays: tripDaysPublic(ledger.drives, readings, locCut),
   });
   /* US charges are converted to CAD at the Bank of Canada daily rate. Rates are
      kept in ledger/fx-usdcad.json and only missing ones are fetched; if the Bank
@@ -266,11 +295,6 @@ async function main() {
      published to ledger/odometer.json, timed as published (EMBARGO_HOURS back),
      so the stops always have readings. A ledger that fails to read aborts the
      run rather than being rewritten short. */
-  const ODO_LEDGER = `${LEDGER_DIR}/odometer.json`, DAYS_OUT = `${LEDGER_DIR}/days.json`;
-  let readings = [];
-  try { readings = JSON.parse(await readFile(ODO_LEDGER, 'utf8')); }
-  catch (e) { if (e.code !== 'ENOENT') throw e; }
-  if (!Array.isArray(readings)) throw new Error(`${ODO_LEDGER} is not an array — refusing to overwrite`);
   if (snapshot.odometer > 0) {
     const t = Math.floor(Date.now() / 1000) - (snapshot.embargoHours || 0) * 3600;
     const last = readings[readings.length - 1];
@@ -293,7 +317,7 @@ async function main() {
      drives every run and only written when a month's content actually
      changed, so a job that runs every 15 minutes doesn't spam the history
      with identical commits. */
-  const months = archiveByMonth({ drives: driveList, charges: chargeList, dayPaths });
+  const months = archiveByMonth({ drives: driveList, charges: chargeList, dayPaths, tripDays });
   /* Closed days are frozen. The archive is rebuilt from the recent window, so
      the oldest day in it is only partly covered and older days are not
      covered at all — rewriting from the window alone would shrink or delete
@@ -302,6 +326,8 @@ async function main() {
   const FREEZE_DAYS = 3;
   const freezeBefore = new Date(Date.now() - (24 + FREEZE_DAYS * 24) * 36e5)
     .toLocaleDateString('en-CA', { timeZone: 'America/Winnipeg' });
+  const windowIds = new Set(driveList.map((d) => String(d.id)));
+  const dayOf = (r) => new Date(r.s * 1000).toLocaleDateString('en-CA', { timeZone: 'America/Winnipeg' });
   let archiveFiles = [];
   try { archiveFiles = (await readdir(ARCHIVE_DIR)).filter((f) => /^\d{4}-\d{2}\.json$/.test(f)); } catch (e) { /* first run */ }
   for (const f of archiveFiles) {
@@ -310,6 +336,14 @@ async function main() {
     const merged = new Map((months.get(monthKey) || []).map((d) => [d.key, d]));
     for (const d of prior) {
       const fresh = merged.get(d.key);
+      /* Counted the old way: take the recount, but only where this run saw every
+         drive involved (the day's own, and the night's that moved off it). */
+      if (d.dr !== DAY_RULE) {
+        const ids = ledger.drives.filter((r) => tripKey(r.s) === d.key || dayOf(r) === d.key).map((r) => String(r.id));
+        if (ids.length && ids.every((id) => windowIds.has(id)) && trackMatches(d.key)) { if (!fresh) console.log(`archive: ${d.key} now counts toward the day before`); continue; }
+        console.warn(`::warning::archive ${d.key}: drives or track missing from this run, keeping the old count`);
+        merged.set(d.key, d); continue;
+      }
       if (!fresh) { merged.set(d.key, d); continue; }
       if (d.key >= freezeBefore) continue; // still settling — take this run's
       /* Frozen. The one exception: the copy on file is the old joined-endpoints

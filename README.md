@@ -37,6 +37,19 @@ compromise of the website yields a stale JSON file and no path to the car.
 | `basemap.json` | Map outline for the route |
 | `tools/check.mjs` | Offline test of everything above. Run before pushing. |
 
+## What counts as a day
+
+A trip day runs until the car is parked for the night (4 hours or more), so a drive past
+midnight counts toward the day it set out. Days are dated in the time zone where the car is.
+A closed day's km come from the odometer at the overnight stop, so the days add up to the
+odometer exactly. `tripKey()` and `tripDaysPublic()` in `tessie.js` are the only definition: the
+daily log, day maps, archive, records, `ledger/days.json`, the map animations and the episode
+blog all follow it.
+
+Changed 2026-12-28. Before that, days were split at midnight Winnipeg time. Every earlier day
+was recounted, so some differ from what older videos and posts say. `dr: 2` on an archived day
+marks the new count.
+
 ## Driver safety: two clocks
 
 `tessie.js` publishes on two separate clocks.

@@ -102,6 +102,24 @@ check('Status label matches the schedule', () => {
   if (!hours || Number(label) !== hours) throw new Error(`cron "${cron}" vs page label "every ${label}H"`);
 });
 
+const { setTripDays, tripKey, tripDaysPublic } = await import('../tessie.js');
+check('A drive past midnight stays on the day it set out', () => {
+  const at = (iso) => Date.parse(iso) / 1000;
+  const row = (id, s, e, km) => ({ id, s: at(s), e: at(e), km, prov: 'Manitoba', town: 'Winkler' });
+  const rows = [
+    row('1', '2026-10-01T16:00:00-05:00', '2026-10-01T23:50:00-05:00', 700),
+    row('2', '2026-10-02T00:20:00-05:00', '2026-10-02T03:00:00-05:00', 250),   // past midnight, no long stop: still Oct 1
+    row('3', '2026-10-02T12:00:00-05:00', '2026-10-02T14:00:00-05:00', 150),   // after the night's sleep: Oct 2
+  ];
+  setTripDays(rows, []);
+  const want = [[rows[0].s, '2026-10-01'], [rows[1].s, '2026-10-01'], [at('2026-10-02T03:10:00-05:00'), '2026-10-01'],
+    [at('2026-10-02T09:00:00-05:00'), '2026-10-02'], [rows[2].s, '2026-10-02']];
+  for (const [t, d] of want) if (tripKey(t) !== d) throw new Error(`${new Date(t * 1000).toISOString()} counted on ${tripKey(t)}, expected ${d}`);
+  /* An odometer reading from mid-drive must not set the day's km. */
+  const days = tripDaysPublic(rows, [[at('2026-10-01T20:00:00-05:00'), 1100]], at('2026-10-05T00:00:00-05:00')).filter((d) => d.driveIds.length);
+  if (days[0].km !== 950 || days[1].km !== 150) throw new Error(`day km ${days.map((d) => d.km)}, expected 950,150`);
+});
+
 check('Published JSON files parse', () => {
   const files = ['odometer.json', 'history.json', 'route.json', 'routemap.json', 'basemap.json', 'costs.json'];
   for (const d of ['ledger', 'archive']) for (const f of readdirSync(join(ROOT, d))) if (f.endsWith('.json')) files.push(`${d}/${f}`);

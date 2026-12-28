@@ -113,6 +113,21 @@ function dayKey(v) {
   return d ? d.toLocaleDateString('en-CA', { timeZone: TZ }) : null;
 }
 
+/* The trip day a moment belongs to: the day the driving session it falls in set
+   out (see "trip days" below), so a drive past midnight stays on its day. A charge
+   counts with the session until the car has been parked OVERNIGHT_GAP_H; after
+   that it goes by the local date where the car is. Before setTripDays() has run,
+   and before the trip, this is the plain Winnipeg date. */
+let SESSIONS = [];
+export function tripKey(v) {
+  const t = secs(v);
+  if (t === null) return null;
+  let hit = null;
+  for (const x of SESSIONS) { if (x.s > t) break; hit = x; }
+  if (!hit) return dayKey(v);
+  return t < hit.e + OVERNIGHT_GAP_H * 3600 ? hit.date : localDate(t, hit.tzEnd);
+}
+
 /* Format a YYYY-MM-DD day key for display. Built from parts on purpose —
    new Date('2026-09-02') is UTC midnight, which renders as Sep 1 in Winnipeg. */
 function fmtDayKey(key) {
@@ -120,9 +135,6 @@ function fmtDayKey(key) {
   if (!y || !m || !d) return '—';
   return new Date(y, m - 1, d).toLocaleDateString('en-CA', { day: 'numeric', month: 'short' });
 }
-
-/* The job splits day tracks by the ledger rows of the same day key. */
-export const dayKeyOf = (v) => dayKey(v);
 
 function dayIndex(v) {
   const d = toDate(v);
@@ -170,11 +182,14 @@ function town(loc) {
 /* Tessie returns one record per drive; the dashboard wants one per day.
    Sorted before folding so `starting` is genuinely the day's first departure
    and `ending` its last arrival — the records do not arrive in order. */
-function byDay(drives) {
+function byDay(drives, tripDays) {
+  /* A closed day's km come from the odometer (ledger/days.json), so the page and
+     every tool agree. The day still being driven is summed from its drives. */
+  const odoKm = new Map((tripDays || []).filter((d) => !d.open && d.driveIds.length).map((d) => [d.date, d.km]));
   const acc = new Map();
   const ordered = [...(drives || [])].sort((a, b) => (toDate(a.started_at) || 0) - (toDate(b.started_at) || 0));
   for (const d of ordered) {
-    const key = dayKey(d.started_at);
+    const key = tripKey(d.started_at);
     if (!key) continue;
     const row = acc.get(key) || { date: key, km: 0, drives: 0, energy: 0, autopilot: 0, starting: null, ending: null };
     row.km += d.odometer_distance || 0;
@@ -185,6 +200,7 @@ function byDay(drives) {
     row.ending = d.ending_location || row.ending;
     acc.set(key, row);
   }
+  for (const row of acc.values()) if (odoKm.has(row.date)) row.km = odoKm.get(row.date);
   return [...acc.values()].sort((a, b) => a.date.localeCompare(b.date));
 }
 
@@ -219,7 +235,7 @@ function chargeCounts(charges, cutoff, targetDay) {
     if (isSupercharger(c)) out.lifeSc += 1; else out.lifeOther += 1;
   }
   if (!targetDay) return out;
-  for (const c of published.filter((c) => dayKey(c.started_at) === targetDay)) {
+  for (const c of published.filter((c) => tripKey(c.started_at) === targetDay)) {
     out.day += 1;
     if (isSupercharger(c)) out.daySc += 1; else out.dayOther += 1;
   }
@@ -260,7 +276,7 @@ function projectDay(drives, charges, targetDay, trackCells, trackGrid) {
   if (!targetDay) return empty;
 
   const dayDrives = (drives || [])
-    .filter((d) => dayKey(d.started_at) === targetDay)
+    .filter((d) => tripKey(d.started_at) === targetDay)
     .sort((a, b) => (toDate(a.started_at) || 0) - (toDate(b.started_at) || 0));
   if (!dayDrives.length) return empty;
 
@@ -340,7 +356,7 @@ function projectDay(drives, charges, targetDay, trackCells, trackGrid) {
   /* Charge stops for the day, snapped and matched to the nearest path point so
      a marker always sits on the drawn line. */
   const dayCharges = (charges || [])
-    .filter((c) => dayKey(c.started_at) === targetDay)
+    .filter((c) => tripKey(c.started_at) === targetDay)
     .sort((a, b) => (toDate(a.started_at) || 0) - (toDate(b.started_at) || 0));
   for (const c of dayCharges) {
     const ll = coords(c, 'starting_');
@@ -394,7 +410,7 @@ function chargeMinutes(charges, cutoff, targetDay) {
   let total = 0;
   for (const c of charges || []) {
     const d = toDate(c.started_at);
-    if (!d || d > cutoff || dayKey(c.started_at) !== targetDay) continue;
+    if (!d || d > cutoff || tripKey(c.started_at) !== targetDay) continue;
     const mins = session(c).minutes;
     if (mins) total += mins;
   }
@@ -485,7 +501,7 @@ function nerdBlock({ published, locPublished, charges, health, history }) {
     const t = pick(d, F_OUTSIDE_TEMP);
     if (km2 < MIN_SCATTER_KM || kwh === null || kwh <= 0 || t === null) continue;
     const prov = d._prov || town(d.ending_location).split(',').pop().trim() || '\u2014';
-    const key = dayKey(d.started_at);
+    const key = tripKey(d.started_at);
     points.push({
       t: Number(t.toFixed(1)),
       wh: Math.round((kwh * 1000) / km2),
@@ -586,7 +602,7 @@ function nerdBlock({ published, locPublished, charges, health, history }) {
     const sc = isSupercharger(c);
     const place = c.location ? town(c.location) : '';
     const prov = c._prov || place.split(',').pop().trim().replace(/^\u2014$/, '') || null;
-    const key = dayKey(c.started_at);
+    const key = tripKey(c.started_at);
     const a = pick(c, F_ENERGY_ADDED);
     const soc0 = pick(c, F_SOC_START), soc1 = pick(c, F_SOC_END);
     (sc ? lanes.sc : min >= 240 ? lanes.night : lanes.other).push({
@@ -699,11 +715,15 @@ function nerdBlock({ published, locPublished, charges, health, history }) {
    archive pages draw from. Pulled out so the two never drift apart — the
    live page's dayMaps is a recent window of this; the archive is all of it,
    grouped by month, never pruned. */
+/* Which way of counting days a record was built with. 2 = trip days (a drive past
+   midnight stays on its day). The job rebuilds archived days with an older rule. */
+export const DAY_RULE = 2;
 function dayRecord(d, locPublished, charges, locCutoff, dayPaths) {
   const dp = dayPaths && dayPaths[d.date];
   const g = projectDay(locPublished, charges, d.date, dp && dp.c, dp && dp.g);
   return {
     key: d.date,
+    dr: DAY_RULE,
     day: dayIndex(d.date),
     date: fmtDayKey(d.date),
     label: 'Day ' + dayIndex(d.date) + ' \u00b7 ' + fmtDayKey(d.date),
@@ -827,7 +847,7 @@ export const ROUTEMAP_VERSION = 1;
 export function routeMapPublic(dayPaths, driveRows, until) {
   const lastDrive = {};
   for (const r of driveRows || []) {
-    const key = dayKey(r.s);
+    const key = tripKey(r.s);
     if (!key || !r.town || !r.e) continue;
     if (!lastDrive[key] || r.e > lastDrive[key].e) lastDrive[key] = r;
   }
@@ -872,13 +892,15 @@ export function dayWindow(key) {
   return { from: start, to: start + 86400 };
 }
 /* Each trip day's driving span, from its ledger rows: first start to last
-   end, grouped the same way the day maps group drives (by start, local day).
+   end, grouped the same way the day maps group drives (by trip day).
    Only drives that cleared the location embargo are in the ledger, so the
-   span can never reach past it. */
-export function dayDriveSpans(rows) {
+   span can never reach past it. calendarSpans is the old midnight split, kept so
+   the job can tell which stored tracks still match and need no re-fetch. */
+export const calendarSpans = (rows) => dayDriveSpans(rows, dayKey);
+export function dayDriveSpans(rows, keyOf = tripKey) {
   const spans = {};
   for (const r of rows || []) {
-    const key = dayKey(r.s);
+    const key = keyOf(r.s);
     if (!key || (dayIndex(key) || 0) < 1 || !r.e) continue;
     const sp = spans[key] || (spans[key] = { from: r.s, to: r.e });
     if (r.s < sp.from) sp.from = r.s;
@@ -947,30 +969,48 @@ const TOWN_TZ = {
 export const tzOf = (row) => (row && (TOWN_TZ[row.prov + '|' + row.town] || PROV_TZ[row.prov])) || TZ;
 const localDate = (ts, tz) => new Date(ts * 1000).toLocaleDateString('en-CA', { timeZone: tz });
 
+/* Drive rows, sorted by start -> driving sessions, each dated by its first drive.
+   A row without a province yet (a drive still inside the location embargo) uses
+   the zone of the drive before it, so its place plays no part in the date. */
+const TRIP_START = Math.floor(new Date(DEPARTURE + 'T00:00:00-05:00').getTime() / 1000);   // midnight Sep 2, Winnipeg (CDT)
+function driveSessions(rows) {
+  const out = [];
+  let ses = null, tz = TZ;
+  for (const r of rows) {
+    if (r.prov) tz = tzOf(r);
+    if (!ses || r.s - ses.e >= OVERNIGHT_GAP_H * 3600) out.push(ses = { s: r.s, e: r.e, tz, tzEnd: tz, date: localDate(r.s, tz), drives: [] });
+    ses.drives.push(r); ses.e = Math.max(ses.e, r.e); ses.tzEnd = tz;
+  }
+  return out;
+}
+/* Call before anything that splits by day: the ledger's drives plus Tessie's
+   recent window, which carries the drives too fresh for the ledger. */
+export function setTripDays(ledgerDrives, windowDrives) {
+  const byId = new Map();
+  for (const d of windowDrives || []) {
+    const s = secs(d.started_at), e = secs(d.ended_at) || s;
+    if (s) byId.set(idOf(d), { s, e, prov: null });
+  }
+  for (const r of ledgerDrives || []) if (r && r.s && r.e) byId.set(String(r.id), r);
+  SESSIONS = driveSessions([...byId.values()].filter((r) => r.s >= TRIP_START).sort((a, b) => a.s - b.s));
+}
+
 /* readings: [[t, km], ...] sorted by t (ledger/odometer.json). */
 export function tripDaysPublic(driveRows, readings, cutoff) {
-  const start = Math.floor(new Date(DEPARTURE + 'T00:00:00-05:00').getTime() / 1000);   // midnight Sep 2, Winnipeg (CDT)
-  const rows = (driveRows || []).filter((r) => r && r.s && r.e && r.s >= start && r.s <= cutoff).sort((a, b) => a.s - b.s);
-  /* sessions -> days keyed by local date */
+  const rows = (driveRows || []).filter((r) => r && r.s && r.e && r.s >= TRIP_START && r.s <= cutoff).sort((a, b) => a.s - b.s);
   const byDate = new Map();
-  let ses = null;
-  const close = () => {
-    if (!ses) return;
-    const first = ses[0], tz = tzOf(first), date = localDate(first.s, tz);
-    const d = byDate.get(date);
-    if (d) { d.drives.push(...ses); d.tzEnd = tzOf(ses[ses.length - 1]); }
-    else byDate.set(date, { date, tz, tzEnd: tzOf(ses[ses.length - 1]), drives: [...ses] });
-    ses = null;
-  };
-  for (const r of rows) {
-    if (ses && r.s - Math.max(...ses.map((x) => x.e)) >= OVERNIGHT_GAP_H * 3600) close();
-    (ses || (ses = [])).push(r);
+  for (const x of driveSessions(rows)) {
+    const d = byDate.get(x.date);
+    if (d) { d.drives.push(...x.drives); d.tzEnd = x.tzEnd; }
+    else byDate.set(x.date, { date: x.date, tz: x.tz, tzEnd: x.tzEnd, drives: [...x.drives] });
   }
-  close();
   /* odometer at each overnight stop */
   const R = (readings || []).filter((x) => x && x[1] > 0).sort((a, b) => a[0] - b[0]);
   const firstAfter = (t0, t1) => { for (const [t, km] of R) { if (t > t1) break; if (t >= t0) return km; } return null; };
-  const lastBefore = (t1) => { let v = null; for (const [t, km] of R) { if (t > t1) break; v = km; } return v; };
+  /* Only a reading taken since the last drive counts. GitHub sometimes skips every
+     run overnight, and a reading from mid-drive put km on the wrong day (Dec 1-3).
+     With none, the day is summed from its drives and the next stop evens it out. */
+  const lastBetween = (t0, t1) => { let v = null; for (const [t, km] of R) { if (t > t1) break; if (t >= t0) v = km; } return v; };
   const dates = [...byDate.keys()].sort();
   const out = [];
   let odo = DAY1_START_ODO;
@@ -985,8 +1025,8 @@ export function tripDaysPublic(driveRows, readings, cutoff) {
     const next = dates[dates.indexOf(date) + 1];
     const nextFrom = next ? Math.min(...byDate.get(next).drives.map((x) => x.s)) : null;
     let end = null, est = false, open = false;
-    if (nextFrom) end = firstAfter(to + 600, nextFrom) ?? lastBefore(nextFrom);
-    else { open = true; end = lastBefore(cutoff); }
+    if (nextFrom) end = firstAfter(to + 600, nextFrom) ?? lastBetween(to, nextFrom);
+    else { open = true; end = lastBetween(to, cutoff); }
     const logged = d.drives.reduce((s, x) => s + (x.km || 0), 0);
     if (end === null || end < odo) { end = Math.round(odo + logged); est = true; }
     const row = { day, date, tz: d.tz, from, to, odoStart: odo, odoEnd: end, km: end - odo, driveIds: d.drives.map((x) => x.id) };
@@ -1257,7 +1297,8 @@ function expandLedgerCharges(ledger) {
   }));
 }
 
-export function shape({ state, drives, charges, health, history, ledger, dayPaths }) {
+export function shape({ state, drives, charges, health, history, ledger, dayPaths, tripDays }) {
+  setTripDays(ledger && ledger.drives, drives);
   const windowDrives = drives || [];
   const windowCharges = charges || [];
   /* The window is the last few hundred drives Tessie hands back; the ledger is
@@ -1285,8 +1326,8 @@ export function shape({ state, drives, charges, health, history, ledger, dayPath
      carry only the province, never an address. */
   const locPublishedAll = all.filter((d) => { const t = at(d); return t && t <= locCutoff; });
 
-  const days = byDay(published);
-  const locDays = byDay(locPublished);
+  const days = byDay(published, tripDays);
+  const locDays = byDay(locPublished, tripDays);
   /* Which day keys may show a place at all, and the whole row so the log can
      name both ends of the day. A day appears here as soon as some of it clears
      the location window; the locations it carries are drawn from those cleared
@@ -1300,8 +1341,12 @@ export function shape({ state, drives, charges, health, history, ledger, dayPath
   const recent = trip.slice(-30);
   const last = trip[trip.length - 1] || null;
   /* Day number is calendar-based, not drive-based — it advances every morning
-     whether or not the car moved, so a rest day doesn't freeze the counter. */
-  const dayNo = Math.max(dayIndex(new Date()) || 0, last ? dayIndex(last.date) : 0);
+     whether or not the car moved, so a rest day doesn't freeze the counter. The
+     one exception: driving past midnight, the day lasts until the car is parked
+     for the night. */
+  const ses = SESSIONS[SESSIONS.length - 1];
+  const stillOut = ses && EMBARGO_HOURS === 0 && now / 1000 < ses.e + OVERNIGHT_GAP_H * 3600;
+  const dayNo = stillOut ? dayIndex(ses.date) : Math.max(dayIndex(new Date()) || 0, last ? dayIndex(last.date) : 0);
 
   /* Position comes from the last location-embargoed drive whatever its date, so
      the location box isn't blank before day 1 closes. Town-rounded, and at
@@ -1403,11 +1448,11 @@ export function shape({ state, drives, charges, health, history, ledger, dayPath
    only grows. Archive pages are not live, so there is no cost to rebuilding
    every month on every run — the job only commits a month's file when its
    content actually changed. */
-export function archiveByMonth({ drives, charges, dayPaths }) {
+export function archiveByMonth({ drives, charges, dayPaths, tripDays }) {
   const all = drives || [];
   const locCutoff = Date.now() - LOCATION_EMBARGO_HOURS * 36e5;
   const locPublished = all.filter((d) => { const t = toDate(d.ended_at || d.started_at); return t && t <= locCutoff; });
-  const locTrip = byDay(locPublished).filter((d) => (dayIndex(d.date) || 0) >= 1);
+  const locTrip = byDay(locPublished, tripDays).filter((d) => (dayIndex(d.date) || 0) >= 1);
   const months = new Map();
   for (const d of locTrip) {
     const rec = dayRecord(d, locPublished, charges, locCutoff, dayPaths);
