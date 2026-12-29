@@ -54,5 +54,6 @@
 {"id":"112323889","s":1798336307,"e":1798339888,"kwh":0.87,"cost":null,"sc":false,"soc0":98,"soc1":99,"kw":null,"prov":"Manitoba","town":"Winkler"},
 {"id":"112349354","s":1798365126,"e":1798372546,"kwh":-0.12,"cost":null,"sc":false,"soc0":99,"soc1":99,"kw":null,"prov":"Manitoba","town":"Winkler"},
 {"id":"112374248","s":1798398621,"e":1798405025,"kwh":1.05,"cost":null,"sc":false,"soc0":97,"soc1":99,"kw":null,"prov":"Manitoba","town":"Winkler"},
-{"id":"112397861","s":1798429956,"e":1798434494,"kwh":1.05,"cost":null,"sc":false,"soc0":97,"soc1":99,"kw":null,"prov":"Manitoba","town":"Winkler"}
+{"id":"112397861","s":1798429956,"e":1798434494,"kwh":1.05,"cost":null,"sc":false,"soc0":97,"soc1":99,"kw":null,"prov":"Manitoba","town":"Winkler"},
+{"id":"112418452","s":1798459765,"e":1798462338,"kwh":-3.38,"cost":null,"sc":false,"soc0":98,"soc1":93,"kw":null,"prov":"Manitoba","town":"Winkler"}
 ]
