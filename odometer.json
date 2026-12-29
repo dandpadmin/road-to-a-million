@@ -7539,7 +7539,7 @@
     }
   ],
   "asOf": "2026-12-28",
-  "updatedAt": "2026-12-29T02:58:17.424Z",
+  "updatedAt": "2026-12-29T12:35:12.153Z",
   "embargoHours": 0,
   "locationEmbargoHours": 24,
   "liveKm": true,
@@ -16517,9 +16517,20 @@
               "town": "Winkler",
               "day": 117,
               "date": "Dec 27"
+            },
+            {
+              "min": 76,
+              "kwh": 1.1,
+              "soc0": 97,
+              "soc1": 99,
+              "prov": "Manitoba",
+              "ctry": "CA",
+              "town": "Winkler",
+              "day": 117,
+              "date": "Dec 27"
             }
           ],
-          "n": 85,
+          "n": 86,
           "median": 34,
           "mean": 50,
           "shortest": {
@@ -17773,12 +17784,12 @@
     }
   ],
   "charging": {
-    "through": "2026-12-27",
-    "sessions": 429,
+    "through": "2026-12-28",
+    "sessions": 430,
     "supercharger": 308,
-    "other": 121,
+    "other": 122,
     "priced": 307,
-    "kwh": 11067,
+    "kwh": 11068,
     "cost": 4503.56,
     "perKwh": 0.531,
     "km": 65258,
@@ -17813,12 +17824,22 @@
       },
       {
         "month": "2026-12",
-        "sessions": 55,
-        "kwh": 1197,
+        "sessions": 56,
+        "kwh": 1198,
         "cost": 418.63
       }
     ],
     "recent": [
+      {
+        "date": "2026-12-27",
+        "town": "Winkler",
+        "prov": "Manitoba",
+        "kwh": 1.1,
+        "cost": null,
+        "currency": "CAD",
+        "costCad": null,
+        "network": "Other"
+      },
       {
         "date": "2026-12-27",
         "town": "Winkler",
@@ -17927,16 +17948,6 @@
         "cost": 10.89,
         "currency": "CAD",
         "costCad": 10.89,
-        "network": "Supercharger"
-      },
-      {
-        "date": "2026-12-24",
-        "town": "Morris",
-        "prov": "Manitoba",
-        "kwh": 22.9,
-        "cost": 8.27,
-        "currency": "CAD",
-        "costCad": 8.27,
         "network": "Supercharger"
       }
     ]
