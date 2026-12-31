@@ -1,7 +1,7 @@
 {
   "odometer": 65781,
   "goal": 1000000,
-  "day": 120,
+  "day": 121,
   "province": "Manitoba",
   "route": "Winkler, Manitoba",
   "today": 9,
@@ -6978,7 +6978,7 @@
     }
   ],
   "asOf": "2026-12-30",
-  "updatedAt": "2026-12-31T01:03:44.449Z",
+  "updatedAt": "2026-12-31T09:27:41.938Z",
   "embargoHours": 0,
   "locationEmbargoHours": 24,
   "liveKm": true,
