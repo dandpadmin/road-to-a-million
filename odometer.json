@@ -20,7 +20,7 @@
     "day": 120,
     "date": "Dec 30",
     "label": "Day 120 · Dec 30",
-    "km": 3,
+    "km": 9,
     "from": "Winkler, Manitoba",
     "to": "Winkler, Manitoba",
     "corridor": "Winkler, Manitoba",
@@ -35,6 +35,10 @@
       ],
       [
         0.3121,
+        0.5
+      ],
+      [
+        0.6879,
         0.5
       ]
     ],
@@ -6593,7 +6597,7 @@
       "day": 120,
       "date": "Dec 30",
       "label": "Day 120 · Dec 30",
-      "km": 3,
+      "km": 9,
       "from": "Winkler, Manitoba",
       "to": "Winkler, Manitoba",
       "corridor": "Winkler, Manitoba",
@@ -6608,6 +6612,10 @@
         ],
         [
           0.3121,
+          0.5
+        ],
+        [
+          0.6879,
           0.5
         ]
       ],
@@ -6626,7 +6634,7 @@
     }
   ],
   "asOf": "2026-12-30",
-  "updatedAt": "2026-12-31T17:55:08.397Z",
+  "updatedAt": "2026-12-31T23:38:09.731Z",
   "embargoHours": 0,
   "locationEmbargoHours": 24,
   "liveKm": true,
@@ -16935,7 +16943,7 @@
     "kwh": 11130,
     "cost": 4503.56,
     "perKwh": 0.531,
-    "km": 65422,
+    "km": 65428,
     "perKm": 0.069,
     "currency": "CAD",
     "usd": 2518.39,

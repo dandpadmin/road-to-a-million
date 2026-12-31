@@ -4905,7 +4905,7 @@
     "day": 120,
     "date": "Dec 30",
     "label": "Day 120 · Dec 30",
-    "km": 3,
+    "km": 9,
     "from": "Winkler, Manitoba",
     "to": "Winkler, Manitoba",
     "corridor": "Winkler, Manitoba",
@@ -4920,6 +4920,10 @@
       ],
       [
         0.3121,
+        0.5
+      ],
+      [
+        0.6879,
         0.5
       ]
     ],
