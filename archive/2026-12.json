@@ -4854,5 +4854,49 @@
     "kmPerPx": 0.0789,
     "plotted": true,
     "track": 3
+  },
+  {
+    "key": "2026-12-29",
+    "dr": 2,
+    "day": 119,
+    "date": "Dec 29",
+    "label": "Day 119 · Dec 29",
+    "km": 7,
+    "from": "Winkler, Manitoba",
+    "to": "Winkler, Manitoba",
+    "corridor": "Winkler, Manitoba",
+    "province": "Manitoba",
+    "chargeStops": 1,
+    "chargeMinutes": 14,
+    "note": "Town level · delayed 24h",
+    "path": [
+      [
+        0.3121,
+        0.5
+      ],
+      [
+        0.6879,
+        0.5
+      ]
+    ],
+    "stops": [
+      {
+        "x": 0.3121,
+        "y": 0.5,
+        "town": "Winkler, Manitoba",
+        "kind": "start",
+        "sessions": [
+          {
+            "network": "AC / destination",
+            "minutes": 14,
+            "socStart": 100,
+            "socEnd": 100
+          }
+        ]
+      }
+    ],
+    "kmPerPx": 0.0134,
+    "plotted": true,
+    "track": 3
   }
 ]

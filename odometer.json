@@ -1,10 +1,10 @@
 {
-  "odometer": 65777,
+  "odometer": 65781,
   "goal": 1000000,
   "day": 120,
   "province": "Manitoba",
   "route": "Winkler, Manitoba",
-  "today": 3,
+  "today": 9,
   "best": 1731,
   "bestDay": 77,
   "avgPerDay": 585,
@@ -15,282 +15,50 @@
   "chargeLifetimeSupercharger": 308,
   "chargeLifetimeOther": 125,
   "dayMap": {
-    "key": "2026-12-28",
+    "key": "2026-12-29",
     "dr": 2,
-    "day": 118,
-    "date": "Dec 28",
-    "label": "Day 118 · Dec 28",
-    "km": 154,
+    "day": 119,
+    "date": "Dec 29",
+    "label": "Day 119 · Dec 29",
+    "km": 7,
     "from": "Winkler, Manitoba",
     "to": "Winkler, Manitoba",
     "corridor": "Winkler, Manitoba",
     "province": "Manitoba",
-    "chargeStops": 2,
-    "chargeMinutes": 572,
+    "chargeStops": 1,
+    "chargeMinutes": 14,
     "note": "Town level · delayed 24h",
     "path": [
       [
-        0.05,
-        0.2812
+        0.3121,
+        0.5
       ],
       [
-        0.114,
-        0.2812
-      ],
-      [
-        0.2636,
-        0.3042
-      ],
-      [
-        0.2771,
-        0.3103
-      ],
-      [
-        0.2886,
-        0.3256
-      ],
-      [
-        0.3219,
-        0.3256
-      ],
-      [
-        0.3366,
-        0.3103
-      ],
-      [
-        0.3532,
-        0.3057
-      ],
-      [
-        0.556,
-        0.3042
-      ],
-      [
-        0.5624,
-        0.3149
-      ],
-      [
-        0.5624,
-        0.5383
-      ],
-      [
-        0.5643,
-        0.575
-      ],
-      [
-        0.5617,
-        0.5918
-      ],
-      [
-        0.5624,
-        0.6591
-      ],
-      [
-        0.5668,
-        0.6652
-      ],
-      [
-        0.9206,
-        0.6652
-      ],
-      [
-        0.9481,
-        0.7846
-      ],
-      [
-        0.95,
-        0.8443
-      ],
-      [
-        0.9494,
-        0.7922
-      ],
-      [
-        0.9404,
-        0.7402
-      ],
-      [
-        0.8848,
-        0.5138
-      ],
-      [
-        0.8777,
-        0.4908
-      ],
-      [
-        0.8662,
-        0.4725
-      ],
-      [
-        0.8636,
-        0.4464
-      ],
-      [
-        0.8617,
-        0.3654
-      ],
-      [
-        0.8374,
-        0.1557
-      ],
-      [
-        0.8534,
-        0.3011
-      ],
-      [
-        0.8419,
-        0.3057
-      ],
-      [
-        0.6935,
-        0.3087
-      ],
-      [
-        0.6769,
-        0.3057
-      ],
-      [
-        0.3602,
-        0.3057
-      ],
-      [
-        0.3436,
-        0.3072
-      ],
-      [
-        0.3283,
-        0.3195
-      ],
-      [
-        0.3123,
-        0.3256
-      ],
-      [
-        0.2956,
-        0.3256
-      ],
-      [
-        0.2675,
-        0.3042
-      ],
-      [
-        0.05,
-        0.2812
+        0.6879,
+        0.5
       ]
     ],
     "stops": [
       {
-        "x": 0.05,
-        "y": 0.2812,
+        "x": 0.3121,
+        "y": 0.5,
         "town": "Winkler, Manitoba",
         "kind": "start",
         "sessions": [
           {
             "network": "AC / destination",
-            "minutes": 43,
-            "socStart": 98,
-            "socEnd": 93
-          },
-          {
-            "network": "AC / destination",
-            "minutes": 529,
-            "socStart": 0,
+            "minutes": 14,
+            "socStart": 100,
             "socEnd": 100
           }
         ]
       }
     ],
-    "kmPerPx": 0.0789,
+    "kmPerPx": 0.0134,
     "plotted": true,
     "track": 3
   },
   "dayMaps": [
-    {
-      "key": "2026-11-24",
-      "dr": 2,
-      "day": 84,
-      "date": "Nov 24",
-      "label": "Day 84 · Nov 24",
-      "km": 23,
-      "from": "Somerville, Massachusetts",
-      "to": "Somerville, Massachusetts",
-      "corridor": "Somerville, Massachusetts",
-      "province": "Massachusetts",
-      "chargeStops": 2,
-      "chargeMinutes": 22,
-      "note": "Town level · delayed 24h",
-      "path": [
-        [
-          0.2876,
-          0.05
-        ],
-        [
-          0.4533,
-          0.257
-        ],
-        [
-          0.483,
-          0.338
-        ],
-        [
-          0.4958,
-          0.446
-        ],
-        [
-          0.5297,
-          0.518
-        ],
-        [
-          0.5637,
-          0.554
-        ],
-        [
-          0.5807,
-          0.581
-        ],
-        [
-          0.6529,
-          0.725
-        ],
-        [
-          0.6827,
-          0.752
-        ],
-        [
-          0.7124,
-          0.95
-        ],
-        [
-          0.2876,
-          0.05
-        ]
-      ],
-      "stops": [
-        {
-          "x": 0.2876,
-          "y": 0.05,
-          "town": "Somerville, Massachusetts",
-          "kind": "start",
-          "sessions": [
-            {
-              "network": "AC / destination",
-              "minutes": 15,
-              "socStart": 98,
-              "socEnd": 100
-            },
-            {
-              "network": "Supercharger",
-              "minutes": 7,
-              "socStart": 91,
-              "socEnd": 99
-            }
-          ]
-        }
-      ],
-      "kmPerPx": 0.0134,
-      "plotted": true,
-      "track": 3
-    },
     {
       "key": "2026-11-25",
       "dr": 2,
@@ -7163,10 +6931,54 @@
       "kmPerPx": 0.0789,
       "plotted": true,
       "track": 3
+    },
+    {
+      "key": "2026-12-29",
+      "dr": 2,
+      "day": 119,
+      "date": "Dec 29",
+      "label": "Day 119 · Dec 29",
+      "km": 7,
+      "from": "Winkler, Manitoba",
+      "to": "Winkler, Manitoba",
+      "corridor": "Winkler, Manitoba",
+      "province": "Manitoba",
+      "chargeStops": 1,
+      "chargeMinutes": 14,
+      "note": "Town level · delayed 24h",
+      "path": [
+        [
+          0.3121,
+          0.5
+        ],
+        [
+          0.6879,
+          0.5
+        ]
+      ],
+      "stops": [
+        {
+          "x": 0.3121,
+          "y": 0.5,
+          "town": "Winkler, Manitoba",
+          "kind": "start",
+          "sessions": [
+            {
+              "network": "AC / destination",
+              "minutes": 14,
+              "socStart": 100,
+              "socEnd": 100
+            }
+          ]
+        }
+      ],
+      "kmPerPx": 0.0134,
+      "plotted": true,
+      "track": 3
     }
   ],
   "asOf": "2026-12-30",
-  "updatedAt": "2026-12-30T19:33:44.891Z",
+  "updatedAt": "2026-12-31T01:03:44.449Z",
   "embargoHours": 0,
   "locationEmbargoHours": 24,
   "liveKm": true,
@@ -16176,9 +15988,20 @@
               "town": "Winkler",
               "day": 118,
               "date": "Dec 28"
+            },
+            {
+              "min": 14,
+              "kwh": 0.1,
+              "soc0": 100,
+              "soc1": 100,
+              "prov": "Manitoba",
+              "ctry": "CA",
+              "town": "Winkler",
+              "day": 119,
+              "date": "Dec 29"
             }
           ],
-          "n": 87,
+          "n": 88,
           "median": 34,
           "mean": 50,
           "shortest": {
@@ -16573,7 +16396,7 @@
       "pct": 91.9
     },
     "energy": {
-      "used": 10128,
+      "used": 10130,
       "added": 11002,
       "overhead": 7.9,
       "whPerKm": 157,
@@ -16876,7 +16699,7 @@
     {
       "key": "2026-12-30",
       "label": "D 120",
-      "km": 3
+      "km": 9
     }
   ],
   "tripDays": [
@@ -17334,7 +17157,7 @@
     ],
     [
       "2026-12-30",
-      3
+      9
     ]
   ],
   "log": [
@@ -17345,7 +17168,7 @@
       "province": "—",
       "from": "—",
       "to": "—",
-      "km": "3",
+      "km": "9",
       "chargeMinutes": 0,
       "note": ""
     },
@@ -17353,9 +17176,10 @@
       "key": "2026-12-29",
       "day": "Day 119",
       "date": "Dec 29",
-      "province": "—",
-      "from": "—",
-      "to": "—",
+      "province": "Manitoba",
+      "from": "Winkler, Manitoba",
+      "to": "Winkler, Manitoba",
+      "plotted": true,
       "km": "7",
       "chargeMinutes": 14,
       "note": ""
@@ -17455,14 +17279,14 @@
   ],
   "charging": {
     "through": "2026-12-29",
-    "sessions": 432,
+    "sessions": 433,
     "supercharger": 308,
-    "other": 124,
+    "other": 125,
     "priced": 307,
     "kwh": 11130,
     "cost": 4503.56,
     "perKwh": 0.531,
-    "km": 65412,
+    "km": 65419,
     "perKm": 0.069,
     "currency": "CAD",
     "usd": 2518.39,
@@ -17494,12 +17318,22 @@
       },
       {
         "month": "2026-12",
-        "sessions": 58,
+        "sessions": 59,
         "kwh": 1260,
         "cost": 418.63
       }
     ],
     "recent": [
+      {
+        "date": "2026-12-29",
+        "town": "Winkler",
+        "prov": "Manitoba",
+        "kwh": 0.1,
+        "cost": null,
+        "currency": "CAD",
+        "costCad": null,
+        "network": "Other"
+      },
       {
         "date": "2026-12-28",
         "town": "Winkler",
@@ -17605,16 +17439,6 @@
         "town": "Winkler",
         "prov": "Manitoba",
         "kwh": 0.1,
-        "cost": null,
-        "currency": "CAD",
-        "costCad": null,
-        "network": "Other"
-      },
-      {
-        "date": "2026-12-24",
-        "town": "Winkler",
-        "prov": "Manitoba",
-        "kwh": 7.7,
         "cost": null,
         "currency": "CAD",
         "costCad": null,
